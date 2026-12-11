@@ -1,0 +1,380 @@
+﻿path,source,process,width,height,bytes,note
+Art/Backgrounds/bg_F13A_corridor_loop.png,asset_v01/Hotel_Assets_v01/backgrounds/BG36_F13A_loop_base_v01.png,copy,1672,940,2523872,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_F13B_ballroom.png,asset_v01/Hotel_Assets_v01/backgrounds/BG38_F13B_ballroom_v01.png,copy,1672,941,2514146,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_F13D_altar.png,asset_v01/Hotel_Assets_v01/backgrounds/BG45_F13D_altar_v01.png,copy,1672,941,2553282,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L01_lobby.png,asset_v01/Hotel_Assets_v01/backgrounds/BG02_L01_lobby_v01.png,copy,1672,941,2590147,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L02_reception.png,asset_v01/Hotel_Assets_v01/backgrounds/BG04_L02_reception_v01.png,copy,1672,941,2455263,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L03_security_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG06_L03_security_v01.png,copy,1671,941,2417771,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L04_elevator_cabin.png,asset_v01/Hotel_Assets_v01/backgrounds/BG09_L04_elevator_v01.png,copy,1672,941,2846358,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L05_kitchen.png,asset_v01/Hotel_Assets_v01/backgrounds/BG11_L05_kitchen_v01.png,copy,1672,941,2445637,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L08_storage_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG15_L08_storage_v01.png,copy,1672,941,2437781,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L13_manager_office.png,asset_v01/Hotel_Assets_v01/backgrounds/BG26_L13_office_v01.png,copy,1672,941,2322806,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L14_rooftop.png,asset_v01/Hotel_Assets_v01/backgrounds/BG29_L14_rooftop_v01.png,copy,1672,941,2649427,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L15_boiler_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG31_L15_boiler_v01.png,copy,1672,941,2767924,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_corridor_base.png,asset_v01/Hotel_Assets_v01/backgrounds/BG16_corridor_base_v01.png,copy,1672,941,2566322,Nền cảnh bấm chọn và nền hội thoại
+Art/Characters/Portraits/portrait_NPC00B_chau_child_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC00B_chau_child_v01.png,copy,1024,1536,1741881,
+Art/Characters/Portraits/portrait_NPC00_chau_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC00_chau_neutral_v01.png,copy,1145,1374,1834640,
+Art/Characters/Portraits/portrait_NPC01_hanh_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC01_hanh_neutral_v01.png,copy,1024,1536,2412267,
+Art/Characters/Portraits/portrait_NPC02_bao_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC02_bao_neutral_v01.png,copy,1024,1536,2632748,
+Art/Characters/Portraits/portrait_NPC03_tuan_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC03_tuan_neutral_v01.png,copy,1145,1374,1727877,
+Art/Characters/Portraits/portrait_NPC04_ngo_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC04_ngo_neutral_v01.png,copy,1230,1278,2122688,
+Art/Characters/Portraits/portrait_NPC05_raincoat_figure.png,asset_v01/Hotel_Assets_v01/characters/SP03_raincoat_v01.png,copy,1024,1536,1917108,
+Art/Characters/Portraits/portrait_NPC06_thu_ha_spirit.png,asset_v01/Hotel_Assets_v01/characters/NPC06_thuha_spirit_v01.png,copy,1145,1374,2050765,
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_00.png,asset_v02/Actors/burned_idle/00.png,dời xuống 20px,256,256,74949,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 11"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_01.png,asset_v02/Actors/burned_idle/01.png,dời xuống 20px,256,256,74917,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 10"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_02.png,asset_v02/Actors/burned_idle/02.png,dời xuống 20px,256,256,80159,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 13"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_03.png,asset_v02/Actors/burned_idle/03.png,dời xuống 20px,256,256,81435,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 11"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_04.png,asset_v02/Actors/burned_idle/04.png,dời xuống 20px,256,256,80820,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 11"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_idle_05.png,asset_v02/Actors/burned_idle/05.png,dời xuống 20px,256,256,72115,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 9"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_00.png,asset_v02/Actors/burned_patrol/00.png,dời xuống 31px,256,256,80236,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 6"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_01.png,asset_v02/Actors/burned_patrol/01.png,dời xuống 31px,256,256,68656,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 5"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_02.png,asset_v02/Actors/burned_patrol/02.png,dời xuống 31px,256,256,82594,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 5"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_03.png,asset_v02/Actors/burned_patrol/03.png,dời xuống 31px,256,256,67607,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 5"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_04.png,asset_v02/Actors/burned_patrol/04.png,dời xuống 31px,256,256,83889,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 6"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_05.png,asset_v02/Actors/burned_patrol/05.png,dời xuống 31px,256,256,66596,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 4"
+Art/Characters/Sprites/Chau/chau_push_down_00.png,asset_v02/Actors/chau_push_down/00.png,copy,256,256,38047,
+Art/Characters/Sprites/Chau/chau_push_down_01.png,asset_v02/Actors/chau_push_down/01.png,copy,256,256,40907,
+Art/Characters/Sprites/Chau/chau_push_down_02.png,asset_v02/Actors/chau_push_down/02.png,copy,256,256,44464,
+Art/Characters/Sprites/Chau/chau_push_down_03.png,asset_v02/Actors/chau_push_down/03.png,copy,256,256,42142,
+Art/Characters/Sprites/Chau/chau_push_left_00.png,asset_v02/Actors/chau_push_left/00.png,copy,256,256,31900,
+Art/Characters/Sprites/Chau/chau_push_left_01.png,asset_v02/Actors/chau_push_left/01.png,copy,256,256,43508,
+Art/Characters/Sprites/Chau/chau_push_left_02.png,asset_v02/Actors/chau_push_left/02.png,copy,256,256,51915,
+Art/Characters/Sprites/Chau/chau_push_left_03.png,asset_v02/Actors/chau_push_left/03.png,copy,256,256,45286,
+Art/Characters/Sprites/Chau/chau_push_right_00.png,asset_v02/Actors/chau_push_right/00.png,copy,256,256,31151,
+Art/Characters/Sprites/Chau/chau_push_right_01.png,asset_v02/Actors/chau_push_right/01.png,copy,256,256,42457,
+Art/Characters/Sprites/Chau/chau_push_right_02.png,asset_v02/Actors/chau_push_right/02.png,copy,256,256,50712,
+Art/Characters/Sprites/Chau/chau_push_right_03.png,asset_v02/Actors/chau_push_right/03.png,copy,256,256,44801,
+Art/Characters/Sprites/Chau/chau_push_up_00.png,asset_v02/Actors/chau_push_up/00.png,copy,256,256,36622,
+Art/Characters/Sprites/Chau/chau_push_up_01.png,asset_v02/Actors/chau_push_up/01.png,copy,256,256,39220,
+Art/Characters/Sprites/Chau/chau_push_up_02.png,asset_v02/Actors/chau_push_up/02.png,copy,256,256,42915,
+Art/Characters/Sprites/Chau/chau_push_up_03.png,asset_v02/Actors/chau_push_up/03.png,copy,256,256,40982,
+Art/Characters/Sprites/Chau/chau_walk_down_00.png,asset_v02/Actors/chau_walk_down/00.png,copy,256,256,34643,
+Art/Characters/Sprites/Chau/chau_walk_down_01.png,asset_v02/Actors/chau_walk_down/01.png,copy,256,256,33905,
+Art/Characters/Sprites/Chau/chau_walk_down_02.png,asset_v02/Actors/chau_walk_down/02.png,copy,256,256,34981,
+Art/Characters/Sprites/Chau/chau_walk_down_03.png,asset_v02/Actors/chau_walk_down/03.png,copy,256,256,33384,
+Art/Characters/Sprites/Chau/chau_walk_left_00.png,asset_v02/Actors/chau_walk_left/00.png,copy,256,256,43532,
+Art/Characters/Sprites/Chau/chau_walk_left_01.png,asset_v02/Actors/chau_walk_left/01.png,copy,256,256,30183,
+Art/Characters/Sprites/Chau/chau_walk_left_02.png,asset_v02/Actors/chau_walk_left/02.png,copy,256,256,43208,
+Art/Characters/Sprites/Chau/chau_walk_left_03.png,asset_v02/Actors/chau_walk_left/03.png,copy,256,256,31412,
+Art/Characters/Sprites/Chau/chau_walk_right_00.png,asset_v02/Actors/chau_walk_right/00.png,copy,256,256,45163,
+Art/Characters/Sprites/Chau/chau_walk_right_01.png,asset_v02/Actors/chau_walk_right/01.png,copy,256,256,30775,
+Art/Characters/Sprites/Chau/chau_walk_right_02.png,asset_v02/Actors/chau_walk_right/02.png,copy,256,256,45516,
+Art/Characters/Sprites/Chau/chau_walk_right_03.png,asset_v02/Actors/chau_walk_right/03.png,copy,256,256,31093,
+Art/Characters/Sprites/Chau/chau_walk_up_00.png,asset_v02/Actors/chau_walk_up/00.png,copy,256,256,34111,
+Art/Characters/Sprites/Chau/chau_walk_up_01.png,asset_v02/Actors/chau_walk_up/01.png,copy,256,256,32853,
+Art/Characters/Sprites/Chau/chau_walk_up_02.png,asset_v02/Actors/chau_walk_up/02.png,copy,256,256,34784,
+Art/Characters/Sprites/Chau/chau_walk_up_03.png,asset_v02/Actors/chau_walk_up/03.png,copy,256,256,31180,
+Art/Characters/Sprites/Ghosts2004/ghost2004_a_walk_00.png,asset_v02/Actors/ghost_1/00.png,copy,256,256,43617,
+Art/Characters/Sprites/Ghosts2004/ghost2004_a_walk_01.png,asset_v02/Actors/ghost_1/01.png,copy,256,256,29668,
+Art/Characters/Sprites/Ghosts2004/ghost2004_a_walk_02.png,asset_v02/Actors/ghost_1/02.png,copy,256,256,42686,
+Art/Characters/Sprites/Ghosts2004/ghost2004_a_walk_03.png,asset_v02/Actors/ghost_1/03.png,copy,256,256,31272,
+Art/Characters/Sprites/Ghosts2004/ghost2004_b_walk_00.png,asset_v02/Actors/ghost_2/00.png,copy,256,256,42396,
+Art/Characters/Sprites/Ghosts2004/ghost2004_b_walk_01.png,asset_v02/Actors/ghost_2/01.png,copy,256,256,26340,
+Art/Characters/Sprites/Ghosts2004/ghost2004_b_walk_02.png,asset_v02/Actors/ghost_2/02.png,copy,256,256,42355,
+Art/Characters/Sprites/Ghosts2004/ghost2004_b_walk_03.png,asset_v02/Actors/ghost_2/03.png,copy,256,256,28990,
+Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_00.png,asset_v02/Actors/ghost_3/00.png,copy,256,256,43484,
+Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_01.png,asset_v02/Actors/ghost_3/01.png,copy,256,256,27307,
+Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_02.png,asset_v02/Actors/ghost_3/02.png,copy,256,256,39950,
+Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_03.png,asset_v02/Actors/ghost_3/03.png,copy,256,256,28181,
+Art/Clues/clue_C05_missing_list.png,asset_v01/Hotel_Assets_v01/documents/C05_missinglist.svg,svg->png x1,1024,1024,69669,"Chrome headless, font Arial của Windows"
+Art/Clues/clue_C08_letter_thu_ha.png,asset_v01/Hotel_Assets_v01/documents/C08_letter_thuha.svg,svg->png x1,1024,1024,62381,"Chrome headless, font Arial của Windows"
+Art/Clues/clue_C12_staff_photo_2004.png,asset_v03/Clues/C12_staff_2004.png,copy,1125,750,1643844,
+Art/Clues/clue_C13_locket_match.png,asset_v03/Clues/C12_staff_2004.png + asset_v01/Hotel_Assets_v01/items/I02_locket_closed_v01.png,ghép,1024,1024,434176,Trái: cắt từ C12. Phải: I02
+Art/Clues/clue_C18_tuan_note.png,asset_v01/Hotel_Assets_v01/documents/C18_tuan_note.svg,svg->png x1,1024,1024,39110,"Chrome headless, font Arial của Windows"
+Art/Clues/clue_M08_morse_note.png,asset_v01/Hotel_Assets_v01/documents/M08_morse_note.svg,svg->png x1,1024,1024,32368,"Chrome headless, font Arial của Windows"
+Art/Endings/E1/ending_E1_01.png,asset_v03/Endings/E1/CS_E1_01.png,copy,1920,1080,2886821,
+Art/Endings/E1/ending_E1_02.png,asset_v03/Endings/E1/CS_E1_02.png,copy,1920,1080,2813191,
+Art/Endings/E2/ending_E2_01.png,asset_v03/Endings/E2/CS_E2_01.png,copy,1920,1080,2722887,
+Art/Endings/E2/ending_E2_02.png,asset_v03/Endings/E2/CS_E2_02.png,copy,1920,1080,2090695,
+Art/Endings/E3/ending_E3_01.png,asset_v03/Endings/E3/CS_E3_01.png,copy,1920,1080,3404909,
+Art/Endings/E3/ending_E3_02.png,asset_v03/Endings/E3/CS_E3_02.png,copy,1920,1080,2771383,
+Art/Endings/E4/ending_E4_01.png,asset_v03/Endings/E4/CS_E4_01.png,copy,1920,1080,3170448,
+Art/Endings/E4/ending_E4_02.png,asset_v03/Endings/E4/CS_E4_02.png,copy,1920,1080,2877685,
+Art/Endings/E4/ending_E4_03.png,asset_v03/Endings/E4/CS_E4_03.png,copy,1920,1080,3335815,
+Art/Endings/E5/ending_E5_01.png,asset_v03/Endings/E5/CS_E5_01.png,copy,1920,1080,2788231,
+Art/Endings/E5/ending_E5_02.png,asset_v03/Endings/E5/CS_E5_02.png,copy,1920,1080,2724558,
+Art/Endings/E5/ending_E5_03.png,asset_v03/Endings/E5/CS_E5_03.png,copy,1920,1080,2801613,
+Art/FX/fx_ash.png,asset_v02/FX/ash.png,copy,128,128,768,
+Art/FX/fx_cold_mist.png,asset_v02/FX/cold_mist.png,copy,128,128,2587,
+Art/FX/fx_fire_00.png,asset_v02/FX/fire_00.png,copy,128,128,6602,
+Art/FX/fx_fire_01.png,asset_v02/FX/fire_01.png,copy,128,128,6424,
+Art/FX/fx_fire_02.png,asset_v02/FX/fire_02.png,copy,128,128,6292,
+Art/FX/fx_fire_03.png,asset_v02/FX/fire_03.png,copy,128,128,6287,
+Art/FX/fx_fire_04.png,asset_v02/FX/fire_04.png,copy,128,128,6434,
+Art/FX/fx_fire_05.png,asset_v02/FX/fire_05.png,copy,128,128,6321,
+Art/FX/fx_fire_06.png,asset_v02/FX/fire_06.png,copy,128,128,6326,
+Art/FX/fx_fire_07.png,asset_v02/FX/fire_07.png,copy,128,128,6492,
+Art/FX/fx_safe_glow.png,asset_v02/FX/safe_glow.png,copy,128,128,4138,
+Art/FX/fx_smoke.png,asset_v02/FX/smoke.png,copy,128,128,4740,
+Art/FX/fx_vignette.png,asset_v02/FX/vignette.png,copy,128,128,3732,
+Art/FX/fx_water_puddle.png,asset_v02/FX/water.png,copy,128,128,2355,
+Art/HUD/hud_btn_hide.png,asset_v02/HUD/hide.png,copy,252,76,2566,
+Art/HUD/hud_btn_interact.png,asset_v02/HUD/interact.png,copy,252,76,3148,
+Art/HUD/hud_btn_leave.png,asset_v02/HUD/leave.png,copy,252,76,2879,
+Art/HUD/hud_btn_move_down.png,asset_v02/HUD/move_down.png,copy,144,144,1248,
+Art/HUD/hud_btn_move_left.png,asset_v02/HUD/move_left.png,copy,144,144,1265,
+Art/HUD/hud_btn_move_right.png,asset_v02/HUD/move_right.png,copy,144,144,1292,
+Art/HUD/hud_btn_move_up.png,asset_v02/HUD/move_up.png,copy,144,144,1249,
+Art/HUD/hud_btn_reset.png,asset_v02/HUD/reset.png,copy,252,76,2075,
+Art/HUD/hud_sanity_bar_fill.png,asset_v02/HUD/sanity_fill.png,copy,310,22,164,
+Art/HUD/hud_sanity_bar_frame.png,asset_v02/HUD/sanity_frame.png,copy,324,36,317,
+Art/Items/Icons/icon_I01_staff_card.png,asset_v03/Items/I01.png,copy,128,128,10155,Icon túi đồ
+Art/Items/Icons/icon_I02_old_locket.png,asset_v03/Items/I02.png,copy,128,128,10767,Icon túi đồ
+Art/Items/Icons/icon_I03_flashlight.png,asset_v03/Items/I03.png,copy,128,128,15038,Icon túi đồ
+Art/Items/Icons/icon_I04_storage_key.png,asset_v03/Items/I04.png,copy,128,128,14365,Icon túi đồ
+Art/Items/Icons/icon_I05_master_key.png,asset_v03/Items/I05.png,copy,128,128,12123,Icon túi đồ
+Art/Items/Icons/icon_I06_basement_key.png,asset_v03/Items/I06.png,copy,128,128,15966,Icon túi đồ
+Art/Items/Icons/icon_I07_rooftop_key.png,asset_v03/Items/I07.png,copy,128,128,13510,Icon túi đồ
+Art/Items/Icons/icon_I08_spare_fuse.png,asset_v03/Items/I08.png,copy,128,128,11782,Icon túi đồ
+Art/Items/Icons/icon_I09_cassette_player.png,asset_v03/Items/I09.png,copy,128,128,20701,Icon túi đồ
+Art/Items/Icons/icon_I10_tape_part_1.png,asset_v03/Items/I10.png,copy,128,128,5238,Icon túi đồ
+Art/Items/Icons/icon_I11_tape_part_2.png,asset_v03/Items/I11.png,copy,128,128,5198,Icon túi đồ
+Art/Items/Icons/icon_I12_tape_part_3.png,asset_v03/Items/I12.png,copy,128,128,5417,Icon túi đồ
+Art/Items/Icons/icon_I13_photo_piece_a.png,asset_v03/Items/I13.png,copy,128,128,20198,Icon túi đồ
+Art/Items/Icons/icon_I14_photo_piece_b.png,asset_v03/Items/I14.png,copy,128,128,22498,Icon túi đồ
+Art/Items/Icons/icon_I15_photo_piece_c.png,asset_v03/Items/I15.png,copy,128,128,19378,Icon túi đồ
+Art/Items/Icons/icon_I16_cabinet_key.png,asset_v03/Items/I16.png,copy,128,128,15995,Icon túi đồ
+Art/Items/Icons/icon_I17_crowbar.png,asset_v03/Items/I17.png,copy,128,128,10643,Icon túi đồ
+Art/Items/Icons/icon_I18_matchbox.png,asset_v03/Items/I18.png,copy,128,128,22455,Icon túi đồ
+Art/Items/Icons/icon_M01_music_box.png,asset_v01/Hotel_Assets_v01/items/M01_musicbox_closed_v01.png,icon 128,128,128,12822,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M02_pocket_watch.png,asset_v01/Hotel_Assets_v01/items/M02_pocketwatch_v01.png,icon 128,128,128,23939,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M03_ledger.png,asset_v01/Hotel_Assets_v01/items/M03_ledger_v01.png,icon 128,128,128,17442,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M04_camera.png,asset_v01/Hotel_Assets_v01/items/M04_camera_v01.png,icon 128,128,128,17236,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M05_vinyl_record.png,asset_v01/Hotel_Assets_v01/items/M05_vinyl_v01.png,icon 128,128,128,14580,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M06_gold_lighter.png,asset_v01/Hotel_Assets_v01/items/M06_lighter_v01.png,icon 128,128,128,11119,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M07_bow_tie.png,asset_v01/Hotel_Assets_v01/items/M07_bowtie_v01.png,icon 128,128,128,11317,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M08_whistle.png,asset_v01/Hotel_Assets_v01/items/M08_whistle_v01.png,icon 128,128,128,9755,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M09_wool_scarf.png,asset_v01/Hotel_Assets_v01/items/M09_scarf_v01.png,icon 128,128,128,20940,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M10_harmonica.png,asset_v01/Hotel_Assets_v01/items/M10_harmonica_v01.png,icon 128,128,128,11671,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M11_wedding_ring.png,asset_v01/Hotel_Assets_v01/items/M11_ring_v01.png,icon 128,128,128,7191,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Icons/icon_M12_family_photo.png,asset_v01/Hotel_Assets_v01/items/M12_familyphoto_v01.png,icon 128,128,128,17725,"Thu nhỏ từ ảnh lớn v01, cắt viền trong suốt"
+Art/Items/Large/item_I02_old_locket.png,asset_v01/Hotel_Assets_v01/items/I02_locket_closed_v01.png,copy,1536,1024,1689985,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M01_music_box.png,asset_v01/Hotel_Assets_v01/items/M01_musicbox_closed_v01.png,copy,1536,1024,2485404,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M02_pocket_watch.png,asset_v01/Hotel_Assets_v01/items/M02_pocketwatch_v01.png,copy,1312,1199,1948243,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M03_ledger.png,asset_v01/Hotel_Assets_v01/items/M03_ledger_v01.png,copy,1312,1199,1685598,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M04_camera.png,asset_v01/Hotel_Assets_v01/items/M04_camera_v01.png,copy,1536,1024,2724471,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M05_vinyl_record.png,asset_v01/Hotel_Assets_v01/items/M05_vinyl_v01.png,copy,1536,1024,2577116,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M06_gold_lighter.png,asset_v01/Hotel_Assets_v01/items/M06_lighter_v01.png,copy,1224,1285,1217278,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M07_bow_tie.png,asset_v01/Hotel_Assets_v01/items/M07_bowtie_v01.png,copy,1536,1024,2156186,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M08_whistle.png,asset_v01/Hotel_Assets_v01/items/M08_whistle_v01.png,copy,1536,1024,1783358,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M09_wool_scarf.png,asset_v01/Hotel_Assets_v01/items/M09_scarf_v01.png,copy,1312,1199,2094057,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M10_harmonica.png,asset_v01/Hotel_Assets_v01/items/M10_harmonica_v01.png,copy,1536,1024,2124767,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M11_wedding_ring.png,asset_v01/Hotel_Assets_v01/items/M11_ring_v01.png,copy,1536,1024,1503125,Ảnh lớn để xem cận cảnh
+Art/Items/Large/item_M12_family_photo.png,asset_v01/Hotel_Assets_v01/items/M12_familyphoto_v01.png,copy,1312,1199,1788746,Ảnh lớn để xem cận cảnh
+Art/Maps/map_F13A_corridor_loop.png,asset_v02/Maps/F13A_corridor.png,copy,539,358,366368,Nền map đi 4 hướng
+Art/Maps/map_F13B_ballroom.png,asset_v02/Maps/F13B_ballroom.png,copy,539,358,360466,Nền map đi 4 hướng
+Art/Maps/map_F13C_fire_door_hall.png,asset_v02/Maps/F13C_firedoor.png,copy,627,620,725020,Nền map đi 4 hướng
+Art/Maps/map_F13C_kitchen_2004.png,asset_v02/Maps/F13C_kitchen.png,copy,626,620,693332,Nền map đi 4 hướng
+Art/Maps/map_F13C_lobby_2004.png,asset_v02/Maps/F13C_lobby.png,copy,539,358,356796,Nền map đi 4 hướng
+Art/Maps/map_F13D_lounge_approach.png,asset_v02/Maps/F13D_approach.png,copy,627,619,768849,Nền map đi 4 hướng
+Art/Maps/map_F13D_memorial.png,asset_v02/Maps/F13D_memorial.png,copy,539,358,362392,Nền map đi 4 hướng
+Art/Maps/map_L06_cold_room.png,asset_v02/Maps/L06_coldroom.png,copy,539,358,364158,Nền map đi 4 hướng
+Art/Maps/map_L10_floor5_corridor.png,asset_v02/Maps/L10_F5.png,copy,539,358,355926,Nền map đi 4 hướng
+Art/Maps/map_L15_boiler_room.png,asset_v02/Maps/L15_boiler.png,copy,539,358,347182,Nền map đi 4 hướng
+Art/Maps/map_L15_old_corridor.png,asset_v02/Maps/L15_old_corridor.png,copy,626,619,725711,Nền map đi 4 hướng
+Art/Maps/map_L15_sealed_stairs.png,asset_v02/Maps/L15_stairs.png,copy,539,358,338311,Nền map đi 4 hướng
+Art/Props/prop_boiler_valve.png,asset_v02/Props/valve.png,copy,303,299,122995,
+Art/Props/prop_candle_off.png,asset_v02/Props/candle_off.png,copy,304,300,89176,
+Art/Props/prop_candle_on.png,asset_v02/Props/candle_on.png,copy,303,300,100880,
+Art/Props/prop_cassette_tape.png,asset_v02/Props/tape.png,copy,304,299,116345,
+Art/Props/prop_crate.png,asset_v02/Props/crate.png,copy,304,300,137064,
+Art/Props/prop_crate_target_marker.png,asset_v02/Props/target.png,copy,303,300,49701,
+Art/Props/prop_crowbar.png,asset_v02/Props/crowbar.png,copy,303,300,51878,
+Art/Props/prop_floor_hatch_closed.png,asset_v02/Props/hatch_closed.png,copy,303,300,146452,
+Art/Props/prop_floor_hatch_open.png,asset_v02/Props/hatch_open.png,copy,304,300,162791,
+Art/Props/prop_fuse_box_closed.png,asset_v02/Props/fuse_closed.png,copy,303,299,117570,
+Art/Props/prop_fuse_box_open.png,asset_v02/Props/fuse_open.png,copy,304,299,141763,
+Art/Props/prop_stair_gate_open.png,asset_v02/Props/gate_open.png,copy,304,299,142145,
+Art/Props/prop_stair_gate_welded.png,asset_v02/Props/gate_welded.png,copy,303,299,168603,
+Art/Props/prop_wall_clock.png,asset_v02/Props/clock.png,copy,304,300,158836,
+Art/Props/prop_wardrobe_closed.png,asset_v02/Props/closet_closed.png,copy,304,299,143233,
+Art/Props/prop_wardrobe_closed_scorched.png,asset_v02/Props/closet_closed_scorched.png,copy,304,299,108366,
+Art/Props/prop_wardrobe_open.png,asset_v02/Props/closet_open.png,copy,303,299,160789,
+Art/Props/prop_wardrobe_open_scorched.png,asset_v02/Props/closet_open_scorched.png,copy,303,299,121584,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_background.png,asset_v03/Puzzle/P01/background.png,copy,1920,1080,32856,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_1004.png,asset_v03/Puzzle/P01/key_1004.png,copy,164,174,2023,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_1102.png,asset_v03/Puzzle/P01/key_1102.png,copy,164,174,2010,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_1201.png,asset_v03/Puzzle/P01/key_1201.png,copy,164,174,2074,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_201.png,asset_v03/Puzzle/P01/key_201.png,copy,164,174,2061,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_305.png,asset_v03/Puzzle/P01/key_305.png,copy,164,174,2192,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_407.png,asset_v03/Puzzle/P01/key_407.png,copy,164,174,2152,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_501.png,asset_v03/Puzzle/P01/key_501.png,copy,164,174,1991,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_502.png,asset_v03/Puzzle/P01/key_502.png,copy,164,174,2333,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_604.png,asset_v03/Puzzle/P01/key_604.png,copy,164,174,2156,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_706.png,asset_v03/Puzzle/P01/key_706.png,copy,164,174,2298,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_807.png,asset_v03/Puzzle/P01/key_807.png,copy,164,174,2269,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_key_903.png,asset_v03/Puzzle/P01/key_903.png,copy,164,174,2307,
+Art/Puzzles/P01_KeyBoard/puzzle_P01_layout.json,asset_v03/Puzzle/P01/layout.json,json,,,2714,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P02_FuseBox/puzzle_P02_background.png,asset_v03/Puzzle/P02/background.png,copy,1920,1080,35420,
+Art/Puzzles/P02_FuseBox/puzzle_P02_layout.json,asset_v03/Puzzle/P02/layout.json,json,,,1393,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P02_FuseBox/puzzle_P02_socket_1.png,asset_v03/Puzzle/P02/socket_1.png,copy,115,86,655,
+Art/Puzzles/P02_FuseBox/puzzle_P02_socket_2.png,asset_v03/Puzzle/P02/socket_2.png,copy,115,86,1106,
+Art/Puzzles/P02_FuseBox/puzzle_P02_socket_3.png,asset_v03/Puzzle/P02/socket_3.png,copy,115,86,1183,
+Art/Puzzles/P02_FuseBox/puzzle_P02_wire_1.png,asset_v03/Puzzle/P02/wire_1.png,copy,290,68,421,
+Art/Puzzles/P02_FuseBox/puzzle_P02_wire_2.png,asset_v03/Puzzle/P02/wire_2.png,copy,290,68,408,
+Art/Puzzles/P02_FuseBox/puzzle_P02_wire_3.png,asset_v03/Puzzle/P02/wire_3.png,copy,290,68,415,
+Art/Puzzles/P03_LockerCode/puzzle_P03_background.png,asset_v03/Puzzle/P03/background.png,copy,1920,1080,28320,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_0.png,asset_v03/Puzzle/P03/face_0.png,copy,156,200,2956,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_1.png,asset_v03/Puzzle/P03/face_1.png,copy,156,200,1236,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_2.png,asset_v03/Puzzle/P03/face_2.png,copy,156,200,2463,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_3.png,asset_v03/Puzzle/P03/face_3.png,copy,156,200,2786,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_4.png,asset_v03/Puzzle/P03/face_4.png,copy,156,200,1814,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_5.png,asset_v03/Puzzle/P03/face_5.png,copy,156,200,2261,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_6.png,asset_v03/Puzzle/P03/face_6.png,copy,156,200,3102,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_7.png,asset_v03/Puzzle/P03/face_7.png,copy,156,200,1976,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_8.png,asset_v03/Puzzle/P03/face_8.png,copy,156,200,3422,
+Art/Puzzles/P03_LockerCode/puzzle_P03_face_9.png,asset_v03/Puzzle/P03/face_9.png,copy,156,200,3095,
+Art/Puzzles/P03_LockerCode/puzzle_P03_layout.json,asset_v03/Puzzle/P03/layout.json,json,,,3078,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_1.png,asset_v03/Puzzle/P03/wheel_1.png,copy,156,200,2956,
+Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_2.png,asset_v03/Puzzle/P03/wheel_2.png,copy,156,200,2956,
+Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_3.png,asset_v03/Puzzle/P03/wheel_3.png,copy,156,200,2956,
+Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_4.png,asset_v03/Puzzle/P03/wheel_4.png,copy,156,200,2956,
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_floor_5x4.png,asset_v02/Puzzle/P04_floor_5x4.png,copy,640,512,21129,
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_layouts.json,asset_v02/Puzzle/P04_layouts.json,copy,,,1478,"Ba màn đẩy thùng, tọa độ (cột, hàng)"
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_target_1.png,asset_v02/Puzzle/P04_target_1.png,copy,128,128,334,
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_target_2.png,asset_v02/Puzzle/P04_target_2.png,copy,128,128,334,
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_target_3.png,asset_v02/Puzzle/P04_target_3.png,copy,128,128,334,
+Art/Puzzles/P05_TornPhoto/puzzle_P05_background.png,asset_v03/Puzzle/P05/background.png,copy,1920,1080,21017,
+Art/Puzzles/P05_TornPhoto/puzzle_P05_layout.json,asset_v03/Puzzle/P05/layout.json,json,,,1080,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P05_TornPhoto/puzzle_P05_piece_1.png,asset_v03/Puzzle/P05/piece_1.png,copy,551,750,913907,
+Art/Puzzles/P05_TornPhoto/puzzle_P05_piece_2.png,asset_v03/Puzzle/P05/piece_2.png,copy,736,750,1189220,
+Art/Puzzles/P05_TornPhoto/puzzle_P05_piece_3.png,asset_v03/Puzzle/P05/piece_3.png,copy,539,750,860327,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_background.png,asset_v03/Puzzle/P06/background.png,copy,1920,1080,19500,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_0.png,asset_v03/Puzzle/P06/key_10.png,copy,164,94,1343,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_1.png,asset_v03/Puzzle/P06/key_0.png,copy,164,94,743,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_2.png,asset_v03/Puzzle/P06/key_1.png,copy,164,94,1248,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_3.png,asset_v03/Puzzle/P06/key_2.png,copy,164,94,1305,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_4.png,asset_v03/Puzzle/P06/key_3.png,copy,164,94,993,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_5.png,asset_v03/Puzzle/P06/key_4.png,copy,164,94,1161,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_6.png,asset_v03/Puzzle/P06/key_5.png,copy,164,94,1416,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_7.png,asset_v03/Puzzle/P06/key_6.png,copy,164,94,1001,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_8.png,asset_v03/Puzzle/P06/key_7.png,copy,164,94,1476,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_9.png,asset_v03/Puzzle/P06/key_8.png,copy,164,94,1402,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_backspace.png,asset_v03/Puzzle/P06/key_9.png,copy,164,94,678,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_confirm.png,asset_v03/Puzzle/P06/key_11.png,copy,164,94,691,
+Art/Puzzles/P06_OfficeSafe/puzzle_P06_layout.json,asset_v03/Puzzle/P06/layout.json,json,,,2657,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P07_BoilerValves/puzzle_P07_background.png,asset_v03/Puzzle/P07/background.png,copy,1920,1080,36367,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_layout.json,asset_v03/Puzzle/P07/layout.json,json,,,1214,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_1.png,asset_v03/Puzzle/P07/valve_1.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_2.png,asset_v03/Puzzle/P07/valve_2.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_3.png,asset_v03/Puzzle/P07/valve_3.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_4.png,asset_v03/Puzzle/P07/valve_4.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_5.png,asset_v03/Puzzle/P07/valve_5.png,copy,194,188,54847,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_background.png,asset_v03/Puzzle/P08/background.png,copy,1920,1080,27471,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_layout.json,asset_v03/Puzzle/P08/layout.json,json,,,1439,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_play.png,asset_v03/Puzzle/P08/play.png,copy,102,82,557,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_speed_knob.png,asset_v03/Puzzle/P08/speed_knob.png,copy,64,72,450,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_1.png,asset_v03/Puzzle/P08/tape_1.png,copy,310,191,16287,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_2.png,asset_v03/Puzzle/P08/tape_2.png,copy,310,191,15672,
+Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_3.png,asset_v03/Puzzle/P08/tape_3.png,copy,310,191,16752,
+Art/Puzzles/P11_Clock2004/puzzle_P11_hand_hour.png,asset_v02/Puzzle/P11_hand_hour.png,copy,128,128,331,
+Art/Puzzles/P11_Clock2004/puzzle_P11_hand_minute.png,asset_v02/Puzzle/P11_hand_minute.png,copy,128,128,366,
+Art/Puzzles/P12_RooftopSignal/puzzle_P12_background.png,asset_v03/Puzzle/P12/background.png,copy,1920,1080,34667,
+Art/Puzzles/P12_RooftopSignal/puzzle_P12_lamp_on.png,asset_v03/Puzzle/P12/lamp_on.png,copy,438,438,4914,
+Art/Puzzles/P12_RooftopSignal/puzzle_P12_layout.json,asset_v03/Puzzle/P12/layout.json,json,,,544,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P12_RooftopSignal/puzzle_P12_signal.png,asset_v03/Puzzle/P12/signal.png,copy,354,104,4572,
+Art/Puzzles/P13_Altar/puzzle_P13_board.png,asset_v02/Puzzle/P13_board_13.png,copy,1600,900,32660,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_01.png,asset_v02/Puzzle/P13_slot_01.png,copy,270,230,2641,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_02.png,asset_v02/Puzzle/P13_slot_02.png,copy,270,230,4249,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_03.png,asset_v02/Puzzle/P13_slot_03.png,copy,270,230,3866,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_04.png,asset_v02/Puzzle/P13_slot_04.png,copy,270,230,3571,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_05.png,asset_v02/Puzzle/P13_slot_05.png,copy,270,230,3442,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_06.png,asset_v02/Puzzle/P13_slot_06.png,copy,270,230,3461,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_07.png,asset_v02/Puzzle/P13_slot_07.png,copy,270,230,3133,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_08.png,asset_v02/Puzzle/P13_slot_08.png,copy,270,230,3666,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_09.png,asset_v02/Puzzle/P13_slot_09.png,copy,270,230,3115,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_10.png,asset_v02/Puzzle/P13_slot_10.png,copy,270,230,5006,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_11.png,asset_v02/Puzzle/P13_slot_11.png,copy,270,230,3996,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_12.png,asset_v02/Puzzle/P13_slot_12.png,copy,270,230,3282,
+Art/Puzzles/P13_Altar/puzzle_P13_slot_13.png,asset_v02/Puzzle/P13_slot_13.png,copy,270,230,4149,
+Art/Signs/sign_door_12_3.png,asset_v02/Signs/door_12-3.png,copy,174,74,2004,
+Art/Signs/sign_door_12_5.png,asset_v02/Signs/door_12-5.png,copy,174,74,1892,
+Art/Signs/sign_door_12_7.png,asset_v02/Signs/door_12-7.png,copy,174,74,1695,
+Art/Signs/sign_door_13_3.png,asset_v02/Signs/door_13-3.png,copy,174,74,1641,
+Art/Signs/sign_door_13_5.png,asset_v02/Signs/door_13-5.png,copy,174,74,2110,
+Art/Signs/sign_door_13_7.png,asset_v02/Signs/door_13-7.png,copy,174,74,1941,
+Art/Signs/sign_door_502.png,asset_v02/Signs/door_502.png,copy,174,74,2302,
+Art/Signs/sign_door_505.png,asset_v02/Signs/door_505.png,copy,174,74,1837,
+Art/UI/ui_button_disabled.png,asset_v01/Hotel_Assets_v01/ui/ui_button_disabled.svg,svg->png x2,720,160,1694,"Chrome headless, font Arial của Windows"
+Art/UI/ui_button_normal.png,asset_v01/Hotel_Assets_v01/ui/ui_button_normal.svg,svg->png x2,720,160,1647,"Chrome headless, font Arial của Windows"
+Art/UI/ui_button_pressed.png,asset_v01/Hotel_Assets_v01/ui/ui_button_pressed.svg,svg->png x2,720,160,1672,"Chrome headless, font Arial của Windows"
+Art/UI/ui_dialogue_frame.png,asset_v01/Hotel_Assets_v01/ui/ui_dialogue_frame.svg,svg->png x1,1600,260,3131,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_10_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_10_off.svg,svg->png x2,224,224,15650,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_10_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_10_on.svg,svg->png x2,224,224,15364,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_11_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_11_off.svg,svg->png x2,224,224,14393,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_11_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_11_on.svg,svg->png x2,224,224,14164,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_12_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_12_off.svg,svg->png x2,224,224,15451,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_12_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_12_on.svg,svg->png x2,224,224,15150,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_13_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_13_off.svg,svg->png x2,224,224,15765,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_13_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_13_on.svg,svg->png x2,224,224,14565,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_1_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_1_off.svg,svg->png x2,224,224,14073,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_1_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_1_on.svg,svg->png x2,224,224,13826,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_2_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_2_off.svg,svg->png x2,224,224,15126,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_2_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_2_on.svg,svg->png x2,224,224,14859,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_3_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_3_off.svg,svg->png x2,224,224,15441,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_3_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_3_on.svg,svg->png x2,224,224,15153,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_4_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_4_off.svg,svg->png x2,224,224,14365,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_4_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_4_on.svg,svg->png x2,224,224,14123,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_5_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_5_off.svg,svg->png x2,224,224,15192,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_5_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_5_on.svg,svg->png x2,224,224,14910,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_6_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_6_off.svg,svg->png x2,224,224,15593,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_6_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_6_on.svg,svg->png x2,224,224,15316,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_7_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_7_off.svg,svg->png x2,224,224,14569,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_7_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_7_on.svg,svg->png x2,224,224,14285,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_8_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_8_off.svg,svg->png x2,224,224,15626,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_8_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_8_on.svg,svg->png x2,224,224,15346,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_9_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_9_off.svg,svg->png x2,224,224,15595,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_9_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_9_on.svg,svg->png x2,224,224,15305,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_B1_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_B1_off.svg,svg->png x2,224,224,15179,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_B1_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_B1_on.svg,svg->png x2,224,224,14941,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_back.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_back.svg,svg->png x2,192,192,1447,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_check.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_check.svg,svg->png x2,192,192,3209,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_close.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_close.svg,svg->png x2,192,192,1746,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_clueboard.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_clueboard.svg,svg->png x2,192,192,3531,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_door.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_door.svg,svg->png x2,192,192,2042,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_hint.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_hint.svg,svg->png x2,192,192,4187,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_inventory.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_inventory.svg,svg->png x2,192,192,1827,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_menu.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_menu.svg,svg->png x2,192,192,835,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_observe.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_observe.svg,svg->png x2,192,192,5391,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_shiftlog.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_shiftlog.svg,svg->png x2,192,192,1750,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_take.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_take.svg,svg->png x2,192,192,4148,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_talk.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_talk.svg,svg->png x2,192,192,1749,"Chrome headless, font Arial của Windows"
+Art/UI/ui_inventory_slot_empty.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_empty.svg,svg->png x2,288,288,2448,"Chrome headless, font Arial của Windows"
+Art/UI/ui_inventory_slot_locked.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_locked.svg,svg->png x2,288,288,2366,"Chrome headless, font Arial của Windows"
+Art/UI/ui_inventory_slot_selected.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_selected.svg,svg->png x2,288,288,2404,"Chrome headless, font Arial của Windows"
+Art/UI/ui_logo_title.png,asset_v01/Hotel_Assets_v01/ui/ui_logo_title.svg,svg->png x1,1100,350,22615,"Chrome headless, thay Georgia bằng Cambria để đủ dấu tiếng Việt"
+Audio/Ambience/am_F13_drone_loop.wav,asset_v01/Hotel_Assets_v01/audio/am_f13_drone_loop_12s.wav,copy,,,1058444,
+Audio/Music/mu_MU01_menu.ogg,asset_v03/Music/mu_MU01_menu.ogg,copy,,,153690,
+Audio/Music/mu_MU02_lobby.ogg,asset_v03/Music/mu_MU02_lobby.ogg,copy,,,192126,
+Audio/Music/mu_MU03_music_box_motif.wav,asset_v01/Hotel_Assets_v01/audio/mu_MU03_musicbox_motif_31425.wav,copy,,,476324,
+Audio/Music/mu_MU04_floor13.ogg,asset_v03/Music/mu_MU04_floor13_ab.ogg,copy,,,236810,
+Audio/Music/mu_MU07_ending_E1.ogg,asset_v03/Music/mu_MU07_E1.ogg,copy,,,192688,
+Audio/Music/mu_MU07_ending_E2.ogg,asset_v03/Music/mu_MU07_E2.ogg,copy,,,225349,
+Audio/Music/mu_MU07_ending_E3.ogg,asset_v03/Music/mu_MU07_E3.ogg,copy,,,183296,
+Audio/Music/mu_MU07_ending_E4.ogg,asset_v03/Music/mu_MU07_E4.ogg,copy,,,209689,
+Audio/Music/mu_MU07_ending_E5.ogg,asset_v03/Music/mu_MU07_E5.ogg,copy,,,211008,
+Audio/Music/nguon_nhac.txt,asset_v03/Music/Nguon_nhac.txt,copy,,,398,"Ghi nguồn nhạc, đưa vào báo cáo"
+Audio/SFX/sfx_burned_shadow_step.wav,asset_v02/Audio/burned_step.wav,copy,,,67958,
+Audio/SFX/sfx_button_press.wav,asset_v01/Hotel_Assets_v01/audio/sfx_button_press.wav,copy,,,5776,
+Audio/SFX/sfx_crate_slide.wav,asset_v02/Audio/crate_slide.wav,copy,,,74132,
+Audio/SFX/sfx_elevator_chime.wav,asset_v01/Hotel_Assets_v01/audio/sfx_elevator_chime.wav,copy,,,176444,
+Audio/SFX/sfx_hatch_latch.wav,asset_v02/Audio/hatch_latch.wav,copy,,,64430,
+Audio/SFX/sfx_morse_long.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_long.wav,copy,,,39734,
+Audio/SFX/sfx_morse_short.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_short.wav,copy,,,13274,
+Audio/SFX/sfx_morse_sos.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_SOS.wav,copy,,,396944,
+Audio/SFX/sfx_music_box_note_1.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note1.wav,copy,,,132344,
+Audio/SFX/sfx_music_box_note_2.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note2.wav,copy,,,132344,
+Audio/SFX/sfx_music_box_note_3.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note3.wav,copy,,,132344,
+Audio/SFX/sfx_music_box_note_4.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note4.wav,copy,,,132344,
+Audio/SFX/sfx_music_box_note_5.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note5.wav,copy,,,132344,
+Audio/SFX/sfx_radio_static.wav,asset_v01/Hotel_Assets_v01/audio/sfx_radio_static.wav,copy,,,176444,
+Audio/SFX/sfx_safe_beep.wav,asset_v01/Hotel_Assets_v01/audio/sfx_safe_beep.wav,copy,,,7982,
+Audio/SFX/sfx_safe_return.wav,asset_v02/Audio/safe_return.wav,copy,,,74132,
+Audio/SFX/sfx_sanity_loss.wav,asset_v02/Audio/sanity_loss.wav,copy,,,70604,
+Audio/SFX/sfx_step_tile_a.wav,asset_v02/Audio/shoe_tile_a.wav,copy,,,63106,
+Audio/SFX/sfx_step_tile_b.wav,asset_v02/Audio/shoe_tile_b.wav,copy,,,64694,
+Audio/SFX/sfx_ui_confirm.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_confirm.wav,copy,,,14156,
+Audio/SFX/sfx_ui_error.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_error.wav,copy,,,16802,
+Audio/SFX/sfx_ui_tap.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_tap.wav,copy,,,4894,
+Audio/SFX/sfx_wardrobe_knock.wav,asset_v02/Audio/wardrobe_knock.wav,copy,,,103238,
+Data/music_box_notes.json,asset_v01/Hotel_Assets_v01/audio/audio_notes.json,copy,,,394,Tần số và thứ tự 5 nốt nhạc hộp

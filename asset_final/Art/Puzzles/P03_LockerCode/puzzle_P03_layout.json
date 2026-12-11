@@ -1,0 +1,192 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "puzzle_P03_wheel_1.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": "increment_mod10",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P03_wheel_2.png",
+      "xy": [
+        765,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": "increment_mod10",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P03_wheel_3.png",
+      "xy": [
+        995,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": "increment_mod10",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P03_wheel_4.png",
+      "xy": [
+        1225,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": "increment_mod10",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P03_face_0.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_1.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_2.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_3.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_4.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_5.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_6.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_7.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_8.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P03_face_9.png",
+      "xy": [
+        535,
+        477
+      ],
+      "size": [
+        156,
+        200
+      ],
+      "action": null,
+      "initial": false
+    }
+  ],
+  "solution": "1309"
+}
