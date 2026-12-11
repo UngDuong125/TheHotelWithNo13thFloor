@@ -1,0 +1,81 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "valve_1.png",
+      "xy": [
+        245,
+        559
+      ],
+      "size": [
+        194,
+        188
+      ],
+      "action": "turn:1",
+      "initial": true
+    },
+    {
+      "file": "valve_2.png",
+      "xy": [
+        555,
+        559
+      ],
+      "size": [
+        194,
+        188
+      ],
+      "action": "turn:2",
+      "initial": true
+    },
+    {
+      "file": "valve_3.png",
+      "xy": [
+        865,
+        559
+      ],
+      "size": [
+        194,
+        188
+      ],
+      "action": "turn:3",
+      "initial": true
+    },
+    {
+      "file": "valve_4.png",
+      "xy": [
+        1175,
+        559
+      ],
+      "size": [
+        194,
+        188
+      ],
+      "action": "turn:4",
+      "initial": true
+    },
+    {
+      "file": "valve_5.png",
+      "xy": [
+        1485,
+        559
+      ],
+      "size": [
+        194,
+        188
+      ],
+      "action": "turn:5",
+      "initial": true
+    }
+  ],
+  "solution": [
+    2,
+    4,
+    1,
+    5,
+    3
+  ]
+}

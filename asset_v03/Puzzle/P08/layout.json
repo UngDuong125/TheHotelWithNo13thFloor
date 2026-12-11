@@ -1,0 +1,97 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "tape_1.png",
+      "xy": [
+        270,
+        585
+      ],
+      "size": [
+        310,
+        191
+      ],
+      "action": "drag",
+      "initial": true,
+      "slot_xy": [
+        225,
+        290,
+        405,
+        246
+      ]
+    },
+    {
+      "file": "tape_2.png",
+      "xy": [
+        790,
+        585
+      ],
+      "size": [
+        310,
+        191
+      ],
+      "action": "drag",
+      "initial": true,
+      "slot_xy": [
+        745,
+        290,
+        405,
+        246
+      ]
+    },
+    {
+      "file": "tape_3.png",
+      "xy": [
+        1310,
+        585
+      ],
+      "size": [
+        310,
+        191
+      ],
+      "action": "drag",
+      "initial": true,
+      "slot_xy": [
+        1265,
+        290,
+        405,
+        246
+      ]
+    },
+    {
+      "file": "speed_knob.png",
+      "xy": [
+        960,
+        836
+      ],
+      "size": [
+        64,
+        72
+      ],
+      "action": "slide",
+      "initial": true
+    },
+    {
+      "file": "play.png",
+      "xy": [
+        1480,
+        830
+      ],
+      "size": [
+        102,
+        82
+      ],
+      "action": "play",
+      "initial": true
+    }
+  ],
+  "solution": [
+    1,
+    2,
+    3
+  ]
+}
