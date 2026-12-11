@@ -23,7 +23,7 @@ Demo cần có ngày 18/12:
 | Thứ Hai 14/12 | Hộp thoại chạy được thoại mẫu | Bóng Cháy, Tỉnh táo |
 | Thứ Ba 15/12 | Lựa chọn, tin tưởng, túi đồ | Trốn tủ, chuyển cảnh, thang máy |
 | Thứ Tư 16/12 | Ghép vào L02 | Ghép L02, thang máy, F13-B |
-| Thứ Năm 17/12 | Chơi thử, sửa lỗi, merge hết PR vào `dev` | Chơi thử, sửa lỗi, quay video dự phòng |
+| Thứ Năm 17/12 | Chơi thử, sửa lỗi, merge hết PR vào `dev`; review và merge PR `dev` → `main` | Chơi thử, sửa lỗi, quay video dự phòng; mở PR `dev` → `main` để `main` là bản demo |
 | Thứ Sáu 18/12 | Báo cáo: Show code, git, demo phần mình | Báo cáo: Show code, git, demo phần mình |
 
 Buổi báo cáo xem code và git, không cần slide. Vì vậy mỗi người commit trên nhánh `feature/...` của mình và gộp vào `dev` qua PR, để lịch sử git thấy rõ ai làm phần nào.
