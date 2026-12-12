@@ -1,0 +1,1 @@
+Nhạc được tổng hợp riêng cho Khách sạn không có tầng 13, bằng dao động âm, tiếng gõ tổng hợp và nhiễu lọc. Không dùng bản thu, sample hay nhạc tải từ bên thứ ba. Năm biến thể MU07 dùng thứ tự nốt 3–1–4–2–5 theo audio_notes.json của v01. Ogg Vorbis stereo 44,1 kHz. Bật Loop trong AudioSource nếu muốn phát liên tục.

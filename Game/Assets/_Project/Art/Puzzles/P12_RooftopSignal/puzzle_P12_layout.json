@@ -1,0 +1,36 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "puzzle_P12_lamp_on.png",
+      "xy": [
+        741,
+        264
+      ],
+      "size": [
+        438,
+        438
+      ],
+      "action": null,
+      "initial": false
+    },
+    {
+      "file": "puzzle_P12_signal.png",
+      "xy": [
+        783,
+        778
+      ],
+      "size": [
+        354,
+        104
+      ],
+      "action": "hold_release",
+      "initial": true
+    }
+  ],
+  "solution": "...---..."
+}
