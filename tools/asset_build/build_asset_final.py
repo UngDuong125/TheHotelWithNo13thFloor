@@ -270,7 +270,7 @@ def build_svg():
         records.append((path, rel(src), f"svg->png x{scale}", note))
     job_file = OUT / "_svg_jobs.json"
     job_file.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
-    subprocess.run(["node", str(SVG2PNG), str(job_file)], check=True)
+    subprocess.run(["node", str(SVG2PNG)], check=True)  # svg2png.mjs đọc đúng file job này
     print(f"svg2png: {len(spec)} file")
     job_file.unlink()
     shutil.rmtree(tmp)

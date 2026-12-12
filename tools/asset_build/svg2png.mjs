@@ -1,6 +1,5 @@
 // Xuất SVG ra PNG nền trong suốt bằng Chrome headless (máy không có cairosvg, Inkscape).
-// Cách dùng: node svg2png.mjs <jobs.json>
-// jobs.json: [{ "src": "<đường dẫn tuyệt đối .svg>", "out": "<.png>", "w": 360, "h": 80, "scale": 2 }]
+// Do build_asset_final.py gọi, không nhận tham số. Danh sách việc đọc từ asset_final/_svg_jobs.json: [{ "src": "<đường dẫn tuyệt đối .svg>", "out": "<.png>", "w": 360, "h": 80, "scale": 2 }]
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
@@ -21,7 +20,8 @@ function insideRepo(p) {
   return full;
 }
 
-const jobs = JSON.parse(readFileSync(insideRepo(process.argv[2] ?? ''), 'utf8')).map(j => ({
+const JOB_FILE = join(REPO, 'asset_final', '_svg_jobs.json');
+const jobs = JSON.parse(readFileSync(JOB_FILE, 'utf8')).map(j => ({
   ...j, src: insideRepo(j.src), out: insideRepo(j.out),
 }));
 const profile = mkdtempSync(join(tmpdir(), 'svg2png-'));
