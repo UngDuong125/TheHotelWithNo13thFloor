@@ -1,0 +1,166 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "key_201.png",
+      "xy": [
+        235,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:201",
+      "initial": true
+    },
+    {
+      "file": "key_305.png",
+      "xy": [
+        495,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:305",
+      "initial": true
+    },
+    {
+      "file": "key_407.png",
+      "xy": [
+        755,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:407",
+      "initial": true
+    },
+    {
+      "file": "key_501.png",
+      "xy": [
+        1015,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:501",
+      "initial": true
+    },
+    {
+      "file": "key_502.png",
+      "xy": [
+        1275,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:502",
+      "initial": true
+    },
+    {
+      "file": "key_604.png",
+      "xy": [
+        1535,
+        359
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:604",
+      "initial": true
+    },
+    {
+      "file": "key_706.png",
+      "xy": [
+        235,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:706",
+      "initial": true
+    },
+    {
+      "file": "key_807.png",
+      "xy": [
+        495,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:807",
+      "initial": true
+    },
+    {
+      "file": "key_903.png",
+      "xy": [
+        755,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:903",
+      "initial": true
+    },
+    {
+      "file": "key_1004.png",
+      "xy": [
+        1015,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:1004",
+      "initial": true
+    },
+    {
+      "file": "key_1102.png",
+      "xy": [
+        1275,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:1102",
+      "initial": true
+    },
+    {
+      "file": "key_1201.png",
+      "xy": [
+        1535,
+        622
+      ],
+      "size": [
+        164,
+        174
+      ],
+      "action": "select:1201",
+      "initial": true
+    }
+  ],
+  "solution": 502
+}

@@ -1,0 +1,166 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "puzzle_P06_key_1.png",
+      "xy": [
+        650,
+        437
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:1",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_2.png",
+      "xy": [
+        876,
+        437
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:2",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_3.png",
+      "xy": [
+        1102,
+        437
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:3",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_4.png",
+      "xy": [
+        650,
+        557
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:4",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_5.png",
+      "xy": [
+        876,
+        557
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:5",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_6.png",
+      "xy": [
+        1102,
+        557
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:6",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_7.png",
+      "xy": [
+        650,
+        677
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:7",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_8.png",
+      "xy": [
+        876,
+        677
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:8",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_9.png",
+      "xy": [
+        1102,
+        677
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:9",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_backspace.png",
+      "xy": [
+        650,
+        797
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:←",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_0.png",
+      "xy": [
+        876,
+        797
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:0",
+      "initial": true
+    },
+    {
+      "file": "puzzle_P06_key_confirm.png",
+      "xy": [
+        1102,
+        797
+      ],
+      "size": [
+        164,
+        94
+      ],
+      "action": "press:✓",
+      "initial": true
+    }
+  ],
+  "solution": "130904"
+}
