@@ -14,19 +14,31 @@ Người chơi vào vai Minh Châu, lễ tân ca đêm của một khách sạn 
 
 ## Trạng thái hiện tại
 
-Dự án đang ở giai đoạn tiền sản xuất:
+Dự án đang ở giai đoạn sản xuất:
 
 - Đã có bộ tài liệu thiết kế đầy đủ trong `docs/`.
-- Đã có bộ asset duyệt v01 trong `asset_v01/`, chỉ dùng để duyệt phong cách, chưa tích hợp vào engine.
-- Chưa có project Unity.
+- Asset đã gom về `asset_final/` và chép vào project Unity.
+- Project Unity nằm trong `Game/`, mới có khung thư mục và scene trống.
+
+## Mở project Unity
+
+1. Cài Git LFS rồi clone: `git lfs install`, sau đó `git clone`.
+2. Cài Unity 2022.3.62f3 qua Unity Hub.
+3. Trong Unity Hub chọn Add, trỏ tới thư mục `Game/`.
+
+Lần mở đầu Unity tải gói Ink từ GitHub và import toàn bộ asset, mất vài phút.
 
 ## Cấu trúc thư mục
 
 ```
 .
+├── Game/                    Project Unity 2022.3 URP 2D
+│   └── Assets/_Project/     Art, Audio, Data, Scenes, Scripts, Prefabs
 ├── docs/                    Tài liệu thiết kế (GDD, cốt truyện, giải đố, kỹ thuật, kế hoạch...)
-├── asset_v01/               Bộ asset duyệt v01 và báo cáo rà soát trước khi tạo asset
-│   └── Hotel_Assets_v01/    Ảnh, UI, âm thanh, manifest và trang duyệt index.html
+├── asset_final/             Asset đã đổi tên, do tools/asset_build sinh ra
+├── asset_v01/ .. asset_v04/ Các đợt asset gốc
+├── tools/asset_build/       Script gom asset vào asset_final
+├── plan/                    Phân công và lịch làm việc
 ├── 23120061.pdf             Ý tưởng ban đầu của dự án
 ├── CONTRIBUTING.md          Quy định commit và làm việc với Git
 └── README.md
