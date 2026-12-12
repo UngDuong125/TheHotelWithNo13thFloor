@@ -1,4 +1,6 @@
-"""Gom asset_v01, asset_v02, asset_v03 vào asset_final/ với tên file thống nhất.
+"""Gom asset_v01 đến asset_v04 vào asset_final/ với tên file thống nhất.
+
+Khi một đợt sau giao lại file đã có ở đợt trước (cùng đường dẫn), bản mới thay bản cũ.
 
 Chạy từ gốc repo:  python tools/asset_build/build_asset_final.py
 Script xóa và tạo lại asset_final/ mỗi lần chạy. Không sửa các folder asset_vXX.
@@ -21,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 V1 = ROOT / "asset_v01" / "Hotel_Assets_v01"
 V2 = ROOT / "asset_v02"
 V3 = ROOT / "asset_v03"
+V4 = ROOT / "asset_v04"
 OUT = ROOT / "asset_final"
 SVG2PNG = Path(__file__).with_name("svg2png.mjs")
 
@@ -194,7 +197,27 @@ EXCLUDED = {
     "asset_v03/README.md": "Ghi chú đợt v03, nội dung cần thiết chép vào asset_final/README.md",
     "asset_v03/manifest.csv": "Manifest v03",
 }
-EXCLUDED_SUFFIX = {"preview.jpg": "Ảnh xem trước câu đố, chỉ để tham khảo"}
+EXCLUDED_SUFFIX = {"preview.jpg": "Ảnh xem trước câu đố, chỉ để tham khảo",
+                   "preview.png": "Ảnh xem trước câu đố, chỉ để tham khảo"}
+superseded = {}  # file nguồn bị bản mới hơn thay -> file thay nó
+
+
+def newest(v3_path):
+    """Trả về bản v04 nếu v04 có file cùng đường dẫn tương đối, ghi bản v03 là đã bị thay."""
+    v4_path = V4 / Path(v3_path).relative_to(V3)
+    if v4_path.exists():
+        superseded[rel(v3_path)] = rel(v4_path)
+        return v4_path
+    return v3_path
+
+
+V4_CLUES = {
+    "cl_C01_calendar_torn": "clue_C01_calendar_torn",
+    "cl_C02_blueprint": "clue_C02_blueprint",
+    "cl_C03_newspaper": "clue_C03_newspaper",
+    "cl_C06_khoa_diary": "clue_C06_khoa_diary",
+    "cl_C07_ledger_page": "clue_C07_ledger_page",
+}
 
 
 # ---------- Các bước ----------
@@ -248,6 +271,7 @@ def build_svg():
     job_file = OUT / "_svg_jobs.json"
     job_file.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     subprocess.run(["node", str(SVG2PNG), str(job_file)], check=True)
+    print(f"svg2png: {len(spec)} file")
     job_file.unlink()
     shutil.rmtree(tmp)
 
@@ -322,11 +346,15 @@ def write_layout(src_json, out_path, rename):
 def build_puzzles():
     for pdir in sorted((V3 / "Puzzle").iterdir()):
         pid = pdir.name
+        if (V4 / "Puzzle" / pid).exists():
+            for old in pdir.iterdir():
+                superseded[rel(old)] = f"asset_v04/Puzzle/{pid}/"
+            pdir = V4 / "Puzzle" / pid
         folder = f"Art/Puzzles/{PUZZLE_FOLDERS[pid]}"
         layout = json.loads((pdir / "layout.json").read_text(encoding="utf-8"))
         actions = {l["file"]: l.get("action") for l in layout["layers"]}
         rename = {}
-        for f in sorted(pdir.glob("*.png")):
+        for f in sorted(p for p in pdir.glob("*.png") if p.stem != "preview"):
             name = f.stem
             if pid == "P06" and name.startswith("key_"):
                 label = actions[f.name].split(":", 1)[1]
@@ -349,7 +377,7 @@ def build_puzzles():
 
 def build_v3_rest():
     copy(V3 / "Clues" / "C12_staff_2004.png", "Art/Clues/clue_C12_staff_photo_2004.png")
-    for f in sorted((V3 / "Endings").glob("E*/*.png")):
+    for f in map(newest, sorted((V3 / "Endings").glob("E*/*.png"))):
         e, n = f.stem.split("_")[1:]
         copy(f, f"Art/Endings/{e}/ending_{e}_{n}.png")
     names = {"mu_MU04_floor13_ab": "mu_MU04_floor13"}
@@ -357,6 +385,15 @@ def build_v3_rest():
         stem = names.get(f.stem, f.stem.replace("mu_MU07_E", "mu_MU07_ending_E"))
         copy(f, f"Audio/Music/{stem}.ogg")
     copy(V3 / "Music" / "Nguon_nhac.txt", "Audio/Music/nguon_nhac.txt", "Ghi nguồn nhạc, đưa vào báo cáo")
+
+
+def build_v4():
+    for f in sorted((V4 / "Clues").glob("*.png")):
+        copy(f, f"Art/Clues/{V4_CLUES[f.stem]}.png", "Vùng chữ để trống, chèn chữ trong game")
+    for f in sorted((V4 / "Audio" / "P08").glob("*.ogg")):
+        copy(f, f"Audio/Voice/{f.stem}.ogg", "Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json")
+    copy(V4 / "Audio" / "P08" / "transcript.json", "Data/puzzle_P08_tape_transcript.json",
+         "Phụ đề 3 đoạn băng, mốc giây tính từ đầu file")
 
 
 def build_c13():
@@ -387,12 +424,12 @@ def build_c13():
 def verify():
     problems = []
     sources = set()
-    for base in (V1, V2, V3):
+    for base in (V1, V2, V3, V4):
         for p in base.rglob("*"):
             if p.is_file():
                 sources.add(rel(p))
     for s in sorted(sources - used_sources):
-        if s in EXCLUDED or any(s.endswith(k) for k in EXCLUDED_SUFFIX):
+        if s in EXCLUDED or s in superseded or any(s.endswith(k) for k in EXCLUDED_SUFFIX):
             continue
         problems.append(f"File nguồn chưa được xử lý: {s}")
     for path, *_ in records:
@@ -450,11 +487,14 @@ def main():
     build_v2()
     build_puzzles()
     build_v3_rest()
+    build_v4()
     build_c13()
     shutil.copyfile(Path(__file__).with_name("asset_final_README.md"), OUT / "README.md")
     write_manifest()
     problems = verify()
     print(f"asset_final: {len(records)} file")
+    for old_src, new_src in sorted(superseded.items()):
+        print(f"Đã thay: {old_src} -> {new_src}")
     for p in problems:
         print("LỖI:", p)
     sys.exit(1 if problems else 0)
