@@ -76,7 +76,12 @@ Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_00.png,asset_v02/Actors/ghost
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_01.png,asset_v02/Actors/ghost_3/01.png,copy,256,256,27307,
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_02.png,asset_v02/Actors/ghost_3/02.png,copy,256,256,39950,
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_03.png,asset_v02/Actors/ghost_3/03.png,copy,256,256,28181,
+Art/Clues/clue_C01_calendar_torn.png,asset_v04/Clues/cl_C01_calendar_torn.png,copy,1024,1024,1182899,"Vùng chữ để trống, chèn chữ trong game"
+Art/Clues/clue_C02_blueprint.png,asset_v04/Clues/cl_C02_blueprint.png,copy,1024,1024,1232310,"Vùng chữ để trống, chèn chữ trong game"
+Art/Clues/clue_C03_newspaper.png,asset_v04/Clues/cl_C03_newspaper.png,copy,1024,1024,1841736,"Vùng chữ để trống, chèn chữ trong game"
 Art/Clues/clue_C05_missing_list.png,asset_v01/Hotel_Assets_v01/documents/C05_missinglist.svg,svg->png x1,1024,1024,69669,"Chrome headless, font Arial của Windows"
+Art/Clues/clue_C06_khoa_diary.png,asset_v04/Clues/cl_C06_khoa_diary.png,copy,1024,1024,1412882,"Vùng chữ để trống, chèn chữ trong game"
+Art/Clues/clue_C07_ledger_page.png,asset_v04/Clues/cl_C07_ledger_page.png,copy,1024,1024,1593975,"Vùng chữ để trống, chèn chữ trong game"
 Art/Clues/clue_C08_letter_thu_ha.png,asset_v01/Hotel_Assets_v01/documents/C08_letter_thuha.svg,svg->png x1,1024,1024,62381,"Chrome headless, font Arial của Windows"
 Art/Clues/clue_C12_staff_photo_2004.png,asset_v03/Clues/C12_staff_2004.png,copy,1125,750,1643844,
 Art/Clues/clue_C13_locket_match.png,asset_v03/Clues/C12_staff_2004.png + asset_v01/Hotel_Assets_v01/items/I02_locket_closed_v01.png,ghép,1024,1024,434176,Trái: cắt từ C12. Phải: I02
@@ -87,7 +92,7 @@ Art/Endings/E1/ending_E1_02.png,asset_v03/Endings/E1/CS_E1_02.png,copy,1920,1080
 Art/Endings/E2/ending_E2_01.png,asset_v03/Endings/E2/CS_E2_01.png,copy,1920,1080,2722887,
 Art/Endings/E2/ending_E2_02.png,asset_v03/Endings/E2/CS_E2_02.png,copy,1920,1080,2090695,
 Art/Endings/E3/ending_E3_01.png,asset_v03/Endings/E3/CS_E3_01.png,copy,1920,1080,3404909,
-Art/Endings/E3/ending_E3_02.png,asset_v03/Endings/E3/CS_E3_02.png,copy,1920,1080,2771383,
+Art/Endings/E3/ending_E3_02.png,asset_v04/Endings/E3/CS_E3_02.png,copy,1920,1080,2786230,
 Art/Endings/E4/ending_E4_01.png,asset_v03/Endings/E4/CS_E4_01.png,copy,1920,1080,3170448,
 Art/Endings/E4/ending_E4_02.png,asset_v03/Endings/E4/CS_E4_02.png,copy,1920,1080,2877685,
 Art/Endings/E4/ending_E4_03.png,asset_v03/Endings/E4/CS_E4_03.png,copy,1920,1080,3335815,
@@ -253,13 +258,14 @@ Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_9.png,asset_v03/Puzzle/P06/key_8.png,c
 Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_backspace.png,asset_v03/Puzzle/P06/key_9.png,copy,164,94,678,
 Art/Puzzles/P06_OfficeSafe/puzzle_P06_key_confirm.png,asset_v03/Puzzle/P06/key_11.png,copy,164,94,691,
 Art/Puzzles/P06_OfficeSafe/puzzle_P06_layout.json,asset_v03/Puzzle/P06/layout.json,json,,,2657,Đã đổi tên file trong layers theo tên mới
-Art/Puzzles/P07_BoilerValves/puzzle_P07_background.png,asset_v03/Puzzle/P07/background.png,copy,1920,1080,36367,
-Art/Puzzles/P07_BoilerValves/puzzle_P07_layout.json,asset_v03/Puzzle/P07/layout.json,json,,,1214,Đã đổi tên file trong layers theo tên mới
-Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_1.png,asset_v03/Puzzle/P07/valve_1.png,copy,194,188,54847,
-Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_2.png,asset_v03/Puzzle/P07/valve_2.png,copy,194,188,54847,
-Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_3.png,asset_v03/Puzzle/P07/valve_3.png,copy,194,188,54847,
-Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_4.png,asset_v03/Puzzle/P07/valve_4.png,copy,194,188,54847,
-Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_5.png,asset_v03/Puzzle/P07/valve_5.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_background.png,asset_v04/Puzzle/P07/background.png,copy,1920,1080,802912,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_labels_vi.png,asset_v04/Puzzle/P07/labels_vi.png,copy,1920,1080,17251,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_layout.json,asset_v04/Puzzle/P07/layout.json,json,,,3389,Đã đổi tên file trong layers theo tên mới
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_1.png,asset_v04/Puzzle/P07/valve_1.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_2.png,asset_v04/Puzzle/P07/valve_2.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_3.png,asset_v04/Puzzle/P07/valve_3.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_4.png,asset_v04/Puzzle/P07/valve_4.png,copy,194,188,54847,
+Art/Puzzles/P07_BoilerValves/puzzle_P07_valve_5.png,asset_v04/Puzzle/P07/valve_5.png,copy,194,188,54847,
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_background.png,asset_v03/Puzzle/P08/background.png,copy,1920,1080,27471,
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_layout.json,asset_v03/Puzzle/P08/layout.json,json,,,1439,Đã đổi tên file trong layers theo tên mới
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_play.png,asset_v03/Puzzle/P08/play.png,copy,102,82,557,
@@ -377,4 +383,8 @@ Audio/SFX/sfx_ui_confirm.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_confirm.wav
 Audio/SFX/sfx_ui_error.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_error.wav,copy,,,16802,
 Audio/SFX/sfx_ui_tap.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_tap.wav,copy,,,4894,
 Audio/SFX/sfx_wardrobe_knock.wav,asset_v02/Audio/wardrobe_knock.wav,copy,,,103238,
+Audio/Voice/vo_tape_C09.ogg,asset_v04/Audio/P08/vo_tape_C09.ogg,copy,,,129626,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
+Audio/Voice/vo_tape_C10.ogg,asset_v04/Audio/P08/vo_tape_C10.ogg,copy,,,133304,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
+Audio/Voice/vo_tape_C11.ogg,asset_v04/Audio/P08/vo_tape_C11.ogg,copy,,,176673,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
 Data/music_box_notes.json,asset_v01/Hotel_Assets_v01/audio/audio_notes.json,copy,,,394,Tần số và thứ tự 5 nốt nhạc hộp
+Data/puzzle_P08_tape_transcript.json,asset_v04/Audio/P08/transcript.json,copy,,,1569,"Phụ đề 3 đoạn băng, mốc giây tính từ đầu file"
