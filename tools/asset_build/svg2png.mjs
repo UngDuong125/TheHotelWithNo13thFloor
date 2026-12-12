@@ -3,13 +3,27 @@
 // jobs.json: [{ "src": "<đường dẫn tuyệt đối .svg>", "out": "<.png>", "w": 360, "h": 80, "scale": 2 }]
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { tmpdir } from 'node:os';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const PORT = 9334;
-const jobs = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+// Chỉ đọc và ghi trong repo, để một đường dẫn sai trong jobs.json không ghi đè file ở nơi khác
+function insideRepo(p) {
+  const full = resolve(p);
+  if (!full.toLowerCase().startsWith((REPO + sep).toLowerCase())) {
+    console.error('svg2png: Đường dẫn nằm ngoài repo, dừng.');
+    process.exit(2);
+  }
+  return full;
+}
+
+const jobs = JSON.parse(readFileSync(insideRepo(process.argv[2] ?? ''), 'utf8')).map(j => ({
+  ...j, src: insideRepo(j.src), out: insideRepo(j.out),
+}));
 const profile = mkdtempSync(join(tmpdir(), 'svg2png-'));
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'], { stdio: 'ignore' });
@@ -51,7 +65,8 @@ try {
     await Promise.race([loaded, sleep(5000)]);
     await sleep(80);
     const r = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: j.w, height: j.h, scale: 1 } });
-    if (!r.result?.data) { failed++; console.error('LỖI', j.src, JSON.stringify(r.error)); continue; }
+    // Không in đường dẫn hay nội dung lỗi ra log. Script Python kiểm tra file đích nào bị thiếu.
+    if (!r.result?.data) { failed++; continue; }
     mkdirSync(dirname(j.out), { recursive: true });
     writeFileSync(j.out, Buffer.from(r.result.data, 'base64'));
   }
@@ -61,5 +76,4 @@ try {
   chrome.kill();
   try { rmSync(profile, { recursive: true, force: true }); } catch {}
 }
-console.log(`svg2png: ${jobs.length - failed}/${jobs.length} file`);
 process.exit(failed ? 1 : 0);
