@@ -1,54 +1,112 @@
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 
-// Builds walk and idle clips plus an Animator Controller for a character drawn in four directions,
-// with frames named <prefix>_walk_<dir>_00..NN. Parameters match PlayerMovement: LookX, LookY, Speed.
-// Clips are updated in place so references keep working; the controller is only created if missing.
+// Builds idle and moving clips plus an Animator Controller with parameters LookX, LookY, Speed.
+// Four-way sets have frames <prefix>_<move>_<dir>_NN for down, up, left, right.
+// Two-way sets are drawn facing right only (<prefix>_<move>_NN); the left clips set Flip X.
+// A two-way state blends on FaceX, which the character keeps at its last horizontal facing.
+// Clips and the controller are rewritten in place so their GUIDs, and the references to them, stay.
 public static class CharacterAnimationBuilder
 {
     const float FramesPerSecond = 8f;
     const string SpriteRoot = "Assets/_Project/Art/Characters/Sprites/";
     const string AnimationRoot = "Assets/_Project/Animations/";
 
-    static readonly (string name, Vector2 look)[] Directions =
+    static readonly (string name, Vector2 look)[] FourWay =
     {
         ("down", Vector2.down), ("up", Vector2.up), ("left", Vector2.left), ("right", Vector2.right),
     };
 
-    [MenuItem("Tools/Hotel/Build Chau Animations")]
-    public static void BuildChau() => Build("Chau", "chau");
+    static readonly (string name, Vector2 look)[] TwoWay =
+    {
+        ("left", Vector2.left), ("right", Vector2.right),
+    };
 
-    public static void Build(string folder, string prefix)
+    [MenuItem("Tools/Hotel/Build Chau Animations")]
+    public static void BuildChau()
+    {
+        string outDir = OutDir("Chau");
+        var idle = new AnimationClip[FourWay.Length];
+        var walk = new AnimationClip[FourWay.Length];
+        for (int i = 0; i < FourWay.Length; i++)
+        {
+            string dir = FourWay[i].name;
+            Sprite[] frames = LoadFrames("Chau", $"chau_walk_{dir}_");
+            idle[i] = WriteClip(outDir + $"chau_idle_{dir}.anim", frames.Take(1).ToArray(), false, null);
+            walk[i] = WriteClip(outDir + $"chau_walk_{dir}.anim", frames, true, null);
+        }
+        Finish(outDir + "chau.controller", FourWay, idle, "Walk", FourWay, walk);
+    }
+
+    [MenuItem("Tools/Hotel/Build Burned Shadow Animations")]
+    public static void BuildBurnedShadow()
+    {
+        string outDir = OutDir("BurnedShadow");
+        Sprite[] idleFrames = LoadFrames("BurnedShadow", "burned_shadow_idle_");
+        Sprite[] sideFrames = LoadFrames("BurnedShadow", "burned_shadow_patrol_");
+
+        // Idle is drawn from the side only; patrol also has front and back views.
+        var idle = new AnimationClip[TwoWay.Length];
+        for (int i = 0; i < TwoWay.Length; i++)
+        {
+            string dir = TwoWay[i].name;
+            idle[i] = WriteClip(outDir + $"burned_shadow_idle_{dir}.anim", idleFrames, true, TwoWay[i].look.x < 0);
+        }
+
+        var patrol = new AnimationClip[FourWay.Length];
+        for (int i = 0; i < FourWay.Length; i++)
+        {
+            string dir = FourWay[i].name;
+            Vector2 look = FourWay[i].look;
+            Sprite[] frames = look.x != 0 ? sideFrames : LoadFrames("BurnedShadow", $"burned_shadow_patrol_{dir}_");
+            patrol[i] = WriteClip(outDir + $"burned_shadow_patrol_{dir}.anim", frames, true, look.x < 0);
+        }
+        Finish(outDir + "burned_shadow.controller", TwoWay, idle, "Patrol", FourWay, patrol);
+    }
+
+    static string OutDir(string folder)
     {
         string outDir = AnimationRoot + folder + "/";
         Directory.CreateDirectory(outDir);
+        return outDir;
+    }
 
-        var walk = new AnimationClip[Directions.Length];
-        var idle = new AnimationClip[Directions.Length];
-        for (int i = 0; i < Directions.Length; i++)
-        {
-            string dir = Directions[i].name;
-            Sprite[] frames = LoadFrames(folder, $"{prefix}_walk_{dir}_");
-            walk[i] = WriteClip(outDir + $"{prefix}_walk_{dir}.anim", frames, loop: true);
-            idle[i] = WriteClip(outDir + $"{prefix}_idle_{dir}.anim", frames.Take(1).ToArray(), loop: false);
-        }
-
-        string controllerPath = outDir + prefix + ".controller";
+    static void Finish(string controllerPath, (string name, Vector2 look)[] idleDirections, AnimationClip[] idle,
+        string movingStateName, (string name, Vector2 look)[] movingDirections, AnimationClip[] moving)
+    {
+        AssetDatabase.SaveAssets();
         if (AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath) == null)
-            CreateController(controllerPath, walk, idle);
-
+        {
+            CreateController(controllerPath, idleDirections, idle, movingStateName, movingDirections, moving);
+        }
+        else
+        {
+            // Build a fresh one under the same file name elsewhere and copy the file over,
+            // so the .meta (and GUID) is kept.
+            const string TempFolder = AnimationRoot + "_Rebuild";
+            Directory.CreateDirectory(TempFolder);
+            string tempPath = TempFolder + "/" + Path.GetFileName(controllerPath);
+            CreateController(tempPath, idleDirections, idle, movingStateName, movingDirections, moving);
+            AssetDatabase.SaveAssets();
+            File.Copy(tempPath, controllerPath, true);
+            AssetDatabase.DeleteAsset(TempFolder);
+            AssetDatabase.ImportAsset(controllerPath, ImportAssetOptions.ForceUpdate);
+        }
         AssetDatabase.SaveAssets();
     }
 
     static Sprite[] LoadFrames(string folder, string namePrefix)
     {
         string[] guids = AssetDatabase.FindAssets(namePrefix + " t:Sprite", new[] { SpriteRoot + folder });
+        // Exact match on prefix + frame number, so "patrol_" does not also pick up "patrol_down_".
+        var framePattern = new Regex("^" + Regex.Escape(namePrefix) + @"\d+$");
         Sprite[] frames = guids
             .Select(AssetDatabase.GUIDToAssetPath)
-            .Where(p => Path.GetFileNameWithoutExtension(p).StartsWith(namePrefix))
+            .Where(p => framePattern.IsMatch(Path.GetFileNameWithoutExtension(p)))
             .OrderBy(p => p)
             .Select(AssetDatabase.LoadAssetAtPath<Sprite>)
             .ToArray();
@@ -57,7 +115,8 @@ public static class CharacterAnimationBuilder
         return frames;
     }
 
-    static AnimationClip WriteClip(string path, Sprite[] frames, bool loop)
+    // flipX null leaves Flip X untouched; true or false keys it so switching clips resets it.
+    static AnimationClip WriteClip(string path, Sprite[] frames, bool loop, bool? flipX)
     {
         var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
         if (clip == null)
@@ -73,6 +132,12 @@ public static class CharacterAnimationBuilder
         var binding = EditorCurveBinding.PPtrCurve("", typeof(SpriteRenderer), "m_Sprite");
         AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
 
+        if (flipX.HasValue)
+        {
+            var flipBinding = EditorCurveBinding.FloatCurve("", typeof(SpriteRenderer), "m_FlipX");
+            AnimationUtility.SetEditorCurve(clip, flipBinding, AnimationCurve.Constant(0, 0, flipX.Value ? 1 : 0));
+        }
+
         var settings = AnimationUtility.GetAnimationClipSettings(clip);
         settings.loopTime = loop;
         AnimationUtility.SetAnimationClipSettings(clip, settings);
@@ -80,29 +145,46 @@ public static class CharacterAnimationBuilder
         return clip;
     }
 
-    static void CreateController(string path, AnimationClip[] walk, AnimationClip[] idle)
+    static void CreateController(string path, (string name, Vector2 look)[] idleDirections, AnimationClip[] idle,
+        string movingStateName, (string name, Vector2 look)[] movingDirections, AnimationClip[] moving)
     {
         var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
         controller.AddParameter("LookX", AnimatorControllerParameterType.Float);
         controller.AddParameter("LookY", AnimatorControllerParameterType.Float);
         controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+        if (idleDirections.Length == 2 || movingDirections.Length == 2)
+            controller.AddParameter("FaceX", AnimatorControllerParameterType.Float);
 
-        AnimatorState idleState = AddDirectionalState(controller, "Idle", idle);
-        AnimatorState walkState = AddDirectionalState(controller, "Walk", walk);
+        AnimatorState idleState = AddDirectionalState(controller, "Idle", idleDirections, idle);
+        AnimatorState movingState = AddDirectionalState(controller, movingStateName, movingDirections, moving);
         controller.layers[0].stateMachine.defaultState = idleState;
 
-        AddTransition(idleState, walkState, AnimatorConditionMode.Greater);
-        AddTransition(walkState, idleState, AnimatorConditionMode.Less);
+        AddTransition(idleState, movingState, AnimatorConditionMode.Greater);
+        AddTransition(movingState, idleState, AnimatorConditionMode.Less);
     }
 
-    static AnimatorState AddDirectionalState(AnimatorController controller, string name, AnimationClip[] clips)
+    static AnimatorState AddDirectionalState(AnimatorController controller, string name,
+        (string name, Vector2 look)[] directions, AnimationClip[] clips)
     {
         AnimatorState state = controller.CreateBlendTreeInController(name, out BlendTree tree, 0);
+
+        // A 2D directional tree with only left and right does not settle on one clip, so the
+        // left clip's Flip X leaks into the right; a 1D tree picks exactly one.
+        if (directions.Length == 2)
+        {
+            tree.blendParameter = "FaceX";
+            tree.blendType = BlendTreeType.Simple1D;
+            tree.useAutomaticThresholds = false;
+            for (int i = 0; i < directions.Length; i++)
+                tree.AddChild(clips[i], directions[i].look.x);
+            return state;
+        }
+
         tree.blendType = BlendTreeType.SimpleDirectional2D;
         tree.blendParameter = "LookX";
         tree.blendParameterY = "LookY";
-        for (int i = 0; i < Directions.Length; i++)
-            tree.AddChild(clips[i], Directions[i].look);
+        for (int i = 0; i < directions.Length; i++)
+            tree.AddChild(clips[i], directions[i].look);
         return state;
     }
 
