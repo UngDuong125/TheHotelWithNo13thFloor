@@ -581,6 +581,8 @@ MonoBehaviour:
   drainPerSecond: 0.1
   timeInvincible: 2
   blinkInterval: 0.1
+  sceneOnCollapse: L02
+  lossSound: {fileID: 8300000, guid: ff7cb2fd163b73b4fbda18c19a5ca9ad, type: 3}
 --- !u!114 &398961171 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7796919977598471638, guid: be109685df7281640b56fb1cc16b5be9, type: 3}

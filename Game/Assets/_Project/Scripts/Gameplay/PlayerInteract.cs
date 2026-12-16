@@ -5,6 +5,8 @@ using UnityEngine;
 public class PlayerInteract : MonoBehaviour
 {
     [SerializeField] float reach = 0.6f;
+    [Tooltip("Wardrobe door, played on hiding and on coming out.")]
+    [SerializeField] AudioClip doorSound;
 
     public bool isHidden => hidingIn != null;
 
@@ -12,6 +14,7 @@ public class PlayerInteract : MonoBehaviour
     Rigidbody2D body;
     PlayerMovement movement;
     SpriteRenderer spriteRenderer;
+    AudioSource audioSource;
     Collider2D feet;
     Wardrobe hidingIn;
 
@@ -20,6 +23,7 @@ public class PlayerInteract : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         movement = GetComponent<PlayerMovement>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
         feet = GetComponent<Collider2D>();
         controls = new GameControls();
     }
@@ -63,6 +67,7 @@ public class PlayerInteract : MonoBehaviour
 
     void SetVisible(bool visible)
     {
+        audioSource.PlayOneShot(doorSound);
         movement.enabled = visible;
         spriteRenderer.enabled = visible;
         feet.enabled = visible;

@@ -210,6 +210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   reach: 0.6
+  doorSound: {fileID: 8300000, guid: e43a51c2524916a4ab56e2730cf7e5f1, type: 3}
 --- !u!82 &8712642043333371491
 AudioSource:
   m_ObjectHideFlags: 0

@@ -11,16 +11,19 @@ public class Sanity : MonoBehaviour
     // Meant to be the lobby L01, but the demo has no L01 scene yet, so the reception L02 stands in.
     [Tooltip("Scene Chau is sent to when sanity runs out.")]
     [SerializeField] string sceneOnCollapse = "L02";
+    [SerializeField] AudioClip lossSound;
 
     public float current { get; private set; }
 
     SpriteRenderer spriteRenderer;
+    AudioSource audioSource;
     bool isInvincible;
     float invincibleTimer;
 
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
         current = maxSanity;
     }
 
@@ -48,6 +51,7 @@ public class Sanity : MonoBehaviour
                 return;
             isInvincible = true;
             invincibleTimer = timeInvincible;
+            audioSource.PlayOneShot(lossSound);
         }
         SetSanity(current + amount);
     }
