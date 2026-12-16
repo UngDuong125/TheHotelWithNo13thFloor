@@ -1,0 +1,70 @@
+using UnityEngine;
+
+// Like talking to an NPC in Ruby's Adventure: on the key press, look for something on the
+// Interactable layer around Chau's feet. Hiding switches off everything that lets Chau be seen or touched.
+public class PlayerInteract : MonoBehaviour
+{
+    [SerializeField] float reach = 0.6f;
+
+    public bool isHidden => hidingIn != null;
+
+    GameControls controls;
+    Rigidbody2D body;
+    PlayerMovement movement;
+    SpriteRenderer spriteRenderer;
+    Collider2D feet;
+    Wardrobe hidingIn;
+
+    void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+        movement = GetComponent<PlayerMovement>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        feet = GetComponent<Collider2D>();
+        controls = new GameControls();
+    }
+
+    void OnEnable() => controls.Player.Interact.Enable();
+
+    void OnDisable() => controls.Player.Interact.Disable();
+
+    void Update()
+    {
+        if (!controls.Player.Interact.WasPressedThisFrame())
+            return;
+
+        if (isHidden)
+        {
+            hidingIn.Leave();
+            return;
+        }
+
+        Collider2D hit = Physics2D.OverlapCircle(body.position, reach, LayerMask.GetMask("Interactable"));
+        if (hit != null)
+        {
+            Wardrobe wardrobe = hit.GetComponent<Wardrobe>();
+            if (wardrobe != null)
+                wardrobe.Enter(this);
+        }
+    }
+
+    public void HideIn(Wardrobe wardrobe)
+    {
+        hidingIn = wardrobe;
+        body.velocity = Vector2.zero;
+        SetVisible(false);
+    }
+
+    public void ComeOut()
+    {
+        hidingIn = null;
+        SetVisible(true);
+    }
+
+    void SetVisible(bool visible)
+    {
+        movement.enabled = visible;
+        spriteRenderer.enabled = visible;
+        feet.enabled = visible;
+    }
+}
