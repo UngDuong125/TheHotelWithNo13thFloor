@@ -7,7 +7,7 @@ public class BurnedShadow : MonoBehaviour
     [SerializeField] Transform[] waypoints;
     [SerializeField] float speed = 1.6f;
     [SerializeField] float pauseTime = 1.5f;
-    [Tooltip("docs/01 section 4.6: meeting the Burned Shadow costs 15 sanity.")]
+    [Tooltip("Sanity Chau loses each time the Burned Shadow touches her.")]
     [SerializeField] float sanityDamage = 15f;
     [Tooltip("Slower than Chau (3) so she can still reach a wardrobe.")]
     [SerializeField] float huntSpeed = 2.4f;

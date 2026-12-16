@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Sanity on floor 13 (docs/01 section 4.6): 0 to 100, drains over time, events subtract more.
+// Sanity on floor 13: 0 to 100, drains slowly over time, and scares such as the Burned Shadow subtract more.
 public class Sanity : MonoBehaviour
 {
     [SerializeField] float maxSanity = 100f;
@@ -9,6 +8,9 @@ public class Sanity : MonoBehaviour
     [SerializeField] float drainPerSecond = 0.1f;
     [SerializeField] float timeInvincible = 2f;
     [SerializeField] float blinkInterval = 0.1f;
+    // Meant to be the lobby L01, but the demo has no L01 scene yet, so the reception L02 stands in.
+    [Tooltip("Scene Chau is sent to when sanity runs out.")]
+    [SerializeField] string sceneOnCollapse = "L02";
 
     public float current { get; private set; }
 
@@ -55,8 +57,8 @@ public class Sanity : MonoBehaviour
         current = Mathf.Clamp(value, 0, maxSanity);
         SanityBar.instance.SetValue(current, maxSanity);
 
-        // Temporary until scene transitions exist: docs/03 sends the player back to the lobby instead.
+        // Runs every frame once sanity is 0; SceneFader ignores calls after the first.
         if (current <= 0)
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneFader.instance.FadeTo(sceneOnCollapse);
     }
 }
