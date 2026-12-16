@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// A wardrobe Chau can hide in. docs/04 P10: never hide in one with burn marks; it costs sanity
+// A wardrobe Chau can hide in. One with burn marks is a trap: hiding in it costs sanity
 // and Chau is thrown out.
 public class Wardrobe : MonoBehaviour
 {

@@ -8,7 +8,7 @@ public class SpriteImportRules : AssetPostprocessor
     const string CharacterRoot = "Assets/_Project/Art/Characters/Sprites/";
     const string MapRoot = "Assets/_Project/Art/Maps/";
 
-    // Every character frame is a 256 px canvas with feet 16 px above the bottom (asset_final/README.md).
+    // Every character frame is a 256 px canvas with feet 16 px above the bottom.
     static readonly Vector2 FeetPivot = new Vector2(0.5f, 0.0625f);
 
     // Maps (about 540 px wide) are shown at 3x so that 256 px character frames fit their floors.

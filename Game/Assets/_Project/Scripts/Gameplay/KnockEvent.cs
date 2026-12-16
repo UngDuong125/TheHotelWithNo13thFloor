@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// docs/04 P10: a knock warns that the Burned Shadow is coming, and the player must hide.
+// A knock warns that the Burned Shadow is coming, and the player must hide.
 // Each knock scorches one wardrobe at random, then after a few seconds the hunt begins.
 public class KnockEvent : MonoBehaviour
 {
