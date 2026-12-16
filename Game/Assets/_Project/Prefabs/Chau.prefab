@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 588222195300083045}
   - component: {fileID: 2232126046897507491}
   - component: {fileID: 8183441519396784238}
+  - component: {fileID: 7796919977598471638}
   m_Layer: 0
   m_Name: Chau
   m_TagString: Untagged
@@ -194,3 +195,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 3
+--- !u!114 &7796919977598471638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7515717656017545537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a421ae9397f3724d950c25b03ed3aba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  reach: 0.6
