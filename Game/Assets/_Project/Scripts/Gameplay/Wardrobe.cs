@@ -43,6 +43,16 @@ public class Wardrobe : MonoBehaviour
         occupant = null;
     }
 
+    // Called when the hunt starts: staying in a wardrobe that turned scorched gets Chau caught.
+    public void ThrowOutIfScorched()
+    {
+        if (!isScorched || occupant == null)
+            return;
+        PlayerInteract chau = occupant;
+        Leave();
+        Catch(chau);
+    }
+
     void Catch(PlayerInteract chau)
     {
         Sanity sanity = chau.GetComponent<Sanity>();
