@@ -49,7 +49,7 @@ public class NonPlayerCharacter : MonoBehaviour
         DialogueScene scene = conversation.scene != null ? conversation.scene : OneLine(conversation.line);
         if (conversation.once && conversation.scene != null)
             DialogueVariables.Set(PlayedVariable(conversation.scene), 1);
-        runner.StartDialogue(scene);
+        runner.StartDialogue(scene, npcName);
     }
 
     Conversation Pick()

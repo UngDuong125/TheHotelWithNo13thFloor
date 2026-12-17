@@ -4,7 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Shows a choice's consequence: when a trust variable changes, a small panel in the top-right corner reads
+// For trust changes that the dialogue box does not show (outside a conversation, or an NPC who is not in it,
+// e.g. telling Hanh about Tuan): a small panel in the top-right corner reads
 // "Thiện cảm · Hạnh  +2" and its 0-10 bar slides from the old value to the new one, then fades out.
 // The bar works like the health bar in Ruby's Adventure: the fill sits inside a Mask and the mask's width
 // is set to originalSize * value. Changes that come in a row are shown one after another.
@@ -54,6 +55,9 @@ public class TrustPopup : MonoBehaviour
     void OnVariableChanged(string variable, int from, int to)
     {
         if (!Trust.IsTrust(variable))
+            return;
+        // The NPC in the conversation shows the change under their portrait already.
+        if (DialogueTrustMeter.instance != null && DialogueTrustMeter.instance.shownVariable == variable)
             return;
         pending.Enqueue(new Change { variable = variable, from = from, to = to });
         if (showing == null)

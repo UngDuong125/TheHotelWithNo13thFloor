@@ -28,6 +28,15 @@ public static class Trust
 
     public static int StartValue(string variable) => Find(variable)?.start ?? 0;
 
+    // "Hạnh" -> "trust_hanh"; null for a speaker with no trust (Châu, narration, extras).
+    public static string VariableOf(string speaker)
+    {
+        foreach (KeyValuePair<string, Npc> entry in npcs)
+            if (entry.Value.name == speaker)
+                return Prefix + entry.Key;
+        return null;
+    }
+
     // "trust_hanh" -> "Thiện cảm · Hạnh"
     public static string Title(string variable)
     {

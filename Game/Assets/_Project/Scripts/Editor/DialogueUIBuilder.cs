@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Menu Tools > Dialogue > Build DialogueBox Prefab. Creates Prefabs/DialogueBox.prefab (Canvas, runner, box,
-// speaker portrait, trust popup) and Prefabs/DialogueChoiceButton.prefab. Drag DialogueBox into a scene
+// portraits on both sides, trust meter of the NPC being talked to, trust popup) and Prefabs/DialogueChoiceButton.prefab. Drag DialogueBox into a scene
 // afterwards, plus an EventSystem if the scene has none.
 public static class DialogueUIBuilder
 {
@@ -45,31 +45,23 @@ public static class DialogueUIBuilder
         rootRect.anchoredPosition = new Vector2(0, 30);
         rootRect.sizeDelta = new Vector2(0, 280);
 
-        // Portrait on the left, 2:3 like the art. The text starts right of it.
-        GameObject portrait = NewImage("Portrait", root.transform, null);
-        var portraitImage = portrait.GetComponent<Image>();
-        portraitImage.type = Image.Type.Simple;
-        portraitImage.preserveAspect = true;
-        portraitImage.raycastTarget = false;
-        var portraitRect = (RectTransform)portrait.transform;
-        portraitRect.anchorMin = portraitRect.anchorMax = new Vector2(0, 0.5f);
-        portraitRect.pivot = new Vector2(0, 0.5f);
-        portraitRect.anchoredPosition = new Vector2(30, 0);
-        portraitRect.sizeDelta = new Vector2(160, 240);
+        // Portraits stand on the top edge of the box, 2:3 like the art: NPCs on the left, Chau on the right.
+        Image leftPortrait = NewPortrait("PortraitLeft", root.transform, left: true);
+        Image rightPortrait = NewPortrait("PortraitRight", root.transform, left: false);
 
-        const float textLeft = 220;
         TMP_Text speaker = NewText("Speaker", root.transform, 40, FontStyles.Bold);
         speaker.color = new Color32(232, 196, 122, 255);
-        Place(speaker.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(textLeft, -75), new Vector2(-40, -20));
+        Place(speaker.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(160, -55), new Vector2(-100, 0));
 
         TMP_Text line = NewText("Line", root.transform, 34, FontStyles.Normal);
-        Place(line.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(textLeft, 25), new Vector2(-40, -85));
+        Place(line.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(160, 55), new Vector2(-100, -55));
 
         // Choices sit above the box so they never cover the text.
         var choices = new GameObject("Choices", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
         choices.transform.SetParent(root.transform, false);
         var choicesRect = (RectTransform)choices.transform;
-        Place(choicesRect, new Vector2(0.1f, 1), new Vector2(0.9f, 1), Vector2.zero, Vector2.zero);
+        // Between the two portraits (each about 23% of the box wide).
+        Place(choicesRect, new Vector2(0.25f, 1), new Vector2(0.75f, 1), new Vector2(0, 12), new Vector2(0, 12));
         choicesRect.pivot = new Vector2(0.5f, 0f);
         var layout = choices.GetComponent<VerticalLayoutGroup>();
         layout.spacing = 10;
@@ -85,7 +77,8 @@ public static class DialogueUIBuilder
         so.FindProperty("lineText").objectReferenceValue = line;
         so.FindProperty("choiceContainer").objectReferenceValue = choicesRect;
         so.FindProperty("choiceButtonPrefab").objectReferenceValue = buttonPrefab;
-        so.FindProperty("portraitImage").objectReferenceValue = portraitImage;
+        so.FindProperty("leftPortrait").objectReferenceValue = leftPortrait;
+        so.FindProperty("rightPortrait").objectReferenceValue = rightPortrait;
         SerializedProperty list = so.FindProperty("portraits");
         list.arraySize = Portraits.Length;
         for (int i = 0; i < Portraits.Length; i++)
@@ -97,12 +90,80 @@ public static class DialogueUIBuilder
         }
         so.ApplyModifiedPropertiesWithoutUndo();
 
+        BuildTrustMeter(canvasObject, root.transform);
         BuildTrustPopup(canvasObject.transform);
 
         PrefabUtility.SaveAsPrefabAsset(canvasObject, PrefabRoot + "DialogueBox.prefab");
         Object.DestroyImmediate(canvasObject);
         AssetDatabase.SaveAssets();
         Debug.Log("Built Prefabs/DialogueBox.prefab. Drag it into the UI scene, plus an EventSystem if the scene has none.");
+    }
+
+    static Image NewPortrait(string name, Transform box, bool left)
+    {
+        GameObject portrait = NewImage(name, box, null);
+        var image = portrait.GetComponent<Image>();
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        var rect = (RectTransform)portrait.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(left ? 0 : 1, 1);
+        rect.pivot = new Vector2(left ? 0 : 1, 0);
+        rect.anchoredPosition = new Vector2(left ? 27 : -27, 0);
+        rect.sizeDelta = new Vector2(320, 480);
+        portrait.transform.SetAsFirstSibling(); // behind the box frame's text
+        portrait.SetActive(false);
+        return image;
+    }
+
+    // Band across the foot of the left (NPC) portrait: "Thiện cảm · Hạnh  5/10", a bar, and +2 / -1.
+    static void BuildTrustMeter(GameObject canvasObject, Transform box)
+    {
+        const float width = 320, height = 74, pad = 14;
+        GameObject band = NewImage("TrustMeter", box, null);
+        band.GetComponent<Image>().color = new Color32(20, 19, 17, 220);
+        band.GetComponent<Image>().raycastTarget = false;
+        var rect = (RectTransform)band.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
+        rect.pivot = new Vector2(0, 0);
+        rect.anchoredPosition = new Vector2(27, 0);
+        rect.sizeDelta = new Vector2(width, height);
+
+        TMP_Text title = NewText("Title", band.transform, 22, FontStyles.Bold);
+        title.color = new Color32(232, 196, 122, 255);
+        Place(title.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(pad, -40), new Vector2(-80, -8));
+        TMP_Text value = NewText("Value", band.transform, 22, FontStyles.Normal);
+        value.alignment = TextAlignmentOptions.TopRight;
+        Place(value.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-80, -40), new Vector2(-pad, -8));
+
+        const float barWidth = width - 2 * pad, barHeight = 12;
+        GameObject back = NewImage("BarBack", band.transform, null);
+        back.GetComponent<Image>().color = new Color(1, 1, 1, 0.12f);
+        Place((RectTransform)back.transform, Vector2.zero, Vector2.zero, new Vector2(pad, pad), new Vector2(pad + barWidth, pad + barHeight));
+        GameObject mask = NewImage("Mask", back.transform, null);
+        mask.AddComponent<Mask>().showMaskGraphic = false;
+        // Pivot on the left before placing, so the bar shrinks toward its left end.
+        ((RectTransform)mask.transform).pivot = new Vector2(0, 0.5f);
+        Place((RectTransform)mask.transform, Vector2.zero, new Vector2(0, 1), Vector2.zero, new Vector2(barWidth, 0));
+        GameObject fill = NewImage("Fill", mask.transform, null);
+        Place((RectTransform)fill.transform, Vector2.zero, new Vector2(0, 1), Vector2.zero, new Vector2(barWidth, 0));
+
+        // The change floats just above the band.
+        TMP_Text delta = NewText("Delta", band.transform, 40, FontStyles.Bold);
+        delta.alignment = TextAlignmentOptions.BottomRight;
+        Place(delta.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-120, 0), new Vector2(-pad, 52));
+
+        band.SetActive(false);
+
+        // The component lives on the always-active canvas so its coroutines run while the band is hidden.
+        var meter = canvasObject.AddComponent<DialogueTrustMeter>();
+        var so = new SerializedObject(meter);
+        so.FindProperty("root").objectReferenceValue = band;
+        so.FindProperty("titleText").objectReferenceValue = title;
+        so.FindProperty("valueText").objectReferenceValue = value;
+        so.FindProperty("deltaText").objectReferenceValue = delta;
+        so.FindProperty("mask").objectReferenceValue = mask.GetComponent<Image>();
+        so.FindProperty("fill").objectReferenceValue = fill.GetComponent<Image>();
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     // Top-right panel (the clock goes top-left): title, +/- delta, and a 0-10 bar whose mask width follows the value.

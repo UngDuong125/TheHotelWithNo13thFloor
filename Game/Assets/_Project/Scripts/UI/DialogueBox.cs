@@ -6,7 +6,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Bottom-of-screen box: speaker portrait and name, typewriter text, and a column of choice buttons.
+// Bottom-of-screen box: typewriter text, speaker name, and a column of choice buttons.
+// Portraits stand on top of the box: the NPC on the left, Chau on the right. The one speaking is lit,
+// the other dimmed; narration dims both. The NPC side shows the conversation partner from the start.
 // Click, Space, Enter or E finishes the typing first, then moves to the next line.
 // Choices can be clicked or picked with the number keys 1-9.
 // While a dialogue runs, a clear full-screen blocker stops clicks from reaching the scene's hotspots.
@@ -25,9 +27,14 @@ public class DialogueBox : MonoBehaviour
     [SerializeField] RectTransform choiceContainer;
     [SerializeField] Button choiceButtonPrefab;
     [SerializeField] float charactersPerSecond = 40f;
-    [Tooltip("Optional. Shows the speaker's face; hidden for narration or a speaker with no portrait.")]
-    [SerializeField] Image portraitImage;
+    [Tooltip("Optional. NPC portraits stand here, on the left of the box.")]
+    [SerializeField] Image leftPortrait;
+    [Tooltip("Optional. Chau's portrait stands here, on the right of the box.")]
+    [SerializeField] Image rightPortrait;
     [SerializeField] List<SpeakerPortrait> portraits = new List<SpeakerPortrait>();
+    [Tooltip("Speakers shown on the right; everyone else goes on the left.")]
+    [SerializeField] List<string> rightSideSpeakers = new List<string> { "Châu" };
+    [SerializeField] Color dimmedColor = new Color(0.45f, 0.45f, 0.45f, 1f);
 
     DialogueRunner runner;
     Coroutine typing;
@@ -35,17 +42,21 @@ public class DialogueBox : MonoBehaviour
     readonly List<Button> choiceButtons = new List<Button>();
     GameObject blocker;
     int choiceFrame = -1;
+    float nameInsetLeft, nameInsetRight;
 
     bool choicesVisible => choiceButtons.Count > 0;
 
     void Awake()
     {
         blocker = CreateBlocker();
+        nameInsetLeft = speakerText.rectTransform.offsetMin.x;
+        nameInsetRight = -speakerText.rectTransform.offsetMax.x;
     }
 
     void Start()
     {
         runner = DialogueRunner.instance;
+        runner.Started += ResetPortraits;
         runner.LineShown += ShowLine;
         runner.ChoicesShown += ShowChoices;
         runner.Finished += Hide;
@@ -56,6 +67,7 @@ public class DialogueBox : MonoBehaviour
     {
         if (runner == null)
             return;
+        runner.Started -= ResetPortraits;
         runner.LineShown -= ShowLine;
         runner.ChoicesShown -= ShowChoices;
         runner.Finished -= Hide;
@@ -114,6 +126,12 @@ public class DialogueBox : MonoBehaviour
         ClearChoices();
         speakerText.text = speaker;
         speakerText.gameObject.SetActive(speaker != "");
+        // The name sits on the same side as the speaker's portrait, at the same inset from that edge.
+        bool right = IsRightSide(speaker);
+        speakerText.alignment = right ? TextAlignmentOptions.TopRight : TextAlignmentOptions.TopLeft;
+        RectTransform nameRect = speakerText.rectTransform;
+        nameRect.offsetMin = new Vector2(right ? nameInsetRight : nameInsetLeft, nameRect.offsetMin.y);
+        nameRect.offsetMax = new Vector2(-(right ? nameInsetLeft : nameInsetRight), nameRect.offsetMax.y);
         ShowPortrait(speaker);
         lineText.text = text;
         lineText.maxVisibleCharacters = 0;
@@ -124,16 +142,48 @@ public class DialogueBox : MonoBehaviour
         typing = StartCoroutine(Type(text.Length));
     }
 
-    void ShowPortrait(string speaker)
+    bool IsRightSide(string speaker) => rightSideSpeakers.Contains(speaker);
+
+    Sprite PortraitOf(string speaker)
     {
-        if (portraitImage == null)
-            return;
-        Sprite sprite = null;
         foreach (SpeakerPortrait entry in portraits)
             if (entry.speaker == speaker)
-                sprite = entry.portrait;
-        portraitImage.sprite = sprite;
-        portraitImage.gameObject.SetActive(sprite != null);
+                return entry.portrait;
+        return null;
+    }
+
+    // New conversation: only the partner stands on the left, dimmed until they speak.
+    void ResetPortraits()
+    {
+        Place(leftPortrait, PortraitOf(runner.partner));
+        Place(rightPortrait, null);
+        Light(leftPortrait, false);
+    }
+
+    // The speaker steps onto their side and is lit; the other side keeps whoever stood there, dimmed.
+    // Narration, or a speaker with no portrait, dims both.
+    void ShowPortrait(string speaker)
+    {
+        Sprite sprite = PortraitOf(speaker);
+        Image speakerSide = sprite == null ? null : IsRightSide(speaker) ? rightPortrait : leftPortrait;
+        if (speakerSide != null)
+            Place(speakerSide, sprite);
+        Light(leftPortrait, speakerSide != null && speakerSide == leftPortrait);
+        Light(rightPortrait, speakerSide != null && speakerSide == rightPortrait);
+    }
+
+    static void Place(Image side, Sprite sprite)
+    {
+        if (side == null)
+            return;
+        side.sprite = sprite;
+        side.gameObject.SetActive(sprite != null);
+    }
+
+    void Light(Image side, bool lit)
+    {
+        if (side != null)
+            side.color = lit ? Color.white : dimmedColor;
     }
 
     IEnumerator Type(int length)
@@ -161,6 +211,9 @@ public class DialogueBox : MonoBehaviour
     {
         Show();
         ClearChoices();
+        // Chau is the one answering.
+        if (rightSideSpeakers.Count > 0)
+            ShowPortrait(rightSideSpeakers[0]);
         for (int i = 0; i < choices.Count; i++)
         {
             int index = i;

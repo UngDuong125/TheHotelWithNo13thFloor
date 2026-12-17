@@ -29,11 +29,16 @@ public class DialogueRunner : MonoBehaviour
 
     void Awake() => instance = this;
 
-    public void StartDialogue(DialogueScene dialogueScene)
+    // Who Chau is talking to ("Hạnh"), so the box can show their portrait and trust from the first line.
+    // Null when unknown: the box then takes the first NPC who speaks.
+    public string partner { get; private set; }
+
+    public void StartDialogue(DialogueScene dialogueScene, string partnerName = null)
     {
         if (isRunning || dialogueScene == null || dialogueScene.nodes.Count == 0)
             return;
         scene = dialogueScene;
+        partner = partnerName;
         startedFrame = Time.frameCount;
         Started?.Invoke();
         EnterNode(scene.nodes[0]);
