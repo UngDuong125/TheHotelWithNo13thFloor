@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Plays a DialogueScene asset. Keeps the same events and methods as the old ink runner,
+// so DialogueBox and the prefab need no changes.
+public class DialogueRunner : MonoBehaviour
+{
+    public static DialogueRunner instance { get; private set; }
+
+    public bool isRunning => scene != null;
+
+    public event Action<string, string> LineShown;      // speaker, text
+    public event Action<IReadOnlyList<string>> ChoicesShown;
+    public event Action Finished;
+    public event Action<string> GameEvent;              // markers like "Mở P01", raised when a node is entered
+
+    DialogueScene scene;
+    DialogueNode node;
+    int lineIndex;
+    List<DialogueChoice> shownChoices;
+
+    void Awake() => instance = this;
+
+    public void StartDialogue(DialogueScene dialogueScene)
+    {
+        if (isRunning || dialogueScene == null || dialogueScene.nodes.Count == 0)
+            return;
+        scene = dialogueScene;
+        EnterNode(scene.nodes[0]);
+        Advance();
+    }
+
+    // Shows the next line, or the choices, or follows the node to the next one, or ends the dialogue.
+    public void Advance()
+    {
+        while (scene != null && shownChoices == null)
+        {
+            if (lineIndex < node.lines.Count)
+            {
+                DialogueLine line = node.lines[lineIndex++];
+                LineShown?.Invoke(line.speaker, line.text);
+                return;
+            }
+
+            if (node.choices.Count > 0)
+            {
+                shownChoices = node.choices;
+                var texts = new List<string>();
+                foreach (DialogueChoice choice in shownChoices)
+                    texts.Add(choice.text);
+                ChoicesShown?.Invoke(texts);
+                return;
+            }
+
+            GoTo(NextOf(node));
+        }
+    }
+
+    public void Choose(int index)
+    {
+        if (shownChoices == null || index < 0 || index >= shownChoices.Count)
+            return;
+        string next = shownChoices[index].next;
+        shownChoices = null;
+        GoTo(next);
+        Advance();
+    }
+
+    string NextOf(DialogueNode current)
+    {
+        foreach (DialogueBranch branch in current.branches)
+            if (DialogueVariables.Compare(branch.variable, branch.op, branch.value))
+                return branch.next;
+        return current.next;
+    }
+
+    void GoTo(string id)
+    {
+        if (string.IsNullOrEmpty(id))
+        {
+            Finish();
+            return;
+        }
+
+        DialogueNode target = scene.Find(id);
+        if (target == null)
+        {
+            Debug.LogWarning("Dialogue '" + scene.sceneId + "' has no node '" + id + "'.");
+            Finish();
+            return;
+        }
+        EnterNode(target);
+    }
+
+    void EnterNode(DialogueNode entered)
+    {
+        node = entered;
+        lineIndex = 0;
+        foreach (DialogueEffect effect in node.effects)
+            DialogueVariables.Apply(effect);
+        foreach (string gameEvent in node.events)
+            GameEvent?.Invoke(gameEvent);
+    }
+
+    void Finish()
+    {
+        scene = null;
+        node = null;
+        shownChoices = null;
+        Finished?.Invoke();
+    }
+}

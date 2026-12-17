@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT03_v1
+  m_EditorClassIdentifier: 
+  sceneId: HT03_v1
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "M\u1EDF P01 \u2014 Ch\u1ECDn ch\xECa kh\u1EDBp v\u1EDBi ghi ch\xFA. Sau \u0111\xF3
+      g\u1ECDi ht03_v1_sai ho\u1EB7c ht03_v1_dung."
+    lines:
+    - speaker: 
+      text: "M\u1ED9t ng\u01B0\u1EDDi kh\xE1ch d\u1ED1c t\xFAi \xE1o l\xEAn qu\u1EA7y.
+        V\xE0i \u0111\u1ED3ng xu l\u0103n ra. Ch\xE2u ch\u1EB7n m\u1ED9t \u0111\u1ED3ng
+        \u1EDF m\xE9p b\xE0n."
+    - speaker: "Kh\xE1ch"
+      text: "C\u1EA3m \u01A1n em. N\xE3y gi\u1EDD c\xF3 ai g\u1EEDi l\u1EA1i ch\xECa
+        kh\xF3a ph\xF2ng kh\xF4ng?"
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1 c\xF3 m\u1EA5y c\xE1i. Anh cho em xin t\xEAn v\u1EDBi s\u1ED1
+        ph\xF2ng \u1EA1."
+    - speaker: 
+      text: "Kh\xE1ch \u0111\u01B0a gi\u1EA5y t\u1EDD. Ch\xE2u \u0111\u1ED1i chi\u1EBFu
+        v\u1EDBi s\u1ED5 kh\xE1ch ph\xF2ng 502."
+    - speaker: "Kh\xE1ch"
+      text: "L\xFAc xu\u1ED1ng \u0103n anh c\xF2n c\u1EA7m. \u0110\u1EE9ng d\u1EADy
+        \u0111i v\u1EC1 th\xEC m\u1EA5t."
+    - speaker: "Ch\xE2u"
+      text: "Anh c\xF3 nh\u1EDB ch\xECa c\u1EE7a m\xECnh tr\xF4ng th\u1EBF n\xE0o
+        kh\xF4ng?"
+    - speaker: "Kh\xE1ch"
+      text: "C\xF3. C\xE1i m\xF3c s\u1EAFp tu\u1ED9t, v\u1EE3 anh l\u1EA5y ch\u1EC9
+        bu\u1ED9c l\u1EA1i."
+    - speaker: 
+      text: "Ch\xE2u l\u1EADt t\u1EDD ghi ch\xFA k\u1EB9p trong s\u1ED5. N\xE9t ch\u1EEF
+        ca tr\u01B0\u1EDBc ghi \u201CKh\xE1ch b\xE1o v\xF2ng m\xF3c h\u1EDF. Bu\u1ED9c
+        t\u1EA1m b\u1EB1ng ch\u1EC9 xanh\u201D."
+    - speaker: "Ch\xE2u"
+      text: "\xC0, em th\u1EA5y ghi \u1EDF \u0111\xE2y r\u1ED3i. Anh \u0111\u1EE3i
+        em ch\xFAt."
+    choices: []
+    branches: []
+    next: 

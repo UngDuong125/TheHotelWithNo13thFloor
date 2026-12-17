@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT03_v1_sai
+  m_EditorClassIdentifier: 
+  sceneId: HT03_v1_sai
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "Th\u1EED l\u1EA1i P01"
+    lines:
+    - speaker: 
+      text: "H\u1EA1nh li\u1EBFc t\u1EEB chi\u1EBFc ch\xECa tr\xEAn tay Ch\xE2u sang
+        t\u1EDD ghi ch\xFA."
+    - speaker: "Ch\xE2u"
+      text: "Khoan \u0111\xE3... \u0111\u1EC3 em xem l\u1EA1i m\xE0u ch\u1EC9."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u1EB7t ch\xECa xu\u1ED1ng, k\xE9o khay l\u1EA1i g\u1EA7n."
+    choices: []
+    branches: []
+    next: 
