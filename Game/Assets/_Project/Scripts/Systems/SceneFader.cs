@@ -55,10 +55,12 @@ public class SceneFader : MonoBehaviour
         cover.raycastTarget = to > 0;
     }
 
+    // Sound fades with the picture, so music dies away instead of cutting off when the next scene loads.
     void SetAlpha(float alpha)
     {
         Color color = cover.color;
         color.a = alpha;
         cover.color = color;
+        AudioListener.volume = 1 - alpha;
     }
 }
