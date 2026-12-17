@@ -7,6 +7,8 @@ public class Wardrobe : MonoBehaviour
     [SerializeField] Sprite cleanSprite;
     [SerializeField] Sprite scorchedSprite;
     [SerializeField] float caughtDamage = 15f;
+    [Tooltip("Rises from the wardrobe while it is scorched.")]
+    [SerializeField] ParticleSystem smoke;
 
     public bool isScorched { get; private set; }
 
@@ -22,6 +24,12 @@ public class Wardrobe : MonoBehaviour
     {
         isScorched = scorched;
         spriteRenderer.sprite = scorched ? scorchedSprite : cleanSprite;
+
+        // Stop() only ends emission, so smoke already in the air fades out instead of vanishing.
+        if (scorched)
+            smoke.Play();
+        else
+            smoke.Stop();
     }
 
     public void Enter(PlayerInteract chau)
