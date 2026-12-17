@@ -5,7 +5,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Demo helper: a line telling the player what to do next (the first step whose conditions hold),
-// the current trust values, and R to start over and try another answer at CH01.
+// and R to start over and try another answer at CH01. Trust is not listed here: the dialogue box shows
+// the trust of the NPC being talked to, only while talking.
 public class DemoGuide : MonoBehaviour
 {
     [Serializable]
@@ -16,10 +17,7 @@ public class DemoGuide : MonoBehaviour
     }
 
     [SerializeField] TMP_Text objectiveText;
-    [SerializeField] TMP_Text statusText;
     [SerializeField] List<Step> steps = new List<Step>();
-    [Tooltip("Trust variables listed in the status line.")]
-    [SerializeField] List<string> trustShown = new List<string> { "trust_hanh", "trust_bao" };
 
     void Update()
     {
@@ -27,11 +25,6 @@ public class DemoGuide : MonoBehaviour
         // Dialogue effects apply when a node starts, so hold the objective until the conversation ends.
         if (!talking)
             objectiveText.text = CurrentStep();
-
-        var parts = new List<string>();
-        foreach (string variable in trustShown)
-            parts.Add(Trust.Title(variable) + ": " + DialogueVariables.Get(variable) + "/" + Trust.Max);
-        statusText.text = string.Join("     ", parts);
 
         if (!talking && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
             Restart();

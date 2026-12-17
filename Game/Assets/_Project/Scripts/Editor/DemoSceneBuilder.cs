@@ -189,7 +189,7 @@ public static class DemoSceneBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    // Top-left panel: what to do next, trust values, and the keys.
+    // Top-left panel: what to do next and the keys.
     static void BuildGuide(Transform canvas)
     {
         var panel = new GameObject("DemoGuide", typeof(RectTransform), typeof(Image));
@@ -199,13 +199,11 @@ public static class DemoSceneBuilder
         var rect = (RectTransform)panel.transform;
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
         rect.anchoredPosition = new Vector2(30, -30);
-        rect.sizeDelta = new Vector2(900, 170);
+        rect.sizeDelta = new Vector2(900, 136);
 
         TMP_Text objective = NewText("Objective", panel.transform, 30, "");
         objective.color = new Color32(232, 196, 122, 255);
         Place(objective.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(24, -96), new Vector2(-24, -14));
-        TMP_Text status = NewText("Status", panel.transform, 24, "");
-        Place(status.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(24, 46), new Vector2(-24, 80));
         TMP_Text keys = NewText("Keys", panel.transform, 20,
             "Bấm vào nhân vật để nói chuyện · Space/Chuột: tiếp · 1-2: chọn · I: túi đồ · R: chơi lại");
         keys.color = new Color(1, 1, 1, 0.6f);
@@ -214,7 +212,6 @@ public static class DemoSceneBuilder
         var guide = panel.AddComponent<DemoGuide>();
         var so = new SerializedObject(guide);
         so.FindProperty("objectiveText").objectReferenceValue = objective;
-        so.FindProperty("statusText").objectReferenceValue = status;
         var steps = new (string text, (string variable, string op, int value)[] conditions)[]
         {
             ("Nhận ca: bấm vào quầy lễ tân để gặp chị Hạnh.", new[] { ("played_HT01_v1", "==", 0) }),
