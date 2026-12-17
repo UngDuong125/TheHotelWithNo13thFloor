@@ -61,6 +61,8 @@ Bắt đầu đọc từ [docs/00_README.md](docs/00_README.md). File này liệ
 | [09_Ke_Hoach_San_Xuat.md](docs/09_Ke_Hoach_San_Xuat.md) | Vai trò, mốc tiến độ, backlog, rủi ro |
 | [10_Kiem_Thu_QA.md](docs/10_Kiem_Thu_QA.md) | Kế hoạch kiểm thử, test case |
 | [11_Danh_Sach_Asset.md](docs/11_Danh_Sach_Asset.md) | Danh sách và mô tả toàn bộ asset |
+| [12_Danh_Sach_Canh.md](docs/12_Danh_Sach_Canh.md) | Danh sách cảnh và nội dung từng cảnh |
+| [13_Danh_Sach_Hoi_Thoai.md](docs/13_Danh_Sach_Hoi_Thoai.md) | Danh sách cảnh hội thoại, bối cảnh và nội dung chính |
 
 ## Đóng góp
 

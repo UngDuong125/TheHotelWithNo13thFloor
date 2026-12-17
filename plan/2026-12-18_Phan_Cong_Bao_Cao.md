@@ -2,7 +2,7 @@
 
 Demo cần có ngày 18/12:
 
-1. Sảnh L02: Nói chuyện với Hạnh, chọn CH01. Bảo đưa đèn pin, icon hiện trong túi đồ.
+1. Sảnh L02: Nhận ca với Hạnh (không có lựa chọn). Bảo đưa đèn pin, icon hiện trong túi đồ. Cuối ca quay lại nói chuyện với Hạnh, chọn CH01 (chỉ trò chuyện, hoặc hỏi về tầng 13 rồi xin lỗi/không xin lỗi).
 2. Thang máy: Bấm nút 13.
 3. Tầng 13-B: Châu đi 4 hướng, Bóng Cháy đi tuần, chạm thì mất Tỉnh táo, trốn tủ, Tỉnh táo về 0 thì về sảnh.
 
