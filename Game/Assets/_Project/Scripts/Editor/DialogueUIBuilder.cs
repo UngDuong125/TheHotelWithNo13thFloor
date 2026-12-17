@@ -3,16 +3,28 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Menu Tools > Dialogue > Build DialogueBox Prefab. Creates Prefabs/DialogueBox.prefab (Canvas, runner, box)
-// and Prefabs/DialogueChoiceButton.prefab. Drag DialogueBox into the UI scene afterwards.
+// Menu Tools > Dialogue > Build DialogueBox Prefab. Creates Prefabs/DialogueBox.prefab (Canvas, runner, box,
+// speaker portrait, trust popup) and Prefabs/DialogueChoiceButton.prefab. Drag DialogueBox into a scene
+// afterwards, plus an EventSystem if the scene has none.
 public static class DialogueUIBuilder
 {
     const string PrefabRoot = "Assets/_Project/Prefabs/";
     const string FramePath = "Assets/_Project/Art/UI/ui_dialogue_frame.png";
     const string ButtonPath = "Assets/_Project/Art/UI/ui_button_normal.png";
+    const string PortraitRoot = "Assets/_Project/Art/Characters/Portraits/";
+
+    // Speaker name as written in the dialogue data -> portrait file.
+    static readonly (string speaker, string file)[] Portraits =
+    {
+        ("Châu", "portrait_NPC00_chau_neutral.png"),
+        ("Hạnh", "portrait_NPC01_hanh_neutral.png"),
+        ("Bảo", "portrait_NPC02_bao_neutral.png"),
+        ("Tuấn", "portrait_NPC03_tuan_neutral.png"),
+        ("Bà Ngô", "portrait_NPC04_ngo_neutral.png"),
+    };
 
     [MenuItem("Tools/Dialogue/Build DialogueBox Prefab")]
-    static void Build()
+    public static void Build()
     {
         Button buttonPrefab = BuildChoiceButton();
 
@@ -33,11 +45,25 @@ public static class DialogueUIBuilder
         rootRect.anchoredPosition = new Vector2(0, 30);
         rootRect.sizeDelta = new Vector2(0, 280);
 
+        // Portrait on the left, 2:3 like the art. The text starts right of it.
+        GameObject portrait = NewImage("Portrait", root.transform, null);
+        var portraitImage = portrait.GetComponent<Image>();
+        portraitImage.type = Image.Type.Simple;
+        portraitImage.preserveAspect = true;
+        portraitImage.raycastTarget = false;
+        var portraitRect = (RectTransform)portrait.transform;
+        portraitRect.anchorMin = portraitRect.anchorMax = new Vector2(0, 0.5f);
+        portraitRect.pivot = new Vector2(0, 0.5f);
+        portraitRect.anchoredPosition = new Vector2(30, 0);
+        portraitRect.sizeDelta = new Vector2(160, 240);
+
+        const float textLeft = 220;
         TMP_Text speaker = NewText("Speaker", root.transform, 40, FontStyles.Bold);
-        Place(speaker.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -75), new Vector2(-40, -20));
+        speaker.color = new Color32(232, 196, 122, 255);
+        Place(speaker.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(textLeft, -75), new Vector2(-40, -20));
 
         TMP_Text line = NewText("Line", root.transform, 34, FontStyles.Normal);
-        Place(line.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(40, 25), new Vector2(-40, -85));
+        Place(line.rectTransform, new Vector2(0, 0), new Vector2(1, 1), new Vector2(textLeft, 25), new Vector2(-40, -85));
 
         // Choices sit above the box so they never cover the text.
         var choices = new GameObject("Choices", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
@@ -59,12 +85,82 @@ public static class DialogueUIBuilder
         so.FindProperty("lineText").objectReferenceValue = line;
         so.FindProperty("choiceContainer").objectReferenceValue = choicesRect;
         so.FindProperty("choiceButtonPrefab").objectReferenceValue = buttonPrefab;
+        so.FindProperty("portraitImage").objectReferenceValue = portraitImage;
+        SerializedProperty list = so.FindProperty("portraits");
+        list.arraySize = Portraits.Length;
+        for (int i = 0; i < Portraits.Length; i++)
+        {
+            SerializedProperty entry = list.GetArrayElementAtIndex(i);
+            entry.FindPropertyRelative("speaker").stringValue = Portraits[i].speaker;
+            entry.FindPropertyRelative("portrait").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<Sprite>(PortraitRoot + Portraits[i].file);
+        }
         so.ApplyModifiedPropertiesWithoutUndo();
+
+        BuildTrustPopup(canvasObject.transform);
 
         PrefabUtility.SaveAsPrefabAsset(canvasObject, PrefabRoot + "DialogueBox.prefab");
         Object.DestroyImmediate(canvasObject);
         AssetDatabase.SaveAssets();
         Debug.Log("Built Prefabs/DialogueBox.prefab. Drag it into the UI scene, plus an EventSystem if the scene has none.");
+    }
+
+    // Top-right panel (the clock goes top-left): title, +/- delta, and a 0-10 bar whose mask width follows the value.
+    static void BuildTrustPopup(Transform canvas)
+    {
+        GameObject panel = NewImage("TrustPopup", canvas, FramePath);
+        panel.GetComponent<Image>().raycastTarget = false;
+        var group = panel.AddComponent<CanvasGroup>();
+        group.blocksRaycasts = false;
+        group.interactable = false;
+        var rect = (RectTransform)panel.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1, 1);
+        rect.anchoredPosition = new Vector2(-40, -40);
+        rect.sizeDelta = new Vector2(620, 140);
+
+        TMP_Text title = NewText("Title", panel.transform, 32, FontStyles.Bold);
+        Place(title.rectTransform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(36, -70), new Vector2(-130, -20));
+
+        TMP_Text delta = NewText("Delta", panel.transform, 44, FontStyles.Bold);
+        delta.alignment = TextAlignmentOptions.Right;
+        Place(delta.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-130, -78), new Vector2(-36, -16));
+
+        // Bar background, then the mask (the part that shrinks) with a full-width fill inside it.
+        const float barWidth = 440, barHeight = 24;
+        GameObject back = NewImage("BarBack", panel.transform, null);
+        back.GetComponent<Image>().color = new Color(1, 1, 1, 0.12f);
+        Place((RectTransform)back.transform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(36, 30), new Vector2(36 + barWidth, 30 + barHeight));
+
+        GameObject mask = NewImage("Mask", back.transform, null);
+        mask.AddComponent<Mask>().showMaskGraphic = false;
+        var maskRect = (RectTransform)mask.transform;
+        maskRect.anchorMin = new Vector2(0, 0);
+        maskRect.anchorMax = new Vector2(0, 1);
+        maskRect.pivot = new Vector2(0, 0.5f);
+        maskRect.offsetMin = Vector2.zero;
+        maskRect.offsetMax = new Vector2(barWidth, 0);
+
+        GameObject fill = NewImage("Fill", mask.transform, null);
+        var fillRect = (RectTransform)fill.transform;
+        fillRect.anchorMin = new Vector2(0, 0);
+        fillRect.anchorMax = new Vector2(0, 1);
+        fillRect.pivot = new Vector2(0, 0.5f);
+        fillRect.offsetMin = Vector2.zero;
+        fillRect.offsetMax = new Vector2(barWidth, 0);
+
+        TMP_Text value = NewText("Value", panel.transform, 28, FontStyles.Normal);
+        value.alignment = TextAlignmentOptions.Right;
+        Place(value.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-130, 20), new Vector2(-36, 64));
+
+        var popup = panel.AddComponent<TrustPopup>();
+        var so = new SerializedObject(popup);
+        so.FindProperty("group").objectReferenceValue = group;
+        so.FindProperty("titleText").objectReferenceValue = title;
+        so.FindProperty("deltaText").objectReferenceValue = delta;
+        so.FindProperty("valueText").objectReferenceValue = value;
+        so.FindProperty("mask").objectReferenceValue = mask.GetComponent<Image>();
+        so.FindProperty("fill").objectReferenceValue = fill.GetComponent<Image>();
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     static Button BuildChoiceButton()
@@ -85,8 +181,11 @@ public static class DialogueUIBuilder
         var go = new GameObject(name, typeof(RectTransform), typeof(Image));
         go.transform.SetParent(parent, false);
         var image = go.GetComponent<Image>();
-        image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
-        image.type = Image.Type.Sliced;
+        if (spritePath != null)
+        {
+            image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            image.type = Image.Type.Sliced;
+        }
         return go;
     }
 
@@ -98,6 +197,7 @@ public static class DialogueUIBuilder
         text.fontSize = size;
         text.fontStyle = style;
         text.color = Color.white;
+        text.raycastTarget = false;
         return text;
     }
 

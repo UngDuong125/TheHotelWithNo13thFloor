@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -5,21 +6,42 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Bottom-of-screen box: speaker name, typewriter text, and a column of choice buttons.
+// Bottom-of-screen box: speaker portrait and name, typewriter text, and a column of choice buttons.
 // Click, Space, Enter or E finishes the typing first, then moves to the next line.
+// Choices can be clicked or picked with the number keys 1-9.
+// While a dialogue runs, a clear full-screen blocker stops clicks from reaching the scene's hotspots.
 public class DialogueBox : MonoBehaviour
 {
+    [Serializable]
+    public class SpeakerPortrait
+    {
+        public string speaker;
+        public Sprite portrait;
+    }
+
     [SerializeField] GameObject root;
     [SerializeField] TMP_Text speakerText;
     [SerializeField] TMP_Text lineText;
     [SerializeField] RectTransform choiceContainer;
     [SerializeField] Button choiceButtonPrefab;
     [SerializeField] float charactersPerSecond = 40f;
+    [Tooltip("Optional. Shows the speaker's face; hidden for narration or a speaker with no portrait.")]
+    [SerializeField] Image portraitImage;
+    [SerializeField] List<SpeakerPortrait> portraits = new List<SpeakerPortrait>();
 
     DialogueRunner runner;
     Coroutine typing;
     bool lineComplete;
-    bool choicesVisible;
+    readonly List<Button> choiceButtons = new List<Button>();
+    GameObject blocker;
+    int choiceFrame = -1;
+
+    bool choicesVisible => choiceButtons.Count > 0;
+
+    void Awake()
+    {
+        blocker = CreateBlocker();
+    }
 
     void Start()
     {
@@ -41,7 +63,19 @@ public class DialogueBox : MonoBehaviour
 
     void Update()
     {
-        if (!runner.isRunning || choicesVisible || !PressedAdvance())
+        // The press that opened the dialogue, or the click on a choice, must not also skip the next line.
+        if (!runner.isRunning || runner.changedThisFrame || choiceFrame == Time.frameCount)
+            return;
+
+        if (choicesVisible)
+        {
+            int picked = PressedNumber();
+            if (picked >= 0 && picked < choiceButtons.Count)
+                choiceButtons[picked].onClick.Invoke();
+            return;
+        }
+
+        if (!PressedAdvance())
             return;
 
         if (lineComplete)
@@ -60,13 +94,27 @@ public class DialogueBox : MonoBehaviour
                || (mouse != null && mouse.leftButton.wasPressedThisFrame);
     }
 
+    // 0 for key 1, 1 for key 2... -1 when no number key was pressed.
+    static int PressedNumber()
+    {
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+            return -1;
+        for (int i = 0; i < 9; i++)
+        {
+            if (keyboard[Key.Digit1 + i].wasPressedThisFrame || keyboard[Key.Numpad1 + i].wasPressedThisFrame)
+                return i;
+        }
+        return -1;
+    }
+
     void ShowLine(string speaker, string text)
     {
-        root.SetActive(true);
+        Show();
         ClearChoices();
-        choicesVisible = false;
         speakerText.text = speaker;
         speakerText.gameObject.SetActive(speaker != "");
+        ShowPortrait(speaker);
         lineText.text = text;
         lineText.maxVisibleCharacters = 0;
         lineComplete = false;
@@ -74,6 +122,18 @@ public class DialogueBox : MonoBehaviour
         if (typing != null)
             StopCoroutine(typing);
         typing = StartCoroutine(Type(text.Length));
+    }
+
+    void ShowPortrait(string speaker)
+    {
+        if (portraitImage == null)
+            return;
+        Sprite sprite = null;
+        foreach (SpeakerPortrait entry in portraits)
+            if (entry.speaker == speaker)
+                sprite = entry.portrait;
+        portraitImage.sprite = sprite;
+        portraitImage.gameObject.SetActive(sprite != null);
     }
 
     IEnumerator Type(int length)
@@ -99,28 +159,53 @@ public class DialogueBox : MonoBehaviour
 
     void ShowChoices(IReadOnlyList<string> choices)
     {
-        root.SetActive(true);
+        Show();
         ClearChoices();
-        choicesVisible = true;
         for (int i = 0; i < choices.Count; i++)
         {
             int index = i;
             Button button = Instantiate(choiceButtonPrefab, choiceContainer);
-            button.GetComponentInChildren<TMP_Text>().text = choices[i];
-            button.onClick.AddListener(() => runner.Choose(index));
+            button.GetComponentInChildren<TMP_Text>().text = (i + 1) + ". " + choices[i];
+            button.onClick.AddListener(() =>
+            {
+                choiceFrame = Time.frameCount;
+                runner.Choose(index);
+            });
+            choiceButtons.Add(button);
         }
     }
 
     void ClearChoices()
     {
+        choiceButtons.Clear();
         foreach (Transform child in choiceContainer)
             Destroy(child.gameObject);
+    }
+
+    void Show()
+    {
+        root.SetActive(true);
+        blocker.SetActive(true);
     }
 
     void Hide()
     {
         ClearChoices();
-        choicesVisible = false;
         root.SetActive(false);
+        blocker.SetActive(false);
+    }
+
+    // First child of the canvas, so it sits behind the box but in front of everything on lower canvases.
+    GameObject CreateBlocker()
+    {
+        var go = new GameObject("ClickBlocker", typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(transform, false);
+        go.transform.SetAsFirstSibling();
+        var rect = (RectTransform)go.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        go.GetComponent<Image>().color = Color.clear;
+        return go;
     }
 }
