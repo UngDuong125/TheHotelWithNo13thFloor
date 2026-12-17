@@ -33,6 +33,11 @@ public class PlayerInteract : MonoBehaviour
         if (!controls.Player.Interact.WasPressedThisFrame())
             return;
 
+        // The same key advances the dialogue; while one runs, or on the frame it ended, leave it alone.
+        DialogueRunner dialogue = DialogueRunner.instance;
+        if (dialogue != null && (dialogue.isRunning || dialogue.changedThisFrame))
+            return;
+
         if (isHidden)
         {
             hidingIn.Leave();
@@ -45,6 +50,11 @@ public class PlayerInteract : MonoBehaviour
             Wardrobe wardrobe = hit.GetComponent<Wardrobe>();
             if (wardrobe != null)
                 wardrobe.Enter(this);
+
+            // As in Ruby's Adventure: found an NPC in reach, so talk to it.
+            NonPlayerCharacter npc = hit.GetComponent<NonPlayerCharacter>();
+            if (npc != null)
+                npc.Talk();
         }
     }
 

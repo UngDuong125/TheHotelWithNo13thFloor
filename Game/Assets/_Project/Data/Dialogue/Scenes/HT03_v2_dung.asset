@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT03_v2_dung
+  m_EditorClassIdentifier: 
+  sceneId: HT03_v2_dung
+  nodes:
+  - id: n0
+    effects:
+    - variable: item_I04
+      op: set
+      value: 1
+    - variable: item_I08
+      op: set
+      value: 1
+    events:
+    - "Ho\xE0n th\xE0nh P01 / Q1-3"
+    lines:
+    - speaker: 
+      text: "\u0110\u01B0\u1EDDng khuy\u1EBFt tr\xEAn th\u1EBB tr\xF9ng v\u1EDBi
+        n\xE9t ch\u1EEF V. Ch\xE2u l\u1EADt m\u1EB7t sau, ki\u1EC3m tra s\u1ED1 502."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xECa c\u1EE7a ch\u1ECB \u0111\xE2y \u1EA1."
+    - speaker: "Kh\xE1ch"
+      text: "May qu\xE1. Ch\u1ECB c\xF2n ch\u01B0a d\xE1m l\xEAn g\xF5 c\u1EEDa."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1?"
+    - speaker: "Kh\xE1ch"
+      text: "Con ch\u1ECB kh\xF3 ng\u1EE7. N\xF3 v\u1EEBa ng\u1EE7 \u0111\u01B0\u1EE3c
+        th\xEC ch\u1ECB m\u1EDBi l\u1EBBn xu\u1ED1ng \u0103n."
+    - speaker: 
+      text: "Kh\xE1ch c\u1EA7m ch\xECa, h\u1EA1 gi\u1ECDng."
+    - speaker: "Kh\xE1ch"
+      text: "L\xE1t em \u0111em gi\xFAp ch\u1ECB hai c\xE1i kh\u0103n nh\xE9. G\xF5
+        c\u1EEDa kh\u1EBD th\xF4i."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, em nh\u1EDB r\u1ED3i."
+    - speaker: 
+      text: "H\u1EA1nh \u0111\u1EE3i kh\xE1ch \u0111i r\u1ED3i m\u1EDF ng\u0103n
+        k\xE9o cho Ch\xE2u."
+    - speaker: "H\u1EA1nh"
+      text: "Ch\xECa kho \u0111\u1ED3 \u0111\xE2y. Kh\u0103n t\u1EAFm ng\u0103n tr\xEAn,
+        kh\u0103n m\u1EB7t ng\u0103n d\u01B0\u1EDBi."
+    - speaker: "Ch\xE2u"
+      text: "C\xF2n c\xE1i h\u1ED9p n\xE0y ch\u1ECB \u0111\u1EC3 chung v\u1EDBi ch\xECa
+        kho lu\xF4n \u1EA1?"
+    - speaker: "H\u1EA1nh"
+      text: "\u1EEA, c\u1EA7u ch\xEC d\u1EF1 ph\xF2ng \u0111\u1EA5y. L\xFAc c\u1EA7n
+        \u0111\u1EE1 ph\u1EA3i \u0111i t\xECm."
+    choices: []
+    branches: []
+    next: 
