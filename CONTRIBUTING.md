@@ -81,21 +81,30 @@ docs(proposal): thêm sơ đồ vòng lặp chơi và tiến trình 5 ca
 
 ## 2. Nhánh
 
-Theo kế hoạch trong [docs/09_Ke_Hoach_San_Xuat.md](docs/09_Ke_Hoach_San_Xuat.md):
+- `main`: Bản ổn định. Không push thẳng lên `main`. Mọi thay đổi vào qua Pull Request, cần ít nhất 1 người review.
+- `core/<mô-tả-ngắn>`: Phần chung cho mọi ca (hệ thống, khung, lưu game). Ví dụ `core/so-ca`.
+- `ca/<số>-<mô-tả-ngắn>`: Nội dung một ca, gồm phòng, thoại, nhiệm vụ, câu đố và tầng 13 của ca đó. Ví dụ `ca/2-f13a`.
+- `docs/<mô-tả-ngắn>`, `fix/<mô-tả-ngắn>`: Tài liệu và sửa lỗi.
+- Mọi nhánh tách từ `main` mới nhất và gộp lại vào `main`.
+- `dev`: Không dùng nữa, chỉ giữ để xem lịch sử PR #2 đến #13.
 
-- `main`: Bản ổn định. Không push thẳng lên `main`.
-- `dev`: Nhánh tích hợp.
-- `feature/<mô-tả-ngắn>`: Mỗi tính năng một nhánh, tách từ `dev`. Ví dụ `feature/elevator-system`, `fix/p06-safe-code`, `docs/proposal`.
-- Gộp vào `dev` hoặc `main` qua Pull Request, cần ít nhất 1 người review.
+## 3. Review PR
 
-## 3. File lớn và Git LFS
+Ai làm phần nào thì mở PR phần đó và gắn người còn lại làm reviewer. Review là chơi thử trong Unity, không chỉ đọc code.
+
+1. Người làm mở PR. Mô tả PR có mục "Cách chơi thử": Mở scene nào, làm theo các bước nào, thấy gì là đúng.
+2. Người review lấy nhánh về, chơi thử theo mô tả, góp ý bằng comment trên PR và chọn Request changes.
+3. Người làm sửa, push thêm commit vào cùng nhánh, rồi báo người review.
+4. Người review chơi lại. Còn lỗi thì quay lại bước 2. Ổn thì Approve và merge vào `main`.
+
+## 4. File lớn và Git LFS
 
 - `*.png`, `*.wav`, `*.psd` được Git LFS theo dõi (xem `.gitattributes`). Cài `git lfs install` trước khi clone.
 - Khi thêm loại file nhị phân lớn mới (ví dụ `*.ogg`, `*.mp4`), thêm vào Git LFS **trước** khi commit file đó: `git lfs track "*.ogg"`.
 - Không commit file `*.zip` trùng nội dung với thư mục asset; chia sẻ qua Release hoặc Drive.
 - Không commit file tạm của Office (`~$*.docx`).
 
-## 4. Đặt tên
+## 5. Đặt tên
 
 - Đặt tên file, asset, nhánh theo ID trong tài liệu (P06, C09, BG02...). Xem quy ước ID ở [docs/00_README.md](docs/00_README.md).
 - Đổi ID phải báo cả nhóm và cập nhật tài liệu liên quan trong cùng commit.
