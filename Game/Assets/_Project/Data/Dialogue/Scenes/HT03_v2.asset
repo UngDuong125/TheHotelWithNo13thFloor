@@ -29,12 +29,11 @@ MonoBehaviour:
     - speaker: "Ch\xE2u"
       text: "D\u1EA1, ch\u1ECB c\u1EE9 l\u1EA5y \u1EA1."
     - speaker: 
-      text: "Kh\xE1ch v\u1EBD m\u1ED9t h\xECnh b\u1EA7u d\u1EE5c l\xEAn m\u1EB7t
-        sau phi\u1EBFu \u0103n s\xE1ng, kho\xE9t m\u1ED9t n\xE9t ch\u1EEF V \u1EDF
-        m\xE9p."
+      text: "Kh\xE1ch v\u1EBD m\u1ED9t h\xECnh tam gi\xE1c l\xEAn m\u1EB7t sau phi\u1EBFu
+        \u0103n s\xE1ng, ch\u1EA5m m\u1ED9t v\xF2ng tr\xF2n nh\u1ECF \u1EDF gi\u1EEFa."
     - speaker: "Kh\xE1ch"
-      text: "C\xE1i th\u1EBB g\u1EAFn ch\xECa ph\xF2ng ch\u1ECB b\u1ECB m\u1EBB th\u1EBF
-        n\xE0y n\xE0y."
+      text: "C\xE1i \u0111\u1EA7u ch\xECa c\u1EE7a ch\u1ECB h\xECnh th\u1EBF n\xE0y
+        n\xE0y."
     - speaker: "Ch\xE2u"
       text: "Ch\u1ECB l\xE0m m\u1EA5t ch\xECa \u1EA1?"
     - speaker: "Kh\xE1ch"
@@ -42,12 +41,12 @@ MonoBehaviour:
         b\u1EA3o mang h\u1EBFt l\xEAn \u0111\xE2y r\u1ED3i."
     - speaker: 
       text: "Ch\xE2u ki\u1EC3m tra gi\u1EA5y t\u1EDD c\u1EE7a kh\xE1ch v\u1EDBi s\u1ED5
-        ph\xF2ng 502 r\u1ED3i l\u1EA5y khay ch\xECa th\u1EA5t l\u1EA1c."
+        ph\xF2ng t\u1EA7ng 5 r\u1ED3i \u0111\u1EE9ng nh\xECn b\u1EA3ng ch\xECa."
     - speaker: "Ch\xE2u"
       text: "Ch\u1ECB cho em m\u01B0\u1EE3n h\xECnh n\xE0y m\u1ED9t ch\xFAt nh\xE9."
     - speaker: 
-      text: "Kh\xE1ch ghi th\xEAm hai ch\u1EEF \u201Cg\u1EA7n l\u1ED7\u201D c\u1EA1nh
-        v\u1EBFt m\u1EBB, \u0111\u1EA9y t\u1EDD gi\u1EA5y sang."
+      text: "Kh\xE1ch ghi th\xEAm \u201Cth\u1EBB s\u1ED1 b\u1EAFt \u0111\u1EA7u b\u1EB1ng
+        5\u201D c\u1EA1nh h\xECnh v\u1EBD, \u0111\u1EA9y t\u1EDD gi\u1EA5y sang."
     choices: []
     branches: []
     next: 

@@ -23,7 +23,8 @@ MonoBehaviour:
       text: "H\u1EA1nh li\u1EBFc t\u1EEB chi\u1EBFc ch\xECa tr\xEAn tay Ch\xE2u sang
         t\u1EDD ghi ch\xFA."
     - speaker: "Ch\xE2u"
-      text: "Khoan \u0111\xE3... \u0111\u1EC3 em xem l\u1EA1i m\xE0u ch\u1EC9."
+      text: "Khoan \u0111\xE3... \u0111\u1EC3 em xem l\u1EA1i h\xECnh \u0111\u1EA7u
+        ch\xECa."
     - speaker: 
       text: "Ch\xE2u \u0111\u1EB7t ch\xECa xu\u1ED1ng, k\xE9o khay l\u1EA1i g\u1EA7n."
     choices: []

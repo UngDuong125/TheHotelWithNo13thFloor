@@ -26,16 +26,15 @@ MonoBehaviour:
     - "Ho\xE0n th\xE0nh P01 / Q1-3"
     lines:
     - speaker: 
-      text: "Ch\xE2u xoay v\xF2ng m\xF3c. M\u1ED9t \u0111o\u1EA1n ch\u1EC9 xanh l\u1ED9
-        ra d\u01B0\u1EDBi mi\u1EBFng \u0111\u1ED3ng kh\u1EAFc s\u1ED1 502."
+      text: "Ch\xE2u l\u1EADt chi\u1EBFc th\u1EBB. \u0110\u1EA7u ch\xECa h\xECnh
+        tam gi\xE1c, mi\u1EBFng \u0111\u1ED3ng kh\u1EAFc s\u1ED1 502."
     - speaker: "Kh\xE1ch"
-      text: "\u0110\xFAng n\xF3 r\u1ED3i. Em c\u1EAFt h\u1ED9 anh \u0111o\u1EA1n
-        ch\u1EC9 th\u1EEBa \u0111\u01B0\u1EE3c kh\xF4ng?"
+      text: "\u0110\xFAng n\xF3 r\u1ED3i. C\u1EA3m \u01A1n em, anh t\xECm n\xE3y
+        gi\u1EDD."
     - speaker: "Ch\xE2u"
-      text: "D\u1EA1, \u0111\u1EC3 em thay lu\xF4n c\xE1i v\xF2ng cho ch\u1EAFc."
+      text: "D\u1EA1, anh c\u1EA5t k\u1EF9 nh\xE9."
     - speaker: 
-      text: "Ch\xE2u lu\u1ED3n ch\xECa v\xE0o v\xF2ng m\u1EDBi r\u1ED3i tr\u1EA3
-        kh\xE1ch."
+      text: "Ch\xE2u \u0111\u1EB7t ch\xECa v\xE0o l\xF2ng b\xE0n tay kh\xE1ch."
     - speaker: "Kh\xE1ch"
       text: "C\u1EA3m \u01A1n em. \xC0, l\xE1t cho anh xin th\xEAm hai c\xE1i kh\u0103n
         t\u1EAFm nh\xE9."

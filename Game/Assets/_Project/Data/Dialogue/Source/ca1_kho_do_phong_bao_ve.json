@@ -1,0 +1,41 @@
+{
+ "scenes": [
+  {
+   "sceneId": "L08_vao",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      { "speaker": "", "text": "Chìa gỉ xoay hai vòng mới chịu mở. Trong kho nồng mùi vải ẩm, bóng đèn trần kêu rè rè." },
+      { "speaker": "Châu", "text": "Toàn đồ khách bỏ quên..." },
+      { "speaker": "", "text": "Món nào cũng buộc một thẻ giấy ghi ngày. Có thẻ đã ngả vàng từ nhiều năm trước." },
+      { "speaker": "Châu", "text": "Lâu vậy mà không ai quay lại lấy sao?" }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "L08_tu_chia",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      { "speaker": "", "text": "Ngăn dưới cùng của tủ có một chùm chìa lẻ buộc bằng dây thun. Một chiếc sáng hơn hẳn, móc tròn." },
+      { "speaker": "Châu", "text": "Chìa vạn năng. Chắc chị Hạnh để dự phòng ở đây." },
+      { "speaker": "", "text": "Châu cất chìa vào túi áo." }
+     ],
+     "effects": [ { "variable": "item_I05", "op": "set", "value": 1 } ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  }
+ ]
+}

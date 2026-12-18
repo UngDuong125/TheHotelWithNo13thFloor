@@ -26,8 +26,8 @@ MonoBehaviour:
     - "Ho\xE0n th\xE0nh P01 / Q1-3"
     lines:
     - speaker: 
-      text: "\u0110\u01B0\u1EDDng khuy\u1EBFt tr\xEAn th\u1EBB tr\xF9ng v\u1EDBi
-        n\xE9t ch\u1EEF V. Ch\xE2u l\u1EADt m\u1EB7t sau, ki\u1EC3m tra s\u1ED1 502."
+      text: "\u0110\u1EA7u ch\xECa tam gi\xE1c kh\u1EDBp n\xE9t v\u1EBD. Ch\xE2u
+        l\u1EADt th\u1EBB, s\u1ED1 502."
     - speaker: "Ch\xE2u"
       text: "Ch\xECa c\u1EE7a ch\u1ECB \u0111\xE2y \u1EA1."
     - speaker: "Kh\xE1ch"
