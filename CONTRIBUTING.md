@@ -81,12 +81,12 @@ docs(proposal): thêm sơ đồ vòng lặp chơi và tiến trình 5 ca
 
 ## 2. Nhánh
 
-Theo kế hoạch trong [docs/09_Ke_Hoach_San_Xuat.md](docs/09_Ke_Hoach_San_Xuat.md):
-
-- `main`: Bản ổn định. Không push thẳng lên `main`.
-- `dev`: Nhánh tích hợp.
-- `feature/<mô-tả-ngắn>`: Mỗi tính năng một nhánh, tách từ `dev`. Ví dụ `feature/elevator-system`, `fix/p06-safe-code`, `docs/proposal`.
-- Gộp vào `dev` hoặc `main` qua Pull Request, cần ít nhất 1 người review.
+- `main`: Bản ổn định. Không push thẳng lên `main`. Mọi thay đổi vào qua Pull Request, cần ít nhất 1 người review.
+- `core/<mô-tả-ngắn>`: Phần chung cho mọi ca (hệ thống, khung, lưu game). Ví dụ `core/so-ca`.
+- `ca/<số>-<mô-tả-ngắn>`: Nội dung một ca, gồm phòng, thoại, nhiệm vụ, câu đố và tầng 13 của ca đó. Ví dụ `ca/2-f13a`.
+- `docs/<mô-tả-ngắn>`, `fix/<mô-tả-ngắn>`: Tài liệu và sửa lỗi.
+- Mọi nhánh tách từ `main` mới nhất và gộp lại vào `main`.
+- `dev`: Không dùng nữa, chỉ giữ để xem lịch sử PR #2 đến #13.
 
 ## 3. File lớn và Git LFS
 
