@@ -506,11 +506,11 @@
       },
       {
        "speaker": "Khách",
-       "text": "Có. Cái móc sắp tuột, vợ anh lấy chỉ buộc lại."
+       "text": "Có. Đầu chìa hình tam giác, thẻ số bắt đầu bằng năm."
       },
       {
        "speaker": "",
-       "text": "Châu lật tờ ghi chú kẹp trong sổ. Nét chữ ca trước ghi “Khách báo vòng móc hở. Buộc tạm bằng chỉ xanh”."
+       "text": "Châu lật tờ ghi chú kẹp trong sổ. Nét chữ ca trước ghi “Khách báo mất chìa tầng 5. Đầu chìa tam giác”."
       },
       {
        "speaker": "Châu",
@@ -539,7 +539,7 @@
       },
       {
        "speaker": "Châu",
-       "text": "Khoan đã... để em xem lại màu chỉ."
+       "text": "Khoan đã... để em xem lại hình đầu chìa."
       },
       {
        "speaker": "",
@@ -564,19 +564,19 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Châu xoay vòng móc. Một đoạn chỉ xanh lộ ra dưới miếng đồng khắc số 502."
+       "text": "Châu lật chiếc thẻ. Đầu chìa hình tam giác, miếng đồng khắc số 502."
       },
       {
        "speaker": "Khách",
-       "text": "Đúng nó rồi. Em cắt hộ anh đoạn chỉ thừa được không?"
+       "text": "Đúng nó rồi. Cảm ơn em, anh tìm nãy giờ."
       },
       {
        "speaker": "Châu",
-       "text": "Dạ, để em thay luôn cái vòng cho chắc."
+       "text": "Dạ, anh cất kỹ nhé."
       },
       {
        "speaker": "",
-       "text": "Châu luồn chìa vào vòng mới rồi trả khách."
+       "text": "Châu đặt chìa vào lòng bàn tay khách."
       },
       {
        "speaker": "Khách",
@@ -640,11 +640,11 @@
       },
       {
        "speaker": "",
-       "text": "Khách vẽ một hình bầu dục lên mặt sau phiếu ăn sáng, khoét một nét chữ V ở mép."
+       "text": "Khách vẽ một hình tam giác lên mặt sau phiếu ăn sáng, chấm một vòng tròn nhỏ ở giữa."
       },
       {
        "speaker": "Khách",
-       "text": "Cái thẻ gắn chìa phòng chị bị mẻ thế này này."
+       "text": "Cái đầu chìa của chị hình thế này này."
       },
       {
        "speaker": "Châu",
@@ -656,7 +656,7 @@
       },
       {
        "speaker": "",
-       "text": "Châu kiểm tra giấy tờ của khách với sổ phòng 502 rồi lấy khay chìa thất lạc."
+       "text": "Châu kiểm tra giấy tờ của khách với sổ phòng tầng 5 rồi đứng nhìn bảng chìa."
       },
       {
        "speaker": "Châu",
@@ -664,7 +664,7 @@
       },
       {
        "speaker": "",
-       "text": "Khách ghi thêm hai chữ “gần lỗ” cạnh vết mẻ, đẩy tờ giấy sang."
+       "text": "Khách ghi thêm “thẻ số bắt đầu bằng 5” cạnh hình vẽ, đẩy tờ giấy sang."
       }
      ],
      "effects": [],
@@ -685,11 +685,11 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Hạnh liếc nhìn. Châu đặt thẻ chìa lên hình vẽ, xoay cho hai lỗ móc trùng nhau."
+       "text": "Hạnh liếc nhìn. Châu đặt chìa lên hình vẽ, so từng góc một."
       },
       {
        "speaker": "Châu",
-       "text": "À, vết mẻ bên này nằm tận dưới đuôi."
+       "text": "À, cái này đầu sáu cạnh, không phải tam giác."
       }
      ],
      "effects": [],
@@ -710,7 +710,7 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Đường khuyết trên thẻ trùng với nét chữ V. Châu lật mặt sau, kiểm tra số 502."
+       "text": "Đầu chìa tam giác khớp nét vẽ. Châu lật thẻ, số 502."
       },
       {
        "speaker": "Châu",
@@ -887,7 +887,9 @@
        "value": 1
       }
      ],
-     "events": [],
+     "events": [
+      "Lên tầng 5 — Mang khăn lên phòng 502 (Q1-2)"
+     ],
      "choices": [],
      "branches": [],
      "next": ""
@@ -917,7 +919,9 @@
       }
      ],
      "effects": [],
-     "events": [],
+     "events": [
+      "Lên tầng 5 — Mang khăn lên phòng 502 (Q1-2)"
+     ],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1037,7 +1041,9 @@
        "value": 1
       }
      ],
-     "events": [],
+     "events": [
+      "Lên tầng 5 — Mang khăn lên phòng 502 (Q1-2)"
+     ],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1071,7 +1077,9 @@
       }
      ],
      "effects": [],
-     "events": [],
+     "events": [
+      "Lên tầng 5 — Mang khăn lên phòng 502 (Q1-2)"
+     ],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1103,7 +1111,24 @@
       {
        "speaker": "Châu",
        "text": "Hộp cầu chì... đây rồi."
-      },
+      }
+     ],
+     "effects": [],
+     "events": [
+      "Mở P02 — Nối 3 dây hộp cầu chì (dùng I03, I08). Sau khi nối đúng gọi ht05_v1_b."
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT05_v1_b",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
       {
        "speaker": "",
        "text": "Đèn nháy sáng. Cuối hành lang có người mặc áo mưa, đứng quay mặt vào tường."
@@ -1141,9 +1166,14 @@
        "text": "Châu đi về phía thang máy. Lần này cô không quay lưng hẳn về cuối hành lang."
       }
      ],
-     "effects": [],
+     "effects": [
+      {
+       "variable": "q1_2_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
      "events": [
-      "Dùng I03 và I08 · Giải P02",
       "EV05 — Bóng người áo mưa",
       "Hoàn thành Q1-2 · Về quầy lễ tân, chuyển HT06"
      ],
@@ -1178,7 +1208,24 @@
       {
        "speaker": "Châu",
        "text": "Còn một cái dự phòng."
-      },
+      }
+     ],
+     "effects": [],
+     "events": [
+      "Mở P02 — Nối 3 dây hộp cầu chì (dùng I03, I08). Sau khi nối đúng gọi ht05_v2_b."
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT05_v2_b",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
       {
        "speaker": "",
        "text": "Đèn chớp hai lần. Cuối hành lang, một người mặc áo mưa đứng quay mặt vào tường."
@@ -1224,9 +1271,14 @@
        "text": "Chắc mình mệt quá rồi."
       }
      ],
-     "effects": [],
+     "effects": [
+      {
+       "variable": "q1_2_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
      "events": [
-      "Dùng I03 và I08 · Giải P02",
       "EV05 — Bóng người áo mưa",
       "Hoàn thành Q1-2 · Về quầy lễ tân, chuyển HT06"
      ],

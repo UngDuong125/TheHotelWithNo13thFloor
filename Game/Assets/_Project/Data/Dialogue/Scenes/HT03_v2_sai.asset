@@ -20,11 +20,11 @@ MonoBehaviour:
     - "Th\u1EED l\u1EA1i P01"
     lines:
     - speaker: 
-      text: "H\u1EA1nh li\u1EBFc nh\xECn. Ch\xE2u \u0111\u1EB7t th\u1EBB ch\xECa
-        l\xEAn h\xECnh v\u1EBD, xoay cho hai l\u1ED7 m\xF3c tr\xF9ng nhau."
+      text: "H\u1EA1nh li\u1EBFc nh\xECn. Ch\xE2u \u0111\u1EB7t ch\xECa l\xEAn h\xECnh
+        v\u1EBD, so t\u1EEBng g\xF3c m\u1ED9t."
     - speaker: "Ch\xE2u"
-      text: "\xC0, v\u1EBFt m\u1EBB b\xEAn n\xE0y n\u1EB1m t\u1EADn d\u01B0\u1EDBi
-        \u0111u\xF4i."
+      text: "\xC0, c\xE1i n\xE0y \u0111\u1EA7u s\xE1u c\u1EA1nh, kh\xF4ng ph\u1EA3i
+        tam gi\xE1c."
     choices: []
     branches: []
     next: 
