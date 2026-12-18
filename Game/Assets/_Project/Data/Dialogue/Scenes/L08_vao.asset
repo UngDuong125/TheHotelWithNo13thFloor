@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: L08_vao
+  m_EditorClassIdentifier: 
+  sceneId: L08_vao
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Ch\xECa g\u1EC9 xoay hai v\xF2ng m\u1EDBi ch\u1ECBu m\u1EDF. Trong kho
+        n\u1ED3ng m\xF9i v\u1EA3i \u1EA9m, b\xF3ng \u0111\xE8n tr\u1EA7n k\xEAu r\xE8
+        r\xE8."
+    - speaker: "Ch\xE2u"
+      text: "To\xE0n \u0111\u1ED3 kh\xE1ch b\u1ECF qu\xEAn..."
+    - speaker: 
+      text: "M\xF3n n\xE0o c\u0169ng bu\u1ED9c m\u1ED9t th\u1EBB gi\u1EA5y ghi ng\xE0y.
+        C\xF3 th\u1EBB \u0111\xE3 ng\u1EA3 v\xE0ng t\u1EEB nhi\u1EC1u n\u0103m tr\u01B0\u1EDBc."
+    - speaker: "Ch\xE2u"
+      text: "L\xE2u v\u1EADy m\xE0 kh\xF4ng ai quay l\u1EA1i l\u1EA5y sao?"
+    choices: []
+    branches: []
+    next: 
