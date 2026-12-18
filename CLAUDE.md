@@ -34,7 +34,8 @@ Nguồn thiết kế: `docs/01_GDD.md`, `03` bản đồ, `04` câu đố, `05` 
 - Không tự commit, push hay mở PR. Đưa message đề xuất, chờ người dùng duyệt.
 - Không thêm `Co-Authored-By` hay bất kỳ dòng ghi công AI nào vào commit và PR.
 - Message commit theo `CONTRIBUTING.md`: Conventional Commits, mô tả tiếng Việt, mỗi commit một việc.
-- Nhánh `dev` không dùng nữa. Phần chung làm trên nhánh `core/...`, mỗi ca một nhánh `ca/<số>-...`, tách từ `main` và gộp vào `main` qua PR có 1 người review.
+- Nhánh `dev` không dùng nữa. Phần chung làm trên nhánh `core/...`, mỗi ca một nhánh `ca/<số>-...`, tách từ `main` và gộp vào `main` qua PR. Cách review xem `CONTRIBUTING.md` mục 3.
+- Mô tả PR luôn có mục "Cách chơi thử": Mở scene nào, làm theo các bước nào, thấy gì là đúng.
 - Tài liệu nháp để trong `nhap/`, không commit.
 
 ## 5. Tên biến chung

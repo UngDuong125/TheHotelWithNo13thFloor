@@ -4,7 +4,7 @@ Mục tiêu: Ngày 27/12 chơi được từ menu tới cả 5 kết thúc, đú
 
 Bản demo trên `dev` bỏ cách chạy luồng và cách dựng map, dựng lại theo GDD. Giữ các hệ thống: Hội thoại, túi đồ, Châu đi lại, Bóng Cháy, trốn tủ, chuyển cảnh, âm thanh. Thoại HT01 đến HT35 đã viết xong ở nhánh `docs/hoi-thoai`, dùng lại.
 
-Không dùng `dev` nữa (giữ nhánh để xem lịch sử, đóng PR #11). Mọi PR vào thẳng `main`, có 1 người review. Quy tắc code, comment, git và tên biến chung nằm trong `CLAUDE.md` ở gốc repo.
+Không dùng `dev` nữa (giữ nhánh để xem lịch sử, đóng PR #11). Mọi PR vào thẳng `main` sau khi người kia chơi thử và duyệt. Quy tắc code, comment, git và tên biến chung nằm trong `CLAUDE.md` ở gốc repo.
 
 ## 1. Phần chung (19 đến 21/12)
 
@@ -39,4 +39,12 @@ Ca sau dùng đồ của ca trước (ví dụ F13-B cần hộp diêm I18 và g
 
 Hai người chơi đủ 5 đường kết thúc theo docs/06, sửa lỗi chặn.
 
-Mỗi ca xong là mở PR vào `main` ngay, không dồn tới cuối. Lịch không có ngày dự phòng. Tối 24/12 mà ca 2 chưa chơi được thì cả nhóm xem lại lịch.
+## 4. Review
+
+Mỗi phần xong, người làm mở PR và gắn người kia review. Ví dụ ca 1:
+
+Dương mở PR ca 1 → Ngọc chơi thử, góp ý trên PR → Dương sửa → Ngọc chơi lại → ổn thì merge vào `main`.
+
+Chi tiết các bước ở `CONTRIBUTING.md` mục 3. Người review chơi thử trong vòng nửa ngày sau khi PR mở, để vòng sửa không lấn sang ca sau. Vì vậy mở PR ca ngay khi chơi được, không dồn tới cuối.
+
+Lịch không có ngày dự phòng. Tối 24/12 mà ca 2 chưa chơi được thì cả nhóm xem lại lịch.
