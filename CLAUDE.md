@@ -1,0 +1,61 @@
+# Quy tắc cho Claude trong repo TheHotelWithNo13thFloor
+
+Áp dụng cho mọi phiên Claude làm việc trong repo, trên máy của bất kỳ thành viên nào.
+
+## 1. Thứ tự ưu tiên
+
+1. Đúng GDD và tài liệu thiết kế trong `docs/`. Luồng game chạy đúng, chắc, không kẹt.
+2. Dễ đọc và dễ debug trong Unity.
+3. Kỹ thuật đã học trong môn CSC13007.
+
+Được dùng kỹ thuật chưa học khi cần cho mục 1. Khi dùng, ghi rõ trong mô tả PR: Dùng gì, vì sao, để nhóm giải thích được khi vấn đáp.
+
+Nguồn thiết kế: `docs/01_GDD.md`, `03` bản đồ, `04` câu đố, `05` vật phẩm và manh mối, `06` lựa chọn và kết thúc, `07` thiết kế kỹ thuật, `08` art và UI, `12_Danh_Sach_Canh.md`. Lời thoại ở nhánh `docs/hoi-thoai`, thư mục `docs/Hoi_Thoai`. Tài liệu mâu thuẫn hoặc thiếu thì hỏi, không tự bịa.
+
+## 2. Code Unity dễ debug
+
+- Scene và prefab dựng bằng tay trong Editor, rồi commit lên. Không viết script sinh cả scene, vì sửa tay trong scene sẽ bị lần chạy script sau ghi đè. Script Editor chỉ dùng cho việc lặp lại trên asset, như cắt sprite hay dựng clip hoạt họa.
+- Tham chiếu và số cần chỉnh để `[SerializeField]` trên Inspector, có `[Tooltip]` tiếng Việt khi tên chưa đủ rõ. Không tìm object bằng tên (`GameObject.Find`).
+- Không nối logic bằng chữ hiển thị cho người chơi. Ví dụ không đổi phòng dựa vào câu thoại bắt đầu bằng "Lên tầng 5". Dùng tên sự kiện hoặc tên biến cố định.
+- Mỗi script làm một việc. Script dài quá khoảng 200 dòng thì tách ra.
+- Trạng thái quan trọng (ca, giờ, Tỉnh táo, đang nói chuyện hay không) phải xem được trên Inspector khi bấm Play.
+- Dữ liệu sai hoặc thiếu thì `Debug.LogWarning(..., this)` để bấm vào log là nhảy tới object. Không nuốt lỗi bằng `try/catch` rỗng hay kiểm tra `null` rồi bỏ qua im lặng.
+- Làm xong một việc, nói cho người dùng cách thử trong Unity: Mở scene nào, bấm gì, thấy gì là đúng.
+
+## 3. Comment
+
+- Viết tiếng Việt.
+- Chỉ ghi điều code không tự nói được: Lý do, ràng buộc từ GDD hay từ Unity, điều kiện nằm ở file khác.
+- Ghi thẳng nội dung, không trỏ số mục tài liệu (không ghi "xem docs/04").
+- Không mô tả lại dòng code bên dưới. Không ghi lịch sử thay đổi.
+
+## 4. Git
+
+- Không tự commit, push hay mở PR. Đưa message đề xuất, chờ người dùng duyệt.
+- Không thêm `Co-Authored-By` hay bất kỳ dòng ghi công AI nào vào commit và PR.
+- Message commit theo `CONTRIBUTING.md`: Conventional Commits, mô tả tiếng Việt, mỗi commit một việc.
+- Nhánh `dev` không dùng nữa. Phần chung làm trên nhánh `core/...`, mỗi ca một nhánh `ca/<số>-...`, tách từ `main` và gộp vào `main` qua PR có 1 người review.
+- Tài liệu nháp để trong `nhap/`, không commit.
+
+## 5. Tên biến chung
+
+Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự lưu được. Tên viết thường, nối bằng `_`.
+
+| Nhóm | Tên | Giá trị |
+|---|---|---|
+| Tiến trình | `night` | Ca 1 đến 5 |
+| | `shift_minutes` | 0 là 22:00, 480 là 06:00 |
+| | `f13_enter_count` | Số lần đã vào tầng 13 |
+| | `f13_entered_tonight` | 1 nếu ca này đã vào |
+| Tin tưởng | `trust_hanh`, `trust_bao`, `trust_tuan`, `trust_ngo` | 0 đến 10 |
+| Vật phẩm, di vật | `item_I01` đến `item_I18`, `item_M01` đến `item_M12` | 1 khi có |
+| Manh mối | `clue_C01` đến `clue_C22` | 1 khi có |
+| Sự thật | `truth_T1` đến `truth_T5` | 1 khi đã xác nhận |
+| Nhiệm vụ | `q<ca>_<số>_done`, ví dụ `q2_1_done` | 1 khi xong |
+| Câu đố | `p01_done` đến `p13_done` | 1 khi xong |
+| Lựa chọn | `ch01` đến `ch08` | Số thứ tự lựa chọn, 0 là chưa chọn |
+| Cờ | `asked_hanh_early`, `bribed`, `give_evidence`, `ngo_helped`, `sanity_zero_d` | 1 khi đúng |
+| | `thrown_out_<ca>` | 1 khi bị đẩy khỏi tầng 13 ở ca đó |
+| | `altar_score` | Số di vật đặt đúng ở P13 |
+
+Thêm biến mới thì thêm vào bảng này trong cùng PR.
