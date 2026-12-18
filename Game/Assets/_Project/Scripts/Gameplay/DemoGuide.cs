@@ -46,5 +46,8 @@ public class DemoGuide : MonoBehaviour
         Inventory.ResetAll();
         if (InventoryUI.instance != null)
             InventoryUI.instance.Close();
+        RoomSwitcher rooms = FindObjectOfType<RoomSwitcher>();
+        if (rooms != null)
+            rooms.Show("Sảnh");
     }
 }

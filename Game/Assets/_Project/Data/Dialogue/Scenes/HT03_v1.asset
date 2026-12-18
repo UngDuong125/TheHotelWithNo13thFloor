@@ -40,12 +40,12 @@ MonoBehaviour:
       text: "Anh c\xF3 nh\u1EDB ch\xECa c\u1EE7a m\xECnh tr\xF4ng th\u1EBF n\xE0o
         kh\xF4ng?"
     - speaker: "Kh\xE1ch"
-      text: "C\xF3. C\xE1i m\xF3c s\u1EAFp tu\u1ED9t, v\u1EE3 anh l\u1EA5y ch\u1EC9
-        bu\u1ED9c l\u1EA1i."
+      text: "C\xF3. \u0110\u1EA7u ch\xECa h\xECnh tam gi\xE1c, th\u1EBB s\u1ED1 b\u1EAFt
+        \u0111\u1EA7u b\u1EB1ng n\u0103m."
     - speaker: 
       text: "Ch\xE2u l\u1EADt t\u1EDD ghi ch\xFA k\u1EB9p trong s\u1ED5. N\xE9t ch\u1EEF
-        ca tr\u01B0\u1EDBc ghi \u201CKh\xE1ch b\xE1o v\xF2ng m\xF3c h\u1EDF. Bu\u1ED9c
-        t\u1EA1m b\u1EB1ng ch\u1EC9 xanh\u201D."
+        ca tr\u01B0\u1EDBc ghi \u201CKh\xE1ch b\xE1o m\u1EA5t ch\xECa t\u1EA7ng 5.
+        \u0110\u1EA7u ch\xECa tam gi\xE1c\u201D."
     - speaker: "Ch\xE2u"
       text: "\xC0, em th\u1EA5y ghi \u1EDF \u0111\xE2y r\u1ED3i. Anh \u0111\u1EE3i
         em ch\xFAt."
