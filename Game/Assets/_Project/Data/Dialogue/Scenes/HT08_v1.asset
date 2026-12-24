@@ -49,14 +49,18 @@ MonoBehaviour:
     choices:
     - text: "T\xECm gi\xFAp H\u1EA1nh"
       next: n3
+      conditions: []
     - text: "Nh\u1EAFc H\u1EA1nh ki\u1EC3m tra l\u1EA1i"
       next: n4
+      conditions: []
     branches: []
     next: 
   - id: n2
-    effects: []
-    events:
-    - "Ho\xE0n th\xE0nh Q2-3"
+    effects:
+    - variable: q2_3_done
+      op: set
+      value: 1
+    events: []
     lines: []
     choices: []
     branches: []

@@ -22,6 +22,9 @@ MonoBehaviour:
     - variable: item_I08
       op: set
       value: 1
+    - variable: q1_3_done
+      op: set
+      value: 1
     events:
     - "Ho\xE0n th\xE0nh P01 / Q1-3"
     lines:

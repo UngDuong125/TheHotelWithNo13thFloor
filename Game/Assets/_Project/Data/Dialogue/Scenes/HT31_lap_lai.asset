@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT31_lap_lai
+  m_EditorClassIdentifier: 
+  sceneId: HT31_lap_lai
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "L\u1EA7n n\xE0y c\xF4 t\u1EF1 \u0111\u1EE9ng d\u1EADy \u0111\u01B0\u1EE3c
+        kh\xF4ng?"
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB \u0111\u1EEBng k\xE9o. \u0110\u1EC3 em th\u1EED."
+    - speaker: 
+      text: "Ch\xE2u v\u1ECBn tay gh\u1EBF. H\u1EA1nh l\xF9i n\u1EEDa b\u01B0\u1EDBc,
+        v\u1EABn gi\u1EEF tay d\u01B0\u1EDBi khu\u1EF7u tay c\xF4."
+    - speaker: "H\u1EA1nh"
+      text: "Th\xF4i, ngh\u1EC9 m\u1ED9t l\xE1t. C\xF3 kh\xE1ch t\xF4i g\u1ECDi."
+    choices: []
+    branches: []
+    next: 

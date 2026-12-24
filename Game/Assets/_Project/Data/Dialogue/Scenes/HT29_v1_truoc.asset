@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT29_v1_truoc
+  m_EditorClassIdentifier: 
+  sceneId: HT29_v1_truoc
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "B\xE0 Ng\xF4 k\xEA chi\u1EBFc gh\u1EBF s\xE1t ng\u01B0\u1EE1ng c\u1EEDa,
+        v\u1EABn m\u1EB7c nguy\xEAn \u0111\xF4i d\xE9p \u0111i trong ph\xF2ng. Ch\xE2u
+        d\u1EEBng l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 \u0111\u1EE3i ai \u1EA1?"
+    - speaker: "B\xE0 Ng\xF4"
+      text: "\u0110\u1EE3i c\xF4. N\xE3y gi\u1EDD c\u1EE9 nghe thang d\u1EEBng l\xE0
+        t\xF4i l\u1EA1i \u0111\u1EE9ng l\xEAn."
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 c\u1EE9 g\u1ECDi xu\u1ED1ng qu\u1EA7y l\xE0 \u0111\u01B0\u1EE3c
+        m\xE0."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i g\u1ECDi r\u1ED3i. C\xF4 H\u1EA1nh nghe."
+    - speaker: 
+      text: "Ch\xE2u ng\u1ED3i xu\u1ED1ng tay v\u1ECBn gh\u1EBF. B\xE0 Ng\xF4 nh\xEDch
+        sang, ch\u1EEBa ch\u1ED7 cho c\xF4."
+    - speaker: "Ch\xE2u"
+      text: "T\u1EEB c\u1EEDa s\u1ED5 ph\xF2ng b\xE0 c\xF2n tr\xF4ng th\u1EA5y c\xE1i
+        \u0111\xE8n l\u1EDBn tr\xEAn s\xE2n th\u01B0\u1EE3ng kh\xF4ng?"
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF3. Tr\u1EDDi t\u1ED1i th\u1EBF n\xE0y, b\u1EADt l\xEAn m\u1ED9t
+        c\xE1i l\xE0 t\xF4i th\u1EA5y ngay."
+    - speaker: "Ch\xE2u"
+      text: "N\u1EBFu b\xE0 th\u1EA5y n\xF3 nh\xE1y b\xE1o c\u1EE9u, b\xE0 g\u1ECDi
+        c\u1EA3nh s\xE1t gi\xFAp ch\xE1u nh\xE9."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 \u0111\u1ECBnh l\xEAn \u0111\u1EA5y m\u1ED9t m\xECnh \xE0?"
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1. Ch\xE1u c\u1EA7n c\xF3 ng\u01B0\u1EDDi \u1EDF d\u01B0\u1EDBi
+        n\xE0y nh\xECn th\u1EA5y."
+    - speaker: 
+      text: "B\xE0 Ng\xF4 b\u1ECF d\xE9p trong ph\xF2ng, x\u1ECF ch\xE2n v\xE0o \u0111\xF4i
+        gi\xE0y g\u1EA7n c\u1EEDa."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "\u0110\u01B0\u1EE3c. T\xF4i nh\xECn \u0111\xE2y."
+    choices: []
+    branches: []
+    next: 

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_tra_coi
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_tra_coi
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: gave_M08_bao
+      op: '!='
+      value: 0
+      next: noi
+    next: cong
+  - id: cong
+    effects:
+    - variable: trust_bao
+      op: add
+      value: 1
+    - variable: gave_M08_bao
+      op: set
+      value: 1
+    events: []
+    lines: []
+    choices: []
+    branches: []
+    next: noi
+  - id: noi
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ch\xE1u g\u1EEDi l\u1EA1i ch\xFA. L\xFAc m\u1EDF t\u1EE7 n\xF3 r\u01A1i
+        ra, ch\xE1u c\u1EA7m lu\xF4n."
+    - speaker: 
+      text: "B\u1EA3o c\xFAi xem chi\u1EBFc c\xF2i. \xD4ng g\u1EE1 s\u1EE3i d\xE2y
+        \u0111ang th\u1EAFt n\xFAt r\u1ED3i \u0111\u1EB7t chi\u1EBFc c\xF2i v\xE0o
+        l\xF2ng b\xE0n tay Ch\xE2u."
+    - speaker: "B\u1EA3o"
+      text: "Ch\xFA nh\u1EADn r\u1ED3i. Gi\u1EDD ch\xFA cho ch\xE1u m\u01B0\u1EE3n."
+    - speaker: "Ch\xE2u"
+      text: "C\xF3 kh\xE1c g\xEC \u0111\xE2u ch\xFA?"
+    - speaker: "B\u1EA3o"
+      text: "C\xF3 ch\u1EE9. B\xE2y gi\u1EDD ch\xFA bi\u1EBFt n\xF3 \u0111ang \u1EDF
+        \u0111\xE2u."
+    choices: []
+    branches: []
+    next: 

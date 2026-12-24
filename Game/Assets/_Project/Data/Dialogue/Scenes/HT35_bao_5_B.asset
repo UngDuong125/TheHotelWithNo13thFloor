@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_5_B
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_5_B
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "B\u1EA3o"
+      text: "Ch\xE1u th\u1EA5y m\u1EA5y b\u1EADc xi m\u0103ng sau ph\xF2ng n\u1ED3i
+        h\u01A1i ch\u01B0a?"
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1. Ch\xE1u t\u01B0\u1EDFng x\xE2y d\u1EDF."
+    - speaker: "B\u1EA3o"
+      text: "Tr\u01B0\u1EDBc \u0111i h\u1EBFt thang l\xE0 ra h\u1EBBm. Sau n\xE0y
+        ng\u01B0\u1EDDi ta h\xE0n c\u1EEDa l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "H\u1ED3i \u0111\xF3 ch\xFA hay \u0111i \u0111\u01B0\u1EDDng \u1EA5y
+        \xE0?"
+    - speaker: "B\u1EA3o"
+      text: "C\xF3 m\u1ED9t l\u1EA7n ch\xFA \u0111i nhanh l\u1EAFm."
+    choices: []
+    branches:
+    - variable: item_M01
+      op: ==
+      value: 0
+      next: m01
+    next: 
+  - id: m01
+    effects:
+    - variable: item_M01
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "B\u1EA3o \u0111\u1EB7t chi\u1EBFc nh\u1EA1c h\u1ED9p v\xE0o tay Ch\xE2u.
+        M\u1ED9t m\u1EA9u v\u1EA3i ch\u1EB7n gi\u1EEFa th\xE2n v\xE0 n\u1EAFp."
+    - speaker: "Ch\xE2u"
+      text: "Sao ch\xFA ph\u1EA3i ch\xE8n c\xE1i n\xE0y?"
+    - speaker: "B\u1EA3o"
+      text: "\u0110\u01B0\u1EDDng x\xF3c, n\xF3 c\u1EE9 k\xEAu trong t\xFAi ch\xFA."
+    - speaker: 
+      text: "Ch\xE2u r\xFAt m\u1EA9u v\u1EA3i ra. B\u1EA3o nghi\xEAng \u0111\u1EA7u
+        ch\u1EDD ti\u1EBFng nh\u1EA1c."
+    - speaker: 
+      text: "Ti\u1EBFng nh\u1EA1c nh\u1ECF h\u1EB3n, nh\u01B0 c\xF3 m\u1ED9t b\xE0n
+        tay v\u1EEBa \u0111\xE8 l\xEAn n\u1EAFp."
+    - speaker: "Gi\u1ECDng tr\u1EBB con"
+      text: "Con nghe \u0111\u01B0\u1EE3c m\xE0. \xC1p tai xu\u1ED1ng g\u1ED1i v\u1EABn
+        nghe."
+    choices: []
+    branches: []
+    next: 

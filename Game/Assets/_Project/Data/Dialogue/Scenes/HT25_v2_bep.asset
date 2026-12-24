@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT25_v2_bep
+  m_EditorClassIdentifier: 
+  sceneId: HT25_v2_bep
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - puzzle_P11_clock
+    lines:
+    - speaker: 
+      text: "Ch\xE2u \u0111i qua b\u1EBFp. M\u1ED9t chi\u1EBFc \u0111\u0129a chao
+        tr\xEAn m\xE9p b\xE0n, m\xE3i kh\xF4ng r\u01A1i."
+    choices: []
+    branches: []
+    next: 

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT32_M08_B
+  m_EditorClassIdentifier: 
+  sceneId: HT32_M08_B
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Ti\u1EBFng m\xF3c s\u1EAFt va v\xE0o khuy \xE1o."
+    - speaker: "Gi\u1ECDng nam"
+      text: "T\xF4i treo \u1EDF \u0111\xE2y nh\xE9. Mai anh \u0111\u1EBFn s\u1EDBm
+        th\xEC t\u1EF1 l\u1EA5y, kh\u1ECFi \u0111\xE1nh th\u1EE9c t\xF4i."
+    choices: []
+    branches: []
+    next: 

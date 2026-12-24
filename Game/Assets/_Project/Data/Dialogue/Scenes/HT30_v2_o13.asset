@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT30_v2_o13
+  m_EditorClassIdentifier: 
+  sceneId: HT30_v2_o13
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "\u0110\xE8n ch\xF9m ph\xEDa sau t\u1EAFt d\u1EA7n. Ch\u1EC9 c\xF2n v\u1EC7t
+        s\xE1ng th\u1EA5p ngang \u0111\u1EA7u g\u1ED1i. C\xF3 ti\u1EBFng hai b\xE0n
+        ch\xE2n nh\u1ECF ch\u1EA1y tr\xEAn th\u1EA3m."
+    choices: []
+    branches:
+    - variable: bao_follows
+      op: '!='
+      value: 0
+      next: bao
+    next: chon
+  - id: bao
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: clue_C20
+      op: '!='
+      value: 0
+      next: bao_noi
+    next: chon
+  - id: bao_noi
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ch\xFA c\xF3 nh\u1EDB l\xFAc ra t\u1EDBi h\u1EBBm, ch\xFA \u0111\u1EB7t
+        ch\xE1u xu\u1ED1ng ch\u1ED7 n\xE0o kh\xF4ng?"
+    - speaker: "B\u1EA3o"
+      text: "Ngay d\u01B0\u1EDBi \u0111\xE8n \u0111\u01B0\u1EDDng."
+    - speaker: "Ch\xE2u"
+      text: "V\u1EADy ch\xFA soi xu\u1ED1ng ch\xE2n ch\xE1u m\u1ED9t ch\xFAt."
+    - speaker: 
+      text: "B\u1EA3o h\u1EA1 \u0111\xE8n. Ch\xE2u nh\xECn r\xF5 ranh gi\u1EDBi gi\u1EEFa
+        \u0111\xF4i gi\xE0y m\xECnh v\xE0 \xF4 tr\u1ED1ng."
+    choices: []
+    branches: []
+    next: chon
+  - id: chon
+    effects: []
+    events: []
+    lines: []
+    choices:
+    - text: "B\u01B0\u1EDBc v\xE0o \xF4"
+      next: vao
+      conditions: []
+    - text: "T\u1EEB ch\u1ED1i, r\u1EDDi \u0111i"
+      next: roi
+      conditions: []
+    - text: "G\u1ECDi t\xEAn m\xECnh"
+      next: goi_ten
+      conditions:
+      - variable: truth_T5
+        op: ==
+        value: 1
+    branches: []
+    next: 
+  - id: vao
+    effects:
+    - variable: ch08
+      op: set
+      value: 1
+    events:
+    - cutscene_CS03
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Ch\xE2u \u0111\u01B0a tay ch\u1EA1m v\xE0o kho\u1EA3ng s\xE1ng. T\u1EEB
+        trong \xF4 v\u1ECDng ra ti\u1EBFng chu\xF4ng nh\u1ECF \u1EDF qu\u1EA7y l\u1EC5
+        t\xE2n."
+    - speaker: "Ch\xE2u"
+      text: "\u0110\u1EE3i em ch\xFAt. Em ra ngay."
+    - speaker: 
+      text: "C\xF4 b\u01B0\u1EDBc qua m\xE9p \xF4. Ti\u1EBFng chu\xF4ng th\u1EE9
+        hai vang l\xEAn trong s\u1EA3nh tr\u1ED1ng."
+    choices: []
+    branches: []
+    next: 
+  - id: roi
+    effects:
+    - variable: ch08
+      op: set
+      value: 2
+    events:
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Ch\xE2u l\xF9i m\u1ED9t b\u01B0\u1EDBc. Ti\u1EBFng ch\xE2n \u0111\u1EE9a
+        tr\u1EBB c\u0169ng l\xF9i theo."
+    - speaker: "Ch\xE2u"
+      text: "Th\xF4i. V\u1EC1 v\u1EDBi ch\u1ECB."
+    - speaker: 
+      text: "Ch\xE2u ch\xECa b\xE0n tay tr\xE1i ngang h\xF4ng. C\xF4 \u0111i th\u1EADt
+        ch\u1EADm. Ti\u1EBFng ch\xE2n nh\u1ECF theo c\xF4 \u0111\u1EBFn c\u1EEDa."
+    choices: []
+    branches: []
+    next: 
+  - id: goi_ten
+    effects:
+    - variable: ch08
+      op: set
+      value: 3
+    events:
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Ch\xE2u th\xE1o I02. M\u1ED9t tay c\xF4 gi\u1EEF t\u1EA5m bi\u1EC3n,
+        tay kia \u0111\u1EB7t m\u1EB7t d\xE2y chuy\u1EC1n v\xE0o \xF4."
+    - speaker: "Ch\xE2u"
+      text: "Minh Ch\xE2u."
+    - speaker: 
+      text: "Ti\u1EBFng ch\xE2n d\u1EEBng l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "Minh Ch\xE2u, s\xE1u tu\u1ED5i. C\xF3 ng\u01B0\u1EDDi t\xECm th\u1EA5y
+        em r\u1ED3i."
+    - speaker: 
+      text: "Ch\xE2u ng\u1ED3i xu\u1ED1ng b\xEAn ngo\xE0i \xF4. C\xF4 \u0111\u1EC3
+        b\xE0n tay tr\xE1i ng\u1EEDa tr\xEAn \u0111\u1EA7u g\u1ED1i."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB \u0111\u1EBFn \u0111\xF3n em v\u1EC1."
+    choices: []
+    branches: []
+    next: 

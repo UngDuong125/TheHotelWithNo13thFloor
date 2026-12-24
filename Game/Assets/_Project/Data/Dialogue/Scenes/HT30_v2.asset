@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT30_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT30_v2
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Ch\xE2u ti\u1EBFn v\xE0o ph\xF2ng tr\xE0. V\u1EA3i ph\u1EE7 b\xE0n c\xF2n
+        m\u1EAFc \u1EDF m\u1ED9t ch\xE2n gh\u1EBF. C\xF4 nh\u1EA5c l\xEAn, th\u1EA5y
+        nh\u1EEFng m\u1EA3nh gi\u1EA5y ghi t\xEAn."
+    - speaker: 
+      text: "Tr\xEAn b\xE0n th\u1EDD, d\u01B0\u1EDBi m\u1ED7i c\xE1i t\xEAn l\xE0
+        m\u1ED9t \xF4 \u0111\u1EC3 \u0111\u1ED3. \u0110\u1EBFn \xF4 13, b\xE0n tay
+        Ch\xE2u d\u1EEBng l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "\u201CMinh Ch\xE2u, s\xE1u tu\u1ED5i.\u201D"
+    - speaker: 
+      text: "C\xF4 \u0111\u1EB7t th\u1EBB nh\xE2n vi\xEAn l\xEAn m\xE9p b\xE0n, ngay
+        d\u01B0\u1EDBi t\u1EA5m bi\u1EC3n. Hai c\xE1i t\xEAn n\u1EB1m s\xE1t nhau."
+    choices: []
+    branches:
+    - variable: truth_T5
+      op: '!='
+      value: 0
+      next: t5
+    next: chua_t5
+  - id: t5
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "D\xEC c\xF2n gi\u1EEF m\u1ED9t t\u1EA5m h\xECnh m\xECnh h\u1ED3i s\xE1u
+        tu\u1ED5i."
+    - speaker: "Ch\xE2u"
+      text: "H\xF4m ch\u1EE5p t\u1EA5m \u1EA5y m\xECnh v\u1EEBa thay r\u0103ng."
+    - speaker: 
+      text: "Ch\xE2u v\xF4 th\u1EE9c \u0111\u01B0a \u0111\u1EA7u l\u01B0\u1EE1i ch\u1EA1m
+        chi\u1EBFc r\u0103ng c\u1EEDa."
+    choices: []
+    branches: []
+    next: bao
+  - id: chua_t5
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Tr\xF9ng c\u1EA3 t\xEAn \u0111\u1EC7m."
+    - speaker: 
+      text: "Ch\xE2u l\u1EADt t\u1EA5m bi\u1EC3n, t\xECm th\xEAm m\u1ED9t d\xF2ng
+        ch\u1EEF. M\u1EB7t sau \u0111\u1EC3 tr\u1EAFng."
+    choices: []
+    branches: []
+    next: bao
+  - id: bao
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: bao_follows
+      op: '!='
+      value: 0
+      next: bao_noi
+    next: dat
+  - id: bao_noi
+    effects: []
+    events: []
+    lines:
+    - speaker: "B\u1EA3o"
+      text: "\u0110\xE8n \u0111\u1EC3 b\xEAn n\xE0o cho ch\xE1u d\u1EC5 nh\xECn?"
+    - speaker: "Ch\xE2u"
+      text: "Ch\xFA \u0111\u1EC3 b\xEAn tr\xE1i nh\xE9. Tay ch\xE1u che m\u1EA5t
+        ch\u1EEF."
+    - speaker: 
+      text: "B\u1EA3o \u0111\u1EE9ng d\u1ECBch sang b\xEAn. Ch\xE2u c\xE0i l\u1EA1i
+        th\u1EBB l\xEAn ng\u1EF1c \xE1o."
+    choices: []
+    branches: []
+    next: dat
+  - id: dat
+    effects: []
+    events:
+    - puzzle_P13
+    lines: []
+    choices: []
+    branches: []
+    next: 

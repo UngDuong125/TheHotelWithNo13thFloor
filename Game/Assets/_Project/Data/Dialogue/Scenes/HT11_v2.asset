@@ -44,17 +44,19 @@ MonoBehaviour:
     choices:
     - text: "\u1EA4n n\xFAt 13"
       next: n1
+      conditions: []
     - text: "Kh\xF4ng \u1EA5n"
       next: n2
+      conditions: []
     branches: []
     next: 
   - id: n1
     effects:
-    - variable: ch03_pressed
+    - variable: ch03
       op: set
       value: 1
     events:
-    - "Chuy\u1EC3n sang F13-A \u2014 H\xE0nh lang v\xF4 t\u1EADn \xB7 P09"
+    - goto_F13_A
     lines:
     - speaker: 
       text: "Ch\xE2u \u0111\u01B0a tay tr\xE1i l\xEAn \u1EA5n. Ti\u1EBFng r\xE8 im
@@ -70,9 +72,11 @@ MonoBehaviour:
     branches: []
     next: 
   - id: n2
-    effects: []
-    events:
-    - "K\u1EBFt th\xFAc HT11. Ti\u1EBFp t\u1EE5c ca 2."
+    effects:
+    - variable: ch03
+      op: set
+      value: 2
+    events: []
     lines:
     - speaker: 
       text: "Ch\xE2u \u1EA5n n\xFAt m\u1EDF c\u1EEDa b\u1EB1ng khu\u1EF7u tay. C\xF4

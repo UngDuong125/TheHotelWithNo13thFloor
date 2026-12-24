@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_ngo_6_A
+  m_EditorClassIdentifier: 
+  sceneId: HT35_ngo_6_A
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 ng\u1ED3i \u1EDF \u0111\xE2y nh\xECn l\xEAn s\xE2n th\u01B0\u1EE3ng
+        c\xF3 m\u1ECFi c\u1ED5 kh\xF4ng?"
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i \u0111\u1ED5i gh\u1EBF r\u1ED3i. C\xE1i n\xE0y ng\u1EA3 \u0111\u1EA7u
+        \u0111\u01B0\u1EE3c."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xE1u ch\u01B0a bi\u1EBFt bao l\xE2u m\u1EDBi l\xEAn \u0111\u01B0\u1EE3c
+        t\u1EDBi n\u01A1i."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 c\u1EE9 \u0111i. \u0110\xE8n nh\xE1y b\xE1o c\u1EE9u th\xEC t\xF4i
+        g\u1ECDi c\u1EA3nh s\xE1t."
+    - speaker: 
+      text: "B\xE0 Ng\xF4 th\xE1o k\xEDnh, lau c\u1EA3 hai m\u1EB7t tr\xF2ng r\u1ED3i
+        \u0111eo l\u1EA1i."
+    choices: []
+    branches: []
+    next: 

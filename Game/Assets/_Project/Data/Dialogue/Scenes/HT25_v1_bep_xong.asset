@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT25_v1_bep_xong
+  m_EditorClassIdentifier: 
+  sceneId: HT25_v1_bep_xong
+  nodes:
+  - id: n0
+    effects:
+    - variable: clue_C16
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: "H\u01B0ng"
+      text: "Kh\xF3a l\u1EA1i. \u0110\u1EEBng \u0111\u1EC3 ai mang gi\u1EA5y t\u1EDD
+        xu\u1ED1ng d\u01B0\u1EDBi."
+    - speaker: 
+      text: "C\u1EEDa b\u1EBFp m\u1EDF. H\u1EA1nh b\u01B0\u1EDBc qua, tr\u1EBB h\u01A1n
+        hai m\u01B0\u01A1i tu\u1ED5i. Ch\xF9m ch\xECa va v\xE0o tay n\u1EAFm \u0111\xFAng
+        hai ti\u1EBFng."
+    - speaker: "H\u1EA1nh"
+      text: "Kh\xF3a c\u1EEDa l\u1EA1i. Kh\xF4ng ai \u0111\u01B0\u1EE3c ra kh\u1ECFi
+        t\u1EA7ng n\xE0y."
+    - speaker: 
+      text: "Ch\xE2u nh\xECn r\xF5 H\u1EA1nh tra ch\xECa, v\u1EB7n kh\xF3a c\u1EEDa
+        tho\xE1t hi\u1EC3m r\u1ED3i k\xE9o th\u1EED. Tay n\u1EAFm ph\xEDa b\xEAn
+        kia gi\u1EADt xu\u1ED1ng."
+    choices: []
+    branches: []
+    next: n1
+  - id: n1
+    effects: []
+    events: []
+    lines:
+    - speaker: Khoa
+      text: "Ch\u1ECB H\u1EA1nh! C\xF3 kh\xF3i trong n\xE0y r\u1ED3i ch\u1ECB!"
+    - speaker: 
+      text: "H\u1EA1nh r\u1EDDi \u0111i. Ch\xE2u v\u1EDBi tay theo. \u0110\u1EA7u
+        ng\xF3n tay c\xF4 d\u1EEBng c\xE1ch vai \xE1o b\xE0 m\u1ED9t \u0111\u1ED1t."
+    - speaker: "Ch\xE2u"
+      text: "\u0110\u1EEBng ch\u1EA1m v\xE0o..."
+    choices: []
+    branches: []
+    next: 

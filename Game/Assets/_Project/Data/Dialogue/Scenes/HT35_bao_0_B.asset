@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_0_B
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_0_B
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ch\xE1u h\u1ECFi ch\xFA m\u1ED9t chuy\u1EC7n v\u1EC1 thang m\xE1y \u0111\u01B0\u1EE3c
+        kh\xF4ng?"
+    - speaker: 
+      text: "B\u1EA3o g\u1EA5p t\u1EDD b\xE1o xu\u1ED1ng \u0111\xFAng m\u1ED9t n\u1EBFp."
+    - speaker: "B\u1EA3o"
+      text: "\u0110\u1EEBng \u1EA5n n\xFAt \u0111\xF3."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xE1u c\xF2n ch\u01B0a h\u1ECFi."
+    - speaker: "B\u1EA3o"
+      text: "\u1EEA. C\xF2n g\xEC n\u1EEFa kh\xF4ng?"
+    choices: []
+    branches: []
+    next: 

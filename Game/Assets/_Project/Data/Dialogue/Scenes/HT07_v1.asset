@@ -15,9 +15,11 @@ MonoBehaviour:
   sceneId: HT07_v1
   nodes:
   - id: n0
-    effects: []
-    events:
-    - "Ho\xE0n th\xE0nh Q2-1"
+    effects:
+    - variable: q2_1_done
+      op: set
+      value: 1
+    events: []
     lines:
     - speaker: 
       text: "Ch\xE2u g\xF5 c\u1EEDa. Ti\u1EBFng tivi trong ph\xF2ng nh\u1ECF d\u1EA7n."

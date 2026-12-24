@@ -91,16 +91,18 @@ MonoBehaviour:
     choices:
     - text: "\u0110i c\xF9ng, gi\u1EEF k\xEDn"
       next: n4
+      conditions: []
     - text: "B\xE1o H\u1EA1nh"
       next: n5
+      conditions: []
     - text: "T\u1EEB ch\u1ED1i"
       next: n6
+      conditions: []
     branches: []
     next: 
   - id: n3
     effects: []
-    events:
-    - "K\u1EBFt th\xFAc HT09. Xem ghi ch\xFA P04 \u1EDF cu\u1ED1i c\u1EA3nh."
+    events: []
     lines: []
     choices: []
     branches: []
@@ -111,6 +113,9 @@ MonoBehaviour:
       op: add
       value: 2
     - variable: item_I06
+      op: set
+      value: 1
+    - variable: ch02
       op: set
       value: 1
     events: []
@@ -137,6 +142,9 @@ MonoBehaviour:
     - variable: trust_hanh
       op: add
       value: 2
+    - variable: ch02
+      op: set
+      value: 2
     events: []
     lines:
     - speaker: "Ch\xE2u"
@@ -159,7 +167,10 @@ MonoBehaviour:
     branches: []
     next: n3
   - id: n6
-    effects: []
+    effects:
+    - variable: ch02
+      op: set
+      value: 3
     events: []
     lines:
     - speaker: "Ch\xE2u"
@@ -178,7 +189,7 @@ MonoBehaviour:
     next: n3
   - id: n7
     effects:
-    - variable: has_C18
+    - variable: clue_C18
       op: set
       value: 1
     events: []
@@ -201,9 +212,7 @@ MonoBehaviour:
     next: n2
   - id: n8
     effects: []
-    events:
-    - "T\u1EA1m d\u1EEBng HT09. Ch\u01B0a m\u1EDF CH02. C\xF3 th\u1EC3 quay l\u1EA1i
-      khi trust_tuan >= 2."
+    events: []
     lines:
     - speaker: "Ch\xE2u"
       text: "Em m\u1EDF cho ch\u1ECB v\xE0o xem th\u1EED \u0111\u01B0\u1EE3c kh\xF4ng?"

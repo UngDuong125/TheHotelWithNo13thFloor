@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT20_v1
+  m_EditorClassIdentifier: 
+  sceneId: HT20_v1
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Ch\xE2u g\xF5 c\u1EEDa. Ti\u1EBFng nh\u1EA1c nh\u1ECF t\u1EDBi m\u1EE9c
+        c\xF4 ph\u1EA3i gh\xE9 s\xE1t tai v\xE0o \u1ED5 kh\xF3a."
+    - speaker: "Ch\xE2u"
+      text: "L\u1EC5 t\xE2n \u0111\xE2y \u1EA1. C\xF3 ai trong ph\xF2ng kh\xF4ng?"
+    - speaker: 
+      text: "Ch\xE2u d\xF9ng ch\xECa v\u1EA1n n\u0103ng m\u1EDF c\u1EEDa. Hai chi\u1EBFc
+        g\u1ED1i d\u1EF1ng th\u1EB3ng, kh\xF4ng c\xF3 h\xE0nh l\xFD. Nh\u1EA1c ng\u1EEBng."
+    - speaker: "Ch\xE2u"
+      text: "C\xF2n thi\u1EBFu m\u1ED9t n\u1ED1t."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u1EE9ng y\xEAn. C\xF4 khe kh\u1EBD ng\xE2n n\u1ED1t cu\u1ED1i.
+        T\u1EEB g\u1EA7m b\xE0n trang \u0111i\u1EC3m, m\u1ED9t ti\u1EBFng kim lo\u1EA1i
+        vang \u0111\xFAng cao \u0111\u1ED9 \u1EA5y."
+    choices: []
+    branches:
+    - variable: item_M01
+      op: '!='
+      value: 0
+      next: co
+    next: chua
+  - id: co
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Y nh\u01B0 c\xE1i nh\u1EA1c h\u1ED9p m\xECnh \u0111ang gi\u1EEF."
+    choices: []
+    branches: []
+    next: tiep
+  - id: chua
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ti\u1EBFng nh\u1EA1c h\u1ED9p... sao m\xECnh bi\u1EBFt n\xF3 thi\u1EBFu
+        m\u1ED9t n\u1ED1t nh\u1EC9?"
+    choices: []
+    branches: []
+    next: tiep
+  - id: tiep
+    effects:
+    - variable: item_M06
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "Ch\xE2u qu\u1EF3 xu\u1ED1ng, r\u1ECDi \u0111\xE8n. M\u1ED9t chi\u1EBFc
+        b\u1EADt l\u1EEDa m\xE0u v\xE0ng n\u1EB1m l\u1ECDt sau ch\xE2n b\xE0n."
+    choices: []
+    branches: []
+    next: hoi_uc
+  - id: hoi_uc
+    effects:
+    - variable: q4_2_done
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: "Gi\u1ECDng nam"
+      text: "Cho t\xF4i xin t\xED l\u1EEDa."
+    - speaker: "Gi\u1ECDng n\u1EEF"
+      text: "\xD4ng c\u1EA7m lu\xF4n \u0111i. L\xE1t xu\u1ED1ng tr\u1EA3 t\xF4i \u1EDF
+        qu\u1EA7y."
+    - speaker: 
+      text: "Ch\xE2u nh\xECn v\u1EC1 ph\xEDa c\u1EEDa. C\u0103n ph\xF2ng v\u1EABn
+        tr\u1ED1ng."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, \u0111\u1EC3 em mang xu\u1ED1ng."
+    - speaker: 
+      text: "C\xF4 v\u1EEBa \u0111\u1EE9ng l\xEAn th\xEC kh\u1EF1ng l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "...M\xECnh v\u1EEBa tr\u1EA3 l\u1EDDi ai v\u1EADy?"
+    choices: []
+    branches: []
+    next: 

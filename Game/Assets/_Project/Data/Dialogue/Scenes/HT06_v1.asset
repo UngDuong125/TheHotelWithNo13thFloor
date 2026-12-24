@@ -56,8 +56,10 @@ MonoBehaviour:
     choices:
     - text: "Ch\u1EC9 tr\xF2 chuy\u1EC7n"
       next: n1
+      conditions: []
     - text: "H\u1ECFi v\u1EC1 t\u1EA7ng 13"
       next: n2
+      conditions: []
     branches: []
     next: 
   - id: n1
@@ -65,6 +67,9 @@ MonoBehaviour:
     - variable: trust_hanh
       op: add
       value: 2
+    - variable: ch01
+      op: set
+      value: 1
     events: []
     lines:
     - speaker: "Ch\xE2u"
@@ -120,8 +125,10 @@ MonoBehaviour:
     choices:
     - text: "Xin l\u1ED7i"
       next: n3
+      conditions: []
     - text: "Kh\xF4ng xin l\u1ED7i"
       next: n4
+      conditions: []
     branches: []
     next: 
   - id: n3
@@ -129,6 +136,9 @@ MonoBehaviour:
     - variable: trust_hanh
       op: add
       value: 1
+    - variable: ch01
+      op: set
+      value: 2
     events: []
     lines:
     - speaker: "Ch\xE2u"
@@ -151,6 +161,9 @@ MonoBehaviour:
     - variable: trust_hanh
       op: add
       value: -1
+    - variable: ch01
+      op: set
+      value: 3
     events: []
     lines:
     - speaker: "Ch\xE2u"

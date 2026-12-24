@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_3_A
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_3_A
+  nodes:
+  - id: n0
+    effects:
+    - variable: item_I09
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "B\u1EA3o l\u1EA5y chi\u1EBFc m\xE1y cassette, g\u1EE1 t\u1EDD gi\u1EA5y
+        nh\u1ECF l\xF3t d\u01B0\u1EDBi n\u1EAFp pin."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1EEF ai nh\u1ECF v\u1EADy ch\xFA?"
+    - speaker: "B\u1EA3o"
+      text: "Khoa. C\u1EADu b\u1EA3o v\u1EC7 tr\u1EF1c \u0111\xEAm c\xF9ng ch\xFA
+        h\u1ED3i tr\u01B0\u1EDBc."
+    - speaker: "Ch\xE2u"
+      text: "Anh \u1EA5y ghi g\xEC \u0111\u1EA5y?"
+    - speaker: "B\u1EA3o"
+      text: "\u201CCh\xFA B\u1EA3o nh\u1EDB mua pin.\u201D N\xF3 vi\u1EBFt t\u1EEB
+        h\u1ED3i ch\xFA c\xF2n nh\u1EDB \u0111\u01B0\u1EE3c."
+    - speaker: 
+      text: "\xD4ng g\u1EA5p t\u1EDD gi\u1EA5y, k\xEA l\u1EA1i nh\u01B0 c\u0169 r\u1ED3i
+        \u0111\u01B0a m\xE1y cho Ch\xE2u."
+    choices: []
+    branches: []
+    next: 
