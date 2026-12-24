@@ -71,7 +71,7 @@ Thu Hà (mẹ, đã mất) --dẫn dắt qua nhạc hộp--> Châu
 
 ### Chi tiết từng ca
 
-**Ca 1 — Nhận ca.** Châu đến nhận việc. Hạnh giao thẻ nhân viên (I01) và dặn "đừng nhắc đến tầng 13" (CH01: hứa hay không). Bảo đưa đèn pin (I03). Tuấn nhìn nút 13 nhấp nháy và thì thầm: "Nó lại sáng rồi". Kết ca: Châu thấy bóng người áo mưa cuối hành lang.
+**Ca 1 — Nhận ca.** Châu đến nhận việc. Hạnh giao thẻ nhân viên (I01) và dặn dò việc thường ngày; **bà không chủ động nhắc gì đến tầng 13**. Bảo đưa đèn pin (I03). Tuấn nhìn nút 13 nhấp nháy và thì thầm: "Nó lại sáng rồi". Cuối ca, Châu thấy bóng người áo mưa cuối hành lang, rồi quay lại sảnh gặp Hạnh (CH01: chỉ trò chuyện, hay hỏi về tầng 13). Nếu hỏi, Hạnh gạt đi ("Không có tầng 13, cô mệt rồi đấy") nhưng phản ứng thoáng cứng lại; bà bắt đầu dè chừng Châu và không đưa chìa I05 ở ca 2.
 
 **Ca 2 — Con số bị xóa.** Mang đồ cho bà Ngô (807): bà từ chối nói chuyện, nhưng nhìn mặt dây chuyền của Châu rất lâu. Tuấn kể thang máy chạy lúc 00:13 và dẫn xuống hầm (CH02). Nút 13 xuất hiện; F13-A: hành lang lặp, cuối hành lang là máy ảnh của Tùng (M04). CH03 là vào hay không.
 
