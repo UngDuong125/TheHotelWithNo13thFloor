@@ -1,0 +1,82 @@
+{
+ "puzzles": [
+  { "id": "P01", "solveMinutes": 10, "canSkip": true,
+    "hints": [
+      "Đọc kỹ ghi chú của khách.",
+      "Hình đầu chìa quan trọng.",
+      "Hàng trên, móc thứ 5 từ trái."
+    ] },
+  { "id": "P02", "solveMinutes": 10, "canSkip": true,
+    "hints": [
+      "Xem mặt trong nắp hộp.",
+      "Mỗi dây có một màu, mỗi ổ có một số. Đối chiếu màu với số trên sơ đồ.",
+      "Kéo dây Đỏ vào ổ 1, dây Xanh vào ổ 3, dây Vàng vào ổ 2."
+    ] },
+  { "id": "P03", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Có một ngày bị xé khỏi mọi cuốn lịch.",
+      "Mã gồm ngày và tháng.",
+      "Nhập 1309."
+    ] },
+  { "id": "P04", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Để ý các ô vạch trắng trên sàn.",
+      "Đẩy thùng cạnh tường trước.",
+      "Thùng chỉ đẩy được, không kéo được. Vòng ra phía đối diện ô vạch trắng rồi hẵng đẩy."
+    ] },
+  { "id": "P05", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Ba mảnh ở ba nơi khác nhau.",
+      "Nhìn hoa văn tường ở mép ảnh.",
+      "Mảnh có đầu bếp nằm bên trái, mảnh có bé gái nằm ở giữa."
+    ] },
+  { "id": "P06", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Ngày bị xóa ở mọi nơi.",
+      "Có ngày và tháng rồi, cần thêm năm.",
+      "Nhập 130904."
+    ] },
+  { "id": "P07", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Theo mũi tên trên sơ đồ.",
+      "Bắt đầu từ bình.",
+      "Mở van 2 trước tiên."
+    ] },
+  { "id": "P08", "solveMinutes": 20, "canSkip": true,
+    "hints": [
+      "Nhãn trên băng có ghi số.",
+      "Câu cuối đoạn trước nối với câu đầu đoạn sau.",
+      "Xếp theo số trên nhãn: 00:00, 01:10, rồi 02:05."
+    ] },
+  { "id": "P09", "solveMinutes": 15, "canSkip": false,
+    "hints": [
+      "Nhìn tường, đừng nhìn cuối hành lang.",
+      "Mỗi vòng có một chi tiết thay đổi.",
+      "So với vòng trước: số phòng, bảng lối thoát hiểm, tranh trên tường."
+    ] },
+  { "id": "P10", "solveMinutes": 20, "canSkip": false,
+    "hints": [
+      "Nghe lại giai điệu.",
+      "Giai điệu này đã xuất hiện trước đây.",
+      "Thứ tự nốt: 3, 1, 4, 2, 5."
+    ] },
+  { "id": "P11", "solveMinutes": 20, "canSkip": false,
+    "hints": [
+      "Bóng người đi theo vòng cố định.",
+      "Đồng hồ ở 3 tầng.",
+      "Chỉnh đồng hồ ở sảnh, bếp và hành lang về 00:13."
+    ] },
+  { "id": "P12", "solveMinutes": 15, "canSkip": true,
+    "hints": [
+      "Xem lại chiếc còi của bảo vệ.",
+      "Mẩu giấy trong còi ghi mã Morse: chấm là nháy ngắn, gạch là nháy dài.",
+      "Nháy đèn 3 ngắn, 3 dài, 3 ngắn."
+    ] },
+  { "id": "P13", "solveMinutes": 20, "canSkip": false,
+    "hints": [
+      "Xem tên khắc trên di vật.",
+      "Xem thứ tự trong ảnh nhân viên.",
+      "Đặt thử nhạc hộp vào ô Lê Thu Hà, còi bảo vệ vào ô Vũ Minh Khoa."
+    ] }
+ ]
+}
