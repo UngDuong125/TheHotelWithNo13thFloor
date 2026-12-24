@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT07_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT07_v2
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "Ho\xE0n th\xE0nh Q2-1"
+    lines:
+    - speaker: 
+      text: "Ch\xE2u g\xF5 c\u1EEDa ph\xF2ng 807. B\xEAn trong c\xF3 ti\u1EBFng k\xE9o
+        gh\u1EBF."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xE1u mang ch\xE1o l\xEAn cho b\xE0 \u0111\xE2y \u1EA1."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 \u0111\u1EC3 tr\xEAn xe ngo\xE0i c\u1EEDa gi\xFAp t\xF4i."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1. B\xE0 l\u1EA5y s\u1EDBm cho n\xF3ng nh\xE9."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u1EB7t khay xu\u1ED1ng xe \u0111\u1EA9y. C\u1EEDa ph\xF2ng
+        h\xE9 m\u1EDF khi c\xF4 v\u1EEBa quay \u0111i."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 \u01A1i, thi\u1EBFu c\xE1i th\xECa."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1? \u0110\u1EC3 ch\xE1u xem."
+    - speaker: 
+      text: "Ch\xE2u c\xFAi xu\u1ED1ng l\u1EADt kh\u0103n \u0103n. M\u1EB7t d\xE2y
+        chuy\u1EC1n tr\u01B0\u1EE3t ra ngo\xE0i c\u1ED5 \xE1o."
+    - speaker: "Ch\xE2u"
+      text: "\u0110\xE2y \u1EA1. H\u1ECD g\xF3i trong kh\u0103n, ch\xE1u qu\xEAn
+        d\u1EB7n b\xE0."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u01B0a th\xECa ra. B\xE0 Ng\xF4 nh\xECn m\u1EB7t d\xE2y
+        chuy\u1EC1n, tay v\u1EABn gi\u1EEF n\u1EAFm c\u1EEDa."
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 \u01A1i, th\xECa c\u1EE7a b\xE0 n\xE0y."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 \u0111\u1EE9ng y\xEAn m\u1ED9t ch\xFAt."
+    - speaker: 
+      text: "M\u1EB7t d\xE2y chuy\u1EC1n \u0111ung \u0111\u01B0a r\u1ED3i d\u1EEBng
+        h\u1EB3n. B\xE0 Ng\xF4 v\u1EABn nh\xECn."
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 mu\u1ED1n xem c\xE1i n\xE0y \u1EA1?"
+    - speaker: 
+      text: "Ch\xE2u \u0111\u01B0a tay ra sau g\xE1y t\xECm m\xF3c kh\xF3a."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "Th\xF4i, c\u1EE9 \u0111eo \u0111i."
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 nh\u1EADn ra n\xF3 \xE0?"
+    - speaker: 
+      text: "B\xE0 Ng\xF4 bu\xF4ng n\u1EAFm c\u1EEDa, nh\u1EADn l\u1EA5y c\xE1i th\xECa."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i kh\xF4ng mu\u1ED1n nh\u1EAFc \u0111\u1EBFn chuy\u1EC7n \u0111\xF3
+        n\u1EEFa."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1. V\u1EADy ch\xE1u xin ph\xE9p."
+    - speaker: 
+      text: "Ch\xE2u \u0111i \u0111\u01B0\u1EE3c v\xE0i b\u01B0\u1EDBc."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 \u01A1i."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, b\xE0 thi\u1EBFu g\xEC n\u1EEFa \u1EA1?"
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\u1ED1i mai c\u0169ng c\xF4 mang l\xEAn \xE0?"
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, n\u1EBFu b\xE0 mu\u1ED1n th\xEC mai ch\xE1u mang l\xEAn."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "\u1EEA. V\u1EABn gi\u1EDD n\xE0y nh\xE9."
+    choices: []
+    branches: []
+    next: 

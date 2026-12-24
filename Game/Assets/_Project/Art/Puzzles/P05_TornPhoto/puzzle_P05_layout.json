@@ -1,0 +1,69 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "puzzle_P05_piece_1.png",
+      "xy": [
+        134,
+        238
+      ],
+      "size": [
+        551,
+        750
+      ],
+      "action": "snap",
+      "initial": true,
+      "snap_xy": [
+        397,
+        195
+      ]
+    },
+    {
+      "file": "puzzle_P05_piece_2.png",
+      "xy": [
+        642,
+        282
+      ],
+      "size": [
+        736,
+        750
+      ],
+      "action": "snap",
+      "initial": true,
+      "snap_xy": [
+        595,
+        195
+      ]
+    },
+    {
+      "file": "puzzle_P05_piece_3.png",
+      "xy": [
+        1200,
+        215
+      ],
+      "size": [
+        539,
+        750
+      ],
+      "action": "snap",
+      "initial": true,
+      "snap_xy": [
+        983,
+        195
+      ]
+    }
+  ],
+  "solution": {
+    "photo": "../../Clues/clue_C12_staff_photo_2004.png",
+    "source_size": [
+      1125,
+      750
+    ],
+    "place_at": "snap_xy",
+    "spawn": "scatter"
+  }
+}

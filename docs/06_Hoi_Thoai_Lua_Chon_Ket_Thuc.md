@@ -67,7 +67,7 @@ Không có hội thoại, chỉ cảnh ngắn: NPC05 (bóng áo mưa) đứng y�
 
 | ID | Ca | Tình huống | Lựa chọn | Hệ quả |
 |----|----|-----------|----------|--------|
-| CH01 | 1 | Hạnh bắt Châu hứa không nhắc đến tầng 13 | **Hứa** / **Không hứa** | Hứa: Hạnh +2, nhận I05 sớm (ca 2). Không hứa: Hạnh −1, phải lấy I05 từ L08 |
+| CH01 | 1 (cuối ca) | Châu gặp Hạnh ở sảnh sau khi thấy người áo mưa; Hạnh không chủ động nhắc tầng 13 | **Chỉ trò chuyện** / **Hỏi về tầng 13, rồi xin lỗi** / **Hỏi về tầng 13, không xin lỗi** | Trò chuyện: Hạnh +2, nhận I05 sớm (ca 2). Hỏi rồi xin lỗi: Hạnh +1, đặt cờ `askedHanhEarly`, không nhận I05, phải lấy từ L08. Hỏi, không xin lỗi: Hạnh −1, đặt cờ `askedHanhEarly`, phải lấy I05 từ L08. Cờ `askedHanhEarly` làm Hạnh lạnh hơn ở các ca sau |
 | CH02 | 2 | Tuấn muốn đưa Châu xuống hầm | **Đi cùng bí mật** / **Báo Hạnh** / **Từ chối** | Đi: Tuấn +2, nhận I06. Báo Hạnh: Tuấn −3, Hạnh +2, đóng đường I06 (vẫn có qua P04). Từ chối: không đổi |
 | CH03 | 2 | Nút 13 xuất hiện | **Ấn** / **Không** | Không: không vào F13-A ca này (vào ca sau); không mất Tỉnh táo |
 | CH04 | 3 | Bà Ngô xin lại máy ảnh/cuộn phim của con | **Đưa** / **Giữ lại** | Đưa: bà +3, mở C17/C19, điều kiện cần cho E4/E5. Giữ: bà −2, mất C17/C19, E4/E5 không mở |
@@ -124,13 +124,23 @@ Không có hội thoại, chỉ cảnh ngắn: NPC05 (bóng áo mưa) đứng y�
 
 ## 5. Mẫu kịch bản hội thoại (rút gọn)
 
-**Ca 1 — Hạnh nhận ca (CH01)**
+**Ca 1 — Hạnh nhận ca (đầu ca, không có lựa chọn)**
 ```
-HẠNH: Cô Châu phải không? Ca đêm ở đây yên tĩnh lắm. Chỉ có một điều... đừng bao giờ nhắc đến "tầng 13" với khách.
-CHÂU: (1) "Tầng 13 là sao ạ?"   (2) "Dạ, em hứa."   (3) "Em chưa thấy tầng nào như thế."
-  (1) HẠNH: Không có tầng nào cả. Đó là điều tôi muốn cô nhớ.        [Hạnh -0, flag asked13]
-  (2) HẠNH: Tốt. Cô sẽ làm được.                                      [CH01=hứa, Hạnh +2]
-  (3) HẠNH: ...Vậy thì càng tốt.                                      [CH01=không hứa, Hạnh -1]
+HẠNH: Cô Châu phải không? Ca đêm ở đây yên tĩnh lắm. Thẻ nhân viên của cô đây, có gì cứ báo tôi.
+```
+
+**Ca 1 — Cuối ca, ở sảnh (CH01)**
+```
+(Châu vừa thấy bóng người áo mưa, quay lại sảnh. Hạnh đang kiểm sổ.)
+HẠNH: Cô làm tốt đấy. Nghỉ sớm đi.
+CHÂU: (1) "Dạ, em cảm ơn chị. Hôm nay em học được nhiều lắm."
+      (2) "Chị ơi, thang máy... có tầng 13 phải không ạ?" -> sau đó chọn xin lỗi hoặc không
+  (1) HẠNH: Ừ. Ngày mai tôi gửi cô cái chìa vạn năng.              [CH01=chỉ trò chuyện, Hạnh +2, nhận I05 ca 2]
+  (2) HẠNH: ...Không có tầng 13. Cô mệt rồi đấy.                     [flag askedHanhEarly; phản ứng thoáng cứng lại]
+      (2a) CHÂU: "Dạ, em xin lỗi, chắc em nhìn nhầm."
+           HẠNH: Lần sau đừng nhắc nữa.                              [Hạnh +1, không nhận I05, lấy ở L08]
+      (2b) CHÂU: (im lặng, nhìn Hạnh)
+           HẠNH: Về nghỉ đi.                                         [Hạnh -1, không nhận I05, lấy ở L08]
 ```
 
 **Ca 4 — Chất vấn Hạnh (H-L4)**

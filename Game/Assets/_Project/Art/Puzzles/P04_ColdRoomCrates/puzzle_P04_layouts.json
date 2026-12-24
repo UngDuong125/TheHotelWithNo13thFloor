@@ -1,0 +1,112 @@
+{
+  "columns": 5,
+  "rows": 4,
+  "origin": "top-left",
+  "layouts": [
+    {
+      "player": [
+        4,
+        1
+      ],
+      "crates": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "shortest_moves": "DDLLURULDLURUR"
+    },
+    {
+      "player": [
+        1,
+        3
+      ],
+      "crates": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "shortest_moves": "UULDURRURDDLDR"
+    },
+    {
+      "player": [
+        4,
+        1
+      ],
+      "crates": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "targets": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "shortest_moves": "DDLLLLURUULDRR"
+    }
+  ]
+}

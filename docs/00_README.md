@@ -18,6 +18,8 @@ Bộ tài liệu này mở rộng phần "ý tưởng ban đầu" thành tài li
 | 09 | [09_Ke_Hoach_San_Xuat.md](09_Ke_Hoach_San_Xuat.md) | Vai trò (theo mục I của đề), mốc tiến độ, backlog, rủi ro, phát hành | Producer |
 | 10 | [10_Kiem_Thu_QA.md](10_Kiem_Thu_QA.md) | Kế hoạch kiểm thử, test case, kiểm tra softlock và các đường kết thúc | QA |
 | 11 | [11_Danh_Sach_Asset.md](11_Danh_Sach_Asset.md) | Danh sách và mô tả toàn bộ asset (hình, UI, VFX, nhạc, SFX, font, phát hành) | Artist, Audio, Programmer |
+| 12 | [12_Danh_Sach_Canh.md](12_Danh_Sach_Canh.md) | Danh sách cảnh và nội dung từng cảnh (cutscene, khu vực, tầng 13, đối đầu) | Writer, Designer, Programmer |
+| 13 | [13_Danh_Sach_Hoi_Thoai.md](13_Danh_Sach_Hoi_Thoai.md) | Danh sách cảnh hội thoại: bối cảnh, nhân vật, nội dung chính, lựa chọn | Writer, Designer |
 
 ## Các giả định (file gốc chưa nêu — nhóm hãy xác nhận hoặc sửa)
 

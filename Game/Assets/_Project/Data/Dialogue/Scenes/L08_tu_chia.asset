@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: L08_tu_chia
+  m_EditorClassIdentifier: 
+  sceneId: L08_tu_chia
+  nodes:
+  - id: n0
+    effects:
+    - variable: item_I05
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "Ng\u0103n d\u01B0\u1EDBi c\xF9ng c\u1EE7a t\u1EE7 c\xF3 m\u1ED9t ch\xF9m
+        ch\xECa l\u1EBB bu\u1ED9c b\u1EB1ng d\xE2y thun. M\u1ED9t chi\u1EBFc s\xE1ng
+        h\u01A1n h\u1EB3n, m\xF3c tr\xF2n."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xECa v\u1EA1n n\u0103ng. Ch\u1EAFc ch\u1ECB H\u1EA1nh \u0111\u1EC3
+        d\u1EF1 ph\xF2ng \u1EDF \u0111\xE2y."
+    - speaker: 
+      text: "Ch\xE2u c\u1EA5t ch\xECa v\xE0o t\xFAi \xE1o."
+    choices: []
+    branches: []
+    next: 

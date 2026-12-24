@@ -8,7 +8,7 @@
 | I02 | Mặt dây chuyền cũ | Cốt truyện | Có sẵn từ đầu | Khớp ảnh C12/C13 (T5); đặt vào ô 13 ở P13 (E5) |
 | I03 | Đèn pin | Công cụ | Bảo đưa, ca 1 | Soi chỗ tối, tầng hầm, tầng 13 (giảm tốc độ mất Tỉnh táo trong bóng tối) |
 | I04 | Chìa khóa kho đồ | Chìa | Xong P01, ngăn kéo quầy lễ tân, ca 1 | Mở L08 |
-| I05 | Chìa vạn năng | Chìa | Hạnh cho (CH01 hứa, ca 2) **hoặc** ngăn kéo L08 (đường B) | Mở P1104, văn phòng sau 02:00, các phòng khách |
+| I05 | Chìa vạn năng | Chìa | Hạnh cho (CH01 = chỉ trò chuyện, ca 2) **hoặc** ngăn kéo L08 (đường B) | Mở P1104, văn phòng sau 02:00, các phòng khách |
 | I06 | Chìa khóa tầng hầm | Chìa | Tuấn (CH02) **hoặc** P04 | Mở L15 |
 | I07 | Chìa khóa sân thượng | Chìa | Bảo, Tin tưởng ≥ 4, ca 4 | Mở L14 |
 | I08 | Cầu chì dự phòng | Task | Quầy lễ tân, ca 1 | Dùng cho P02 |

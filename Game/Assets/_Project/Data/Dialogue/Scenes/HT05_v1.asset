@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT05_v1
+  m_EditorClassIdentifier: 
+  sceneId: HT05_v1
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "M\u1EDF P02 \u2014 N\u1ED1i 3 d\xE2y h\u1ED9p c\u1EA7u ch\xEC (d\xF9ng I03,
+      I08). Sau khi n\u1ED1i \u0111\xFAng g\u1ECDi ht05_v1_b."
+    lines:
+    - speaker: 
+      text: "Ch\xE2u g\xF5 nh\u1EB9 hai ti\u1EBFng. C\u1EEDa 502 h\xE9 ra. M\u1ED9t
+        b\xE0n tay nh\u1EADn ch\u1ED3ng kh\u0103n r\u1ED3i kh\xE9p c\u1EEDa."
+    - speaker: 
+      text: "\u0110\xE8n tr\xEAn c\u1EEDa ph\xF2ng v\u1EE5t t\u1EAFt. D\xE3y \u0111\xE8n
+        h\xE0nh lang t\u1EAFt theo."
+    - speaker: "Ch\xE2u"
+      text: "May m\xE0 giao kh\u0103n tr\u01B0\u1EDBc r\u1ED3i."
+    - speaker: 
+      text: "Ch\xE2u r\xFAt \u0111\xE8n pin. C\xE1i quai m\u1EAFc v\xE0o c\u1ED5
+        tay \xE1o. C\xF4 k\xE9o n\xF3 xu\u1ED1ng, x\u1ECF tay qua."
+    - speaker: "Ch\xE2u"
+      text: "H\u1ED9p c\u1EA7u ch\xEC... \u0111\xE2y r\u1ED3i."
+    choices: []
+    branches: []
+    next: 

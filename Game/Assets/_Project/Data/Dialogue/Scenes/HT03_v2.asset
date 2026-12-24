@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT03_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT03_v2
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "M\u1EDF P01 \u2014 \u0110\u1ED1i chi\u1EBFu h\xECnh v\u1EBD v\xE0 ghi ch\xFA
+      c\u1EE7a kh\xE1ch. Sau \u0111\xF3 g\u1ECDi ht03_v2_sai ho\u1EB7c ht03_v2_dung."
+    lines:
+    - speaker: 
+      text: "M\u1ED9t ng\u01B0\u1EDDi kh\xE1ch b\u01B0\u1EDBc \u0111\u1EBFn, ch\xECa
+        tay xin c\xE2y b\xFAt Ch\xE2u \u0111ang c\u1EA7m."
+    - speaker: "Kh\xE1ch"
+      text: "Cho ch\u1ECB m\u01B0\u1EE3n t\xED. Ch\u1ECB v\u1EBD cho em xem, n\xF3i
+        kh\xF3 h\xECnh dung l\u1EAFm."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, ch\u1ECB c\u1EE9 l\u1EA5y \u1EA1."
+    - speaker: 
+      text: "Kh\xE1ch v\u1EBD m\u1ED9t h\xECnh tam gi\xE1c l\xEAn m\u1EB7t sau phi\u1EBFu
+        \u0103n s\xE1ng, ch\u1EA5m m\u1ED9t v\xF2ng tr\xF2n nh\u1ECF \u1EDF gi\u1EEFa."
+    - speaker: "Kh\xE1ch"
+      text: "C\xE1i \u0111\u1EA7u ch\xECa c\u1EE7a ch\u1ECB h\xECnh th\u1EBF n\xE0y
+        n\xE0y."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB l\xE0m m\u1EA5t ch\xECa \u1EA1?"
+    - speaker: "Kh\xE1ch"
+      text: "\u1EEA. Ch\u1ECB v\u1EEBa h\u1ECFi d\u01B0\u1EDBi nh\xE0 h\xE0ng. H\u1ECD
+        b\u1EA3o mang h\u1EBFt l\xEAn \u0111\xE2y r\u1ED3i."
+    - speaker: 
+      text: "Ch\xE2u ki\u1EC3m tra gi\u1EA5y t\u1EDD c\u1EE7a kh\xE1ch v\u1EDBi s\u1ED5
+        ph\xF2ng t\u1EA7ng 5 r\u1ED3i \u0111\u1EE9ng nh\xECn b\u1EA3ng ch\xECa."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB cho em m\u01B0\u1EE3n h\xECnh n\xE0y m\u1ED9t ch\xFAt nh\xE9."
+    - speaker: 
+      text: "Kh\xE1ch ghi th\xEAm \u201Cth\u1EBB s\u1ED1 b\u1EAFt \u0111\u1EA7u b\u1EB1ng
+        5\u201D c\u1EA1nh h\xECnh v\u1EBD, \u0111\u1EA9y t\u1EDD gi\u1EA5y sang."
+    choices: []
+    branches: []
+    next: 
