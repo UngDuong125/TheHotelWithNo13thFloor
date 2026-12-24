@@ -1,0 +1,65 @@
+[
+  {
+    "id": "C09",
+    "speaker": "Hưng",
+    "text": "Hạnh, khóa cửa thoát hiểm lại. Đừng để ai ra ngoài.",
+    "start_s": 0.45,
+    "end_s": 4.998
+  },
+  {
+    "id": "C09",
+    "speaker": "Hạnh",
+    "text": "Nhưng trong phòng trà vẫn còn khách.",
+    "start_s": 5.298,
+    "end_s": 7.472
+  },
+  {
+    "id": "C09",
+    "speaker": "Hưng",
+    "text": "Tôi biết. Khóa lại. Còn thang máy…",
+    "start_s": 7.772,
+    "end_s": 11.577
+  },
+  {
+    "id": "C10",
+    "speaker": "Hưng",
+    "text": "Thang máy cũng phải ngắt. Ngay bây giờ.",
+    "start_s": 0.45,
+    "end_s": 3.865
+  },
+  {
+    "id": "C10",
+    "speaker": "Hạnh",
+    "text": "Tôi ngắt rồi. Anh có nghe tiếng chuông không?",
+    "start_s": 4.165,
+    "end_s": 7.399
+  },
+  {
+    "id": "C10",
+    "speaker": "Thu Hà",
+    "text": "Có người trong này! Anh Khoa, cửa bị khóa rồi!",
+    "start_s": 7.699,
+    "end_s": 11.989
+  },
+  {
+    "id": "C11",
+    "speaker": "Thu Hà",
+    "text": "Cửa vẫn khóa. Anh Khoa đang tìm cách mở.",
+    "start_s": 0.45,
+    "end_s": 4.175
+  },
+  {
+    "id": "C11",
+    "speaker": "Thu Hà",
+    "text": "Châu ơi, mẹ đây. Nếu con nghe được băng này, con nhớ nhé. Mẹ đã quay lại tìm con.",
+    "start_s": 4.475,
+    "end_s": 11.789
+  },
+  {
+    "id": "C11",
+    "speaker": "Thu Hà",
+    "text": "Mẹ phải giúp anh Khoa mở cửa. Mẹ thương con.",
+    "start_s": 12.089,
+    "end_s": 16.134
+  }
+]

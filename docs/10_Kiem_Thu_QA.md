@@ -69,7 +69,7 @@ Mỗi câu đố cần: (1) lời giải đúng hoạt động, (2) lời giải
 | Tình huống | Kỳ vọng |
 |------------|---------|
 | Bỏ lỡ I04 ở ca 1 | Ca 2 Hạnh cho mượn |
-| Từ chối CH01 (không hứa) → thiếu I05 | Lấy ở L08 (đường B) |
+| CH01 = hỏi về tầng 13 (dù có xin lỗi hay không) → thiếu I05 | Lấy ở L08 (đường B) |
 | Báo Hạnh ở CH02 → mất I06 từ Tuấn | Vẫn có I06 qua P04 |
 | Không ấn nút 13 ở ca 2 | Vẫn vào F13-A ở ca 3; ca 5 vẫn có F13-D |
 | Bỏ lỡ M01 trong F13-B | Bảo trả lại nếu Trust ≥ 5, ca 4 |

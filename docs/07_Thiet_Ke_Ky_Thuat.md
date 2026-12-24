@@ -115,7 +115,7 @@ GameBootstrap
   "clues": { "C01": "found", "C02": "linked" },
   "truths": ["T1"],
   "puzzles": { "P01": "done", "P03": "done", "P08": "locked" },
-  "choices": { "CH01": "promise", "CH02": "secret", "CH03": "press" },
+  "choices": { "CH01": "chat", "CH02": "secret", "CH03": "press" },
   "endingsUnlocked": ["E3"],
   "playTimeSec": 5230
 }

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT05_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT05_v2
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - "M\u1EDF P02 \u2014 N\u1ED1i 3 d\xE2y h\u1ED9p c\u1EA7u ch\xEC (d\xF9ng I03,
+      I08). Sau khi n\u1ED1i \u0111\xFAng g\u1ECDi ht05_v2_b."
+    lines:
+    - speaker: 
+      text: "C\u1EEDa 502 kh\xE9p l\u1EA1i sau khi kh\xE1ch nh\u1EADn kh\u0103n.
+        Ch\xE2u nghe ti\u1EBFng s\u1ED9t so\u1EA1t sau l\u01B0ng."
+    - speaker: 
+      text: "C\xF4 quay l\u1EA1i. D\xE3y \u0111\xE8n ngo\xE0i h\xE0nh lang t\u1EAFt
+        ph\u1EE5t."
+    - speaker: "Ch\xE2u"
+      text: "\u1EE6a... t\u1EAFt h\u1EBFt c\u1EA3 d\xE3y lu\xF4n \xE0?"
+    - speaker: 
+      text: "Ch\xE2u b\u1EADt \u0111\xE8n pin. V\u1EC7t s\xE1ng d\u1EEBng \u1EDF
+        h\u1ED9p c\u1EA7u ch\xEC c\u1EA1nh c\u1EEDa ph\xF2ng."
+    - speaker: "Ch\xE2u"
+      text: "C\xF2n m\u1ED9t c\xE1i d\u1EF1 ph\xF2ng."
+    choices: []
+    branches: []
+    next: 

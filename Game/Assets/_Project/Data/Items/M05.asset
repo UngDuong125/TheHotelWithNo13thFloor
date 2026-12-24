@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d66bf1afbb2c41ffbd3b114b357dfbc6, type: 3}
+  m_Name: M05
+  m_EditorClassIdentifier: 
+  id: M05
+  displayName: "\u0110\u0129a than"
+  description: "Di v\u1EADt c\u1EE7a L\xFD M\u1EF9 Dung."
+  icon: {fileID: 21300000, guid: b6c5e9fd2f44668429c4ce774d1eb833, type: 3}

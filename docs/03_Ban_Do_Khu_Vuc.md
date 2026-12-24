@@ -61,7 +61,7 @@ Bảng khóa chi tiết:
 | L06 Kho lạnh | Tin tưởng Tuấn ≥ 2 | Nói chuyện với Tuấn (Q2-2) | Làm nhiệm vụ phụ cho Tuấn (+1) |
 | L15 Hầm | I06 | CH02 (Tuấn đưa) hoặc hoàn thành P04 | Cả hai đường đều có |
 | P807 | Giao đồ Q2-1 | Gõ cửa | Có thể quay lại bất kỳ lúc nào |
-| L12 P1104 | I05 | Hạnh cho vào ca 2 (CH01 = hứa) hoặc lấy ở L08 | Hai đường |
+| L12 P1104 | I05 | Hạnh cho vào ca 2 (CH01 = chỉ trò chuyện, không hỏi tầng 13) hoặc lấy ở L08 | Hai đường |
 | L13 Văn phòng | Hạnh đi khỏi / I05 | Sau 02:00 | Q3-4 (đi vào chính thức) |
 | L14 Sân thượng | I07 | Tin tưởng Bảo ≥ 4 | Nhiệm vụ phụ cho Bảo (+1) |
 | Cầu thang hầm bị hàn | I17 | Lấy ở phòng nồi hơi sau P07 | — |
