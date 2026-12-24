@@ -66,6 +66,9 @@ public class RoomSwitcher : MonoBehaviour
 
     public void Show(string roomName)
     {
+        // Phòng đầu tiên lúc mở scene không tính là đi lại.
+        if (current != null && current != roomName)
+            ShiftTime.Advance(ShiftTime.RoomChange, "chuyển sang " + roomName);
         current = roomName;
         foreach (Room room in rooms)
             room.root.SetActive(room.name == roomName);

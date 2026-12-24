@@ -11,7 +11,7 @@ using UnityEngine.UI;
 //   HT03_vN_sai "Thử lại P01"    -> after Hanh's glance, open the board again
 //   HT03_vN_dung "Hoàn thành P01" -> done; the dialogue itself gives I04 and I08
 // The board can also be opened from its hotspot while P01 has started and is not done (Open()).
-// Variables written: p01_started, p01_done, p01_fails, p01_hints (0-3), p01_hint3_used, minutes_lost.
+// Variables written: p01_started, p01_done, p01_fails, p01_hints (0-3), p01_hint3_used; a wrong key costs shift minutes.
 public class KeyBoardPuzzle : MonoBehaviour
 {
     [Serializable]
@@ -135,7 +135,7 @@ public class KeyBoardPuzzle : MonoBehaviour
         if (!right)
         {
             DialogueVariables.Apply(new DialogueEffect { variable = "p01_fails", op = "add", value = 1 });
-            DialogueVariables.Apply(new DialogueEffect { variable = "minutes_lost", op = "add", value = wrongPenaltyMinutes });
+            ShiftTime.Advance(wrongPenaltyMinutes, "chọn sai chìa ở P01");
         }
 
         Close();
