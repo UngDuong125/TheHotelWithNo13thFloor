@@ -1,0 +1,43 @@
+{
+ "clues": [
+  { "id": "C01", "title": "Trang lịch 13/9 bị xé", "source": "Sảnh, phòng bảo vệ, hành lang tầng 8" },
+  { "id": "C02", "title": "Bản vẽ kiến trúc có tầng 13", "source": "Phòng bảo vệ" },
+  { "id": "C03", "title": "Bài báo \"Cháy nhỏ tại Khách sạn Liên Hoa\"", "source": "Tầng 13, phòng bỏ hoang" },
+  { "id": "C04", "title": "Hóa đơn tiệc \"Phòng trà Mười Ba\"", "source": "Kho đồ" },
+  { "id": "C05", "title": "Danh sách 13 người mất tích", "source": "Tầng hầm, bảng thông báo" },
+  { "id": "C06", "title": "Nhật ký của Khoa", "source": "Tủ khóa phòng bảo vệ" },
+  { "id": "C07", "title": "Sổ sách thu chi sòng bạc", "source": "Tủ hồ sơ văn phòng quản lý" },
+  { "id": "C08", "title": "Lá thư Thu Hà chưa kịp gửi", "source": "Ngăn bí mật trong nhạc hộp" },
+  { "id": "C09", "title": "Băng ghi âm đoạn 1: Hưng và Hạnh bàn khóa cửa", "source": "Băng cassette đoạn 1" },
+  { "id": "C10", "title": "Băng ghi âm đoạn 2: chuông báo cháy, lệnh ngắt thang máy", "source": "Băng cassette đoạn 2" },
+  { "id": "C11", "title": "Băng ghi âm đoạn 3: Thu Hà nhắn gửi con gái", "source": "Băng cassette đoạn 3" },
+  { "id": "C12", "title": "Ảnh nhân viên năm 2004 (đã ghép)", "source": "Ba mảnh ảnh xé" },
+  { "id": "C13", "title": "Mặt dây chuyền khớp với ảnh", "source": "So mặt dây chuyền với ảnh ghép" },
+  { "id": "C14", "title": "Hồ sơ nhân sự Lê Thu Hà", "source": "Két sắt văn phòng quản lý" },
+  { "id": "C15", "title": "Báo cáo PCCC giả", "source": "Két sắt văn phòng quản lý" },
+  { "id": "C16", "title": "Cảnh khóa cửa thoát hiểm", "source": "Tầng 13, khách sạn năm 2004" },
+  { "id": "C17", "title": "Lời kể của bà Ngô về con trai", "source": "Bà Ngô, phòng 807" },
+  { "id": "C18", "title": "Ghi chú của Tuấn: thang máy chạy lúc 00:13", "source": "Tuấn" },
+  { "id": "C19", "title": "Ảnh trong máy ảnh của Tùng", "source": "Cuộn phim bà Ngô đem rửa" },
+  { "id": "C20", "title": "Lời thú nhận của ông Bảo", "source": "Ông Bảo, phòng bảo vệ" },
+  { "id": "C21", "title": "Sơ đồ thang máy năm 2004", "source": "Tầng 13, khách sạn năm 2004" },
+  { "id": "C22", "title": "Thỏa thuận chuyển nhượng khách sạn cho Hạnh", "source": "Tủ hồ sơ văn phòng quản lý" }
+ ],
+ "truths": [
+  { "id": "T1", "title": "Tầng 13 bí mật",
+    "summary": "Khách sạn có tầng 13 bí mật, là sòng bạc và phòng trà riêng của ông Hưng, bị giấu khỏi sổ sách và bảng thang máy.",
+    "pool": ["C02", "C04", "C07", "C19", "C21"], "min": 2 },
+  { "id": "T2", "title": "Hỏa hoạn 13/9/2004",
+    "summary": "Đêm 13/9/2004 tầng 13 bốc cháy. Báo chí chỉ viết là cháy nhỏ ở kho.",
+    "pool": ["C01", "C03", "C17"], "min": 2, "anyOf": ["C03", "C17"] },
+  { "id": "T3", "title": "Hạnh khóa cửa",
+    "summary": "Hạnh làm theo lệnh ông Hưng, khóa cửa thoát hiểm và ngắt thang máy để giữ người lại. 12 người chết.",
+    "pool": ["C06", "C09", "C10", "C15", "C16", "C22"], "min": 2, "anyOf": ["C09", "C10", "C15", "C16"] },
+  { "id": "T4", "title": "Thu Hà không bỏ trốn",
+    "summary": "Lê Thu Hà không bỏ trốn. Bà ghi âm bằng chứng, cố mở cửa cứu người rồi mất trong đám cháy.",
+    "pool": ["C08", "C11", "C14"], "min": 2 },
+  { "id": "T5", "title": "Châu là đứa trẻ mất tích",
+    "summary": "Châu là bé gái 6 tuổi trong danh sách mất tích. Ông Bảo đã bế cô ra theo cầu thang hầm đêm đó.",
+    "pool": ["C05", "C12+C13", "C11", "C20"], "min": 2, "anyOf": ["C12+C13", "C20"] }
+ ]
+}
