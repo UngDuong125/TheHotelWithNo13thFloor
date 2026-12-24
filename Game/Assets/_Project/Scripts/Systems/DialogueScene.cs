@@ -44,6 +44,17 @@ public class DialogueChoice
 {
     public string text;
     public string next;
+    // Chỉ hiện khi mọi điều kiện đúng, ví dụ nút đưa manh mối C02 chỉ hiện khi đã có clue_C02.
+    public List<DialogueCondition> conditions = new List<DialogueCondition>();
+}
+
+[Serializable]
+public class DialogueCondition
+{
+    public string variable;
+    // Mặc định ">= 1" (đã có, đã xong) cho dòng mới thêm trong Inspector. JSON luôn ghi đủ op và value.
+    public string op = ">=";   // ==  !=  >  >=  <  <=
+    public int value = 1;
 }
 
 [Serializable]
