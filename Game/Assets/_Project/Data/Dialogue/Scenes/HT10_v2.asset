@@ -52,8 +52,7 @@ MonoBehaviour:
     next: n3
   - id: n1
     effects: []
-    events:
-    - "K\u1EBFt th\xFAc ph\u1EA7n tho\u1EA1i EV06"
+    events: []
     lines: []
     choices: []
     branches: []

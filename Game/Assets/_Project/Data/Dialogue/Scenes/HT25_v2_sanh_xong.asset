@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT25_v2_sanh_xong
+  m_EditorClassIdentifier: 
+  sceneId: HT25_v2_sanh_xong
+  nodes:
+  - id: n0
+    effects:
+    - variable: clue_C21
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "T\u1EA5t c\u1EA3 ti\u1EBFng n\xF3i \u1EDF qu\u1EA7y c\xF9ng l\u1EAFng
+        xu\u1ED1ng. T\u1EEB chi\u1EBFc \u0111i\u1EC7n tho\u1EA1i b\u1ECF ng\u1ECF
+        vang ra m\u1ED9t c\xE2u h\u1ECFi."
+    - speaker: "H\u01B0ng"
+      text: "C\xF2n thang m\xE1y?"
+    - speaker: "H\u1EA1nh"
+      text: "T\xF4i ng\u1EAFt r\u1ED3i."
+    - speaker: 
+      text: "Ch\xE2u nh\xECn sang. \u0110\xE8n ch\u1EC9 t\u1EA7ng tr\xEAn c\u1EEDa
+        thang t\u1EAFt. M\u1ED9t t\u1EDD s\u01A1 \u0111\u1ED3 c\u0169 bong kh\u1ECFi
+        khung k\xEDnh, \u0111\u1EC3 l\u1ED9 d\xF2ng tr\xEAn c\xF9ng."
+    choices: []
+    branches: []
+    next: 

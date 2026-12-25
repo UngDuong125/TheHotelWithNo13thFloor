@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT29_v2_sau
+  m_EditorClassIdentifier: 
+  sceneId: HT29_v2_sau
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: ch04
+      op: '!='
+      value: 1
+      next: goi
+    - variable: trust_ngo
+      op: <
+      value: 6
+      next: goi
+    next: giup
+  - id: giup
+    effects:
+    - variable: ngo_helped
+      op: set
+      value: 1
+    events: []
+    lines: []
+    choices: []
+    branches: []
+    next: goi
+  - id: goi
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "B\xE0 Ng\xF4 nh\xECn \u0111\xE8n nh\xE1y h\u1EBFt m\u1ED9t l\u01B0\u1EE3t,
+        d\xF9ng ng\xF3n tay d\xF2 theo \u0111\u1ECBa ch\u1EC9 tr\xEAn gi\u1EA5y r\u1ED3i
+        g\u1ECDi."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "Kh\xE1ch s\u1EA1n Li\xEAn Hoa. C\xF3 ng\u01B0\u1EDDi v\u1EEBa ph\xE1t
+        t\xEDn hi\u1EC7u c\u1EA7u c\u1EE9u t\u1EEB s\xE2n th\u01B0\u1EE3ng."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "V\xE2ng. Ng\u01B0\u1EDDi tr\u1EF1c \u0111\xEAm t\xEAn Minh Ch\xE2u.
+        Xin c\xE1c anh t\xECm c\xF4 \u1EA5y gi\xFAp t\xF4i."
+    - speaker: 
+      text: "\u0110\u1EA7u d\xE2y b\xEAn kia h\u1ECFi th\xEAm. B\xE0 nh\xECn m\u1EA3nh
+        gi\u1EA5y. Ng\xF3n tay \u0111\xE3 che m\u1EA5t t\xEAn Ch\xE2u."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i c\xF2n \u1EDF \u0111\xE2y. Anh c\u1EE9 h\u1ECFi, t\xF4i nghe."
+    - speaker: 
+      text: "B\xE0 k\xE9o gh\u1EBF \u0111\u1EBFn b\xEAn c\u1EEDa s\u1ED5, c\u1EAFm
+        d\xE2y s\u1EA1c \u0111i\u1EC7n tho\u1EA1i."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i kh\xF4ng g\xE1c m\xE1y \u0111\xE2u."
+    choices: []
+    branches: []
+    next: 

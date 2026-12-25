@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_tuan_4_B
+  m_EditorClassIdentifier: 
+  sceneId: HT35_tuan_4_B
+  nodes:
+  - id: n0
+    effects:
+    - variable: clue_C18
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "Tu\u1EA5n k\xE9o danh s\xE1ch b\xE1o th\u1EE9c tr\xEAn \u0111i\u1EC7n
+        tho\u1EA1i. Gi\u1EEFa nh\u1EEFng gi\u1EDD nh\u1EADn h\xE0ng c\xF3 m\u1ED9t
+        d\xF2ng 00:12."
+    - speaker: "Ch\xE2u"
+      text: "Sao em \u0111\u1EB7t gi\u1EDD l\u1EBB v\u1EADy?"
+    - speaker: "Tu\u1EA5n"
+      text: "\u0110\u1EC3 c\xF2n m\u1ED9t ph\xFAt \u0111i ra c\u1EEDa b\u1EBFp."
+    - speaker: "Ch\xE2u"
+      text: "Ra \u0111\u1EA5y l\xE0m g\xEC?"
+    - speaker: "Tu\u1EA5n"
+      text: "Nghe thang m\xE1y. \u0110\xFAng m\u01B0\u1EDDi hai gi\u1EDD m\u01B0\u1EDDi
+        ba \u0111\xEAm n\xE0o n\xF3 c\u0169ng ch\u1EA1y."
+    choices: []
+    branches: []
+    next: 

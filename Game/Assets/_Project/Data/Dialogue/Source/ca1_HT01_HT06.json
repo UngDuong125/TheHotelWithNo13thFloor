@@ -80,6 +80,11 @@
        "variable": "item_I01",
        "op": "set",
        "value": 1
+      },
+      {
+       "variable": "q1_1_done",
+       "op": "set",
+       "value": 1
       }
      ],
      "events": [
@@ -169,6 +174,11 @@
      "effects": [
       {
        "variable": "item_I01",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "q1_1_done",
        "op": "set",
        "value": 1
       }
@@ -609,6 +619,11 @@
        "variable": "item_I08",
        "op": "set",
        "value": 1
+      },
+      {
+       "variable": "q1_3_done",
+       "op": "set",
+       "value": 1
       }
      ],
      "events": [
@@ -765,6 +780,11 @@
       },
       {
        "variable": "item_I08",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "q1_3_done",
        "op": "set",
        "value": 1
       }
@@ -1407,6 +1427,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 2
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 1
       }
      ],
      "events": [],
@@ -1504,6 +1529,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 1
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 2
       }
      ],
      "events": [],
@@ -1556,6 +1586,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": -1
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 3
       }
      ],
      "events": [],
@@ -1712,6 +1747,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 2
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 1
       }
      ],
      "events": [],
@@ -1821,6 +1861,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 1
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 2
       }
      ],
      "events": [],
@@ -1889,6 +1934,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": -1
+      },
+      {
+       "variable": "ch01",
+       "op": "set",
+       "value": 3
       }
      ],
      "events": [],

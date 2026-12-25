@@ -59,7 +59,15 @@ public class DialogueRunner : MonoBehaviour
 
             if (node.choices.Count > 0)
             {
-                shownChoices = node.choices;
+                shownChoices = VisibleChoices(node);
+                if (shownChoices.Count == 0)
+                {
+                    // Dữ liệu thiếu một lựa chọn luôn hiện: không dừng ở hộp trống, đi tiếp như node không có lựa chọn.
+                    Debug.LogWarning("Dialogue '" + scene.sceneId + "', node '" + node.id + "': no choice is visible.", this);
+                    shownChoices = null;
+                    GoTo(NextOf(node));
+                    continue;
+                }
                 var texts = new List<string>();
                 foreach (DialogueChoice choice in shownChoices)
                     texts.Add(choice.text);
@@ -79,6 +87,15 @@ public class DialogueRunner : MonoBehaviour
         shownChoices = null;
         GoTo(next);
         Advance();
+    }
+
+    static List<DialogueChoice> VisibleChoices(DialogueNode current)
+    {
+        var visible = new List<DialogueChoice>();
+        foreach (DialogueChoice choice in current.choices)
+            if (DialogueVariables.AllTrue(choice.conditions))
+                visible.Add(choice);
+        return visible;
     }
 
     string NextOf(DialogueNode current)

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT25_v1_hanh_lang_xong
+  m_EditorClassIdentifier: 
+  sceneId: HT25_v1_hanh_lang_xong
+  nodes:
+  - id: n0
+    effects:
+    - variable: item_M12
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "C\u1EEDa thang m\u1EDF. Trong g\u01B0\u01A1ng c\xF3 m\u1ED9t v\u1EC7t
+        tay nh\u1ECF, k\xE9o t\u1EEB d\u01B0\u1EDBi l\xEAn. M\u1ED9t b\xE9 g\xE1i
+        \u0111ang ki\u1EC5ng ch\xE2n tr\u01B0\u1EDBc b\u1EA3ng n\xFAt."
+    - speaker: "Thu H\xE0"
+      text: "Ch\xE2u \u01A1i!"
+    - speaker: 
+      text: "\u0110\u1EE9a b\xE9 quay l\u1EA1i. M\u1EB7t d\xE2y chuy\u1EC1n tu\u1ED9t
+        ra ngo\xE0i c\u1ED5 \xE1o."
+    - speaker: "B\xE9 Ch\xE2u"
+      text: "D\u1EA1! D\u1EA1!"
+    - speaker: 
+      text: "Ch\xE2u tr\u01B0\u1EDFng th\xE0nh c\xFAi xu\u1ED1ng ngang t\u1EA7m \u0111\u1EE9a
+        tr\u1EBB. Nh\u1EEFng ng\xF3n tay b\xE9 x\xEDu h\u1EE5t n\xFAt tr\xEAn c\xF9ng
+        \u0111\xFAng m\u1ED9t \u0111\u1ED1t."
+    - speaker: "Ch\xE2u"
+      text: "M\xECnh \u0111\xE3 \u0111\u1EE9ng \u1EDF \u0111\xE2y."
+    - speaker: 
+      text: "M\u1ED9t b\xF3ng ng\u01B0\u1EDDi d\u1EABn \u0111\u1EE9a b\xE9 ra kh\u1ECFi
+        cabin. Ch\xE2u c\xFAi nh\u1EB7t di v\u1EADt n\u1EB1m l\u1EA1i \u1EDF ng\u01B0\u1EE1ng
+        c\u1EEDa."
+    choices: []
+    branches: []
+    next: n1
+  - id: n1
+    effects: []
+    events: []
+    lines:
+    - speaker: "Gi\u1ECDng v\u1ECDng"
+      text: "Cho con b\xE9 \u0111i tr\u01B0\u1EDBc \u0111i. \u0110\u1EC3 t\xF4i d\xECu
+        b\xE0 c\u1EE5 xu\u1ED1ng sau."
+    - speaker: 
+      text: "Ti\u1EBFng chu\xF4ng b\xE1o thang \u0111\u1EBFn vang th\xEAm l\u1EA7n
+        n\u1EEFa. Kh\xF4ng c\xF3 c\xE1nh c\u1EEDa n\xE0o m\u1EDF."
+    choices: []
+    branches: []
+    next: ket
+  - id: ket
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: cs08_seen
+      op: ==
+      value: 0
+      next: cs08
+    next: 
+  - id: cs08
+    effects:
+    - variable: cs08_seen
+      op: set
+      value: 1
+    events:
+    - cutscene_CS08
+    lines:
+    - speaker: 
+      text: "Trong bu\u1ED3ng thang h\u1EA7m, B\u1EA3o b\u1EBF b\xE9 Ch\xE2u qua
+        v\xF9ng kh\xF3i. \u0110\u1EE9a b\xE9 v\xF9i m\u1EB7t v\xE0o vai \xF4ng. C\u1EEDa
+        m\u1EDF ra con h\u1EBBm sau b\u1EBFp."
+    choices: []
+    branches: []
+    next: 

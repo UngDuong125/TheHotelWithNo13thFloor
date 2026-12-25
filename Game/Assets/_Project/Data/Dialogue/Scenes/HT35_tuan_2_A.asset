@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_tuan_2_A
+  m_EditorClassIdentifier: 
+  sceneId: HT35_tuan_2_A
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Tu\u1EA5n th\xE1o t\u1EA1p d\u1EC1, treo l\xEAn m\xF3c c\u1EEDa kho."
+    - speaker: "Ch\xE2u"
+      text: "Em h\u1EBFt ca r\u1ED3i h\u1EA3?"
+    - speaker: "Tu\u1EA5n"
+      text: "Ch\u01B0a. Treo \u0111\xE2y cho ng\u01B0\u1EDDi ngo\xE0i bi\u1EBFt c\xF2n
+        c\xF3 ng\u01B0\u1EDDi b\xEAn trong."
+    - speaker: 
+      text: "Tu\u1EA5n k\xE9o c\u1EEDa, \u0111\u1EE3i Ch\xE2u b\u01B0\u1EDBc v\xE0o
+        r\u1ED3i m\u1EDBi theo sau."
+    choices: []
+    branches: []
+    next: 

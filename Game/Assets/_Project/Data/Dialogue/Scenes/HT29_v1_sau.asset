@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT29_v1_sau
+  m_EditorClassIdentifier: 
+  sceneId: HT29_v1_sau
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines: []
+    choices: []
+    branches:
+    - variable: ch04
+      op: '!='
+      value: 1
+      next: goi
+    - variable: trust_ngo
+      op: <
+      value: 6
+      next: goi
+    next: giup
+  - id: giup
+    effects:
+    - variable: ngo_helped
+      op: set
+      value: 1
+    events: []
+    lines: []
+    choices: []
+    branches: []
+    next: goi
+  - id: goi
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "T\u1EEB c\u1EEDa s\u1ED5 807, ba ch\u1EDBp ng\u1EAFn, ba ch\u1EDBp d\xE0i
+        r\u1ED3i ba ch\u1EDBp ng\u1EAFn ph\u1EA3n l\xEAn tr\xF2ng k\xEDnh b\xE0 Ng\xF4."
+    - speaker: 
+      text: "B\xE0 c\u1EA7m \u0111i\u1EC7n tho\u1EA1i. B\xEAn kia s\xE2n, \u0111\xE8n
+        t\u1EAFt."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "T\xF4i t\xEAn Ng\xF4 Th\u1ECB L\u1EC7. T\xF4i \u0111ang \u1EDF ph\xF2ng
+        807, kh\xE1ch s\u1EA1n Li\xEAn Hoa."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF3 ng\u01B0\u1EDDi ph\xE1t t\xEDn hi\u1EC7u c\u1EA7u c\u1EE9u tr\xEAn
+        s\xE2n th\u01B0\u1EE3ng. Xin cho ng\u01B0\u1EDDi t\u1EDBi ngay."
+    - speaker: 
+      text: "B\xE0 nghe \u0111\u1EA7u d\xE2y b\xEAn kia, m\u1EAFt kh\xF4ng r\u1EDDi
+        c\u1EEDa s\u1ED5."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "V\xE2ng, t\xF4i t\u1EADn m\u1EAFt th\u1EA5y. T\xF4i s\u1EBD xu\u1ED1ng
+        \u0111\xF3n c\xE1c anh."
+    - speaker: 
+      text: "B\xE0 \u0111i \u0111\u01B0\u1EE3c hai b\u01B0\u1EDBc th\xEC quay l\u1EA1i,
+        \u0111\u1EA9y c\u1EEDa ph\xF2ng m\u1EDF h\u1EBFt c\u1EE1."
+    choices: []
+    branches: []
+    next: 

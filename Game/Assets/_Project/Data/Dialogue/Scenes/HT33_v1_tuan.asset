@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT33_v1_tuan
+  m_EditorClassIdentifier: 
+  sceneId: HT33_v1_tuan
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Tu\u1EA5n \u0111ang l\u1EA5y c\u01A1m ra h\u1ED9p. Ch\xE2u m\u1EDF ng\u0103n
+        k\xE9o l\u1EA5y hai \u0111\xF4i \u0111\u0169a. Tu\u1EA5n \u0111\u1EB7t n\u1EAFp
+        l\xEAn h\u1ED9p th\u1EE9 hai."
+    - speaker: "Ch\xE2u"
+      text: "H\xF4m nay \u0103n \u1EDF \u0111\xE2u \u0111\xE2y?"
+    - speaker: "Tu\u1EA5n"
+      text: "Ph\u1EA7n ch\u1ECB em g\xF3i r\u1ED3i. Ch\u1ECB mang xu\u1ED1ng qu\u1EA7y
+        \u0103n \u0111i."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB ng\u1ED3i \u0111\xE2y \u0103n m\u1ED9t l\xE1t \u0111\u01B0\u1EE3c
+        m\xE0."
+    - speaker: "Tu\u1EA5n"
+      text: "Ch\u1ECB H\u1EA1nh d\u1EB7n t\u1EEB gi\u1EDD c\xF3 g\xEC em c\u1EE9
+        n\xF3i th\u1EB3ng v\u1EDBi ch\u1ECB."
+    - speaker: "Ch\xE2u"
+      text: "Th\xEC tr\u01B0\u1EDBc gi\u1EDD em v\u1EABn n\xF3i v\u1EDBi ch\u1ECB."
+    - speaker: 
+      text: "Tu\u1EA5n k\xE9o m\u1ED9t v\xF2ng d\xE2y thun quanh h\u1ED9p c\u01A1m."
+    - speaker: "Tu\u1EA5n"
+      text: "D\u1EA1. R\u1ED3i ch\u1ECB n\xF3i l\u1EA1i v\u1EDBi ch\u1ECB \u1EA5y."
+    choices: []
+    branches:
+    - variable: ch02
+      op: ==
+      value: 2
+      next: bao_hanh
+    next: khong
+  - id: bao_hanh
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Chuy\u1EC7n d\u01B0\u1EDBi h\u1EA7m, ch\u1ECB ngh\u0129 l\u1EE1 c\xF3
+        ng\u01B0\u1EDDi b\u1ECB k\u1EB9t th\u1EADt th\xEC sao?"
+    - speaker: "Tu\u1EA5n"
+      text: "Em bi\u1EBFt. L\xFAc ch\u1ECB g\u1ECDi \u0111i\u1EC7n, em \u0111\u1EE9ng
+        ngay b\xEAn c\u1EA1nh m\xE0."
+    choices: []
+    branches: []
+    next: 
+  - id: khong
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB \u0111\xE3 k\u1EC3 v\u1EDBi ch\u1ECB \u1EA5y chuy\u1EC7n g\xEC
+        c\u1EE7a em \u0111\xE2u?"
+    - speaker: "Tu\u1EA5n"
+      text: "D\u1EA1. V\u1EADy ch\u1ECB c\u1EE9 gi\xFAp em gi\u1EEF nguy\xEAn nh\u01B0
+        th\u1EBF nh\xE9."
+    - speaker: 
+      text: "Tu\u1EA5n g\u1EE1 \u0111\xF4i \u0111\u0169a th\u1EE9 hai kh\u1ECFi tay
+        Ch\xE2u, \u0111\u1EC3 l\u1EA1i v\xE0o ng\u0103n k\xE9o."
+    choices: []
+    branches: []
+    next: 

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT33_v2_tuan
+  m_EditorClassIdentifier: 
+  sceneId: HT33_v2_tuan
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Tu\u1EA5n \u0111\u01B0a Ch\xE2u t\u1EDD phi\u1EBFu b\xE1o h\u1ECFng.
+        G\xF3c tr\xEAn d\xEDnh m\u1ED9t v\u1EC7t d\u1EA7u h\xECnh ng\xF3n tay."
+    - speaker: "Tu\u1EA5n"
+      text: "Ch\u1ECB k\xFD nh\u1EADn gi\xFAp em."
+    - speaker: "Ch\xE2u"
+      text: "C\xE1i qu\u1EA1t trong kho l\u1EA1i k\xEAu \xE0?"
+    - speaker: "Tu\u1EA5n"
+      text: "D\u1EA1, em ghi h\u1EBFt trong \u0111\xF3."
+    - speaker: "Ch\xE2u"
+      text: "Ti\u1EBFng qu\u1EA1t hay ti\u1EBFng m\xECnh nghe l\u1EA7n tr\u01B0\u1EDBc?"
+    - speaker: 
+      text: "Tu\u1EA5n l\u1EADt t\u1EDD phi\u1EBFu, ch\u1EC9 \u0111\xFAng d\xF2ng
+        ch\u1EEF \u201CQu\u1EA1t kho l\u1EA1nh\u201D."
+    - speaker: "Tu\u1EA5n"
+      text: "Ch\u1ECB c\u1EE9 \u0111\u1ECDc nguy\xEAn d\xF2ng n\xE0y cho ch\u1ECB
+        H\u1EA1nh."
+    - speaker: "Ch\xE2u"
+      text: "Em s\u1EE3 ch\u1ECB n\xF3i sai \xE0?"
+    - speaker: "Tu\u1EA5n"
+      text: "Em s\u1EE3 ch\u1ECB n\xF3i th\xEAm."
+    - speaker: 
+      text: "Ch\xE2u k\xFD. Tu\u1EA5n x\xE9 l\u1EA5y li\xEAn d\u01B0\u1EDBi, g\u1EA5p
+        g\u1ECDn b\u1ECF v\xE0o t\xFAi \xE1o."
+    choices: []
+    branches: []
+    next: 

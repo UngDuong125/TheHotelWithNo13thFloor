@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_3_B
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_3_B
+  nodes:
+  - id: n0
+    effects:
+    - variable: item_I09
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "M\xE1y n\xE0y c\u1EE7a ch\xFA hay c\u1EE7a kh\xE1ch s\u1EA1n \u1EA1?"
+    - speaker: "B\u1EA3o"
+      text: "C\u1EE7a ch\xFA. Th\u1EB1ng Khoa m\u01B0\u1EE3n nhi\u1EC1u \u0111\u1EBFn
+        m\u1EE9c ai c\u0169ng t\u01B0\u1EDFng c\u1EE7a n\xF3."
+    - speaker: "Ch\xE2u"
+      text: "Anh Khoa c\u0169ng l\xE0m b\u1EA3o v\u1EC7 \u1EA1?"
+    - speaker: "B\u1EA3o"
+      text: "\u1EEA. Hai ch\xFA ch\xE1u \u0111\u1ED5i nhau tr\u1EF1c."
+    - speaker: 
+      text: "B\u1EA3o \u0111\u1EA9y m\xE1y qua b\xE0n, ng\xF3n tay gi\u1EEF l\u1EA1i
+        \u0111\u1EA7u d\xE2y \u0111i\u1EC7n."
+    - speaker: "B\u1EA3o"
+      text: "Ch\xE1u m\u01B0\u1EE3n th\xEC c\u1EA7m c\u1EA3 d\xE2y. \u0110\u1EEBng
+        nh\u01B0 n\xF3, \u0111\xEAm n\xE0o c\u0169ng quay l\u1EA1i l\u1EA5y."
+    choices: []
+    branches: []
+    next: 

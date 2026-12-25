@@ -1,0 +1,3384 @@
+{
+ "scenes": [
+  {
+   "sceneId": "HT12_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Hạnh đặt một mẩu giấy úp mặt xuống quầy, đẩy về phía Châu."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "asked_hanh_early",
+       "op": "!=",
+       "value": 0,
+       "next": "early"
+      }
+     ],
+     "next": "plain"
+    },
+    {
+     "id": "plain",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô xem thử. Tôi tính thế này có sót khoản nào của cô không?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "main"
+    },
+    {
+     "id": "early",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô đọc đi. Có gì chưa rõ thì hỏi tôi luôn ở đây."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "main"
+    },
+    {
+     "id": "main",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu lật tờ giấy. Cô dò từng dòng, lấy điện thoại bấm lại một lượt."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị ơi, hình như chị cộng dư tiền trực đêm rồi."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Dòng dưới cùng ấy à?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ. Chuyển sang ca ngày thì đâu còn khoản đó."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Tôi tăng lương cơ bản cho cô. Trừ phụ cấp đêm ra vẫn hơn bây giờ một ít."
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhìn lại con số. Ngón tay cô dừng trên phím xóa."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tuần sau luôn hả chị?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Ừ. Tối về ăn cơm nhà. Sáng ra đi làm như người ta."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em mới làm hai đêm. Mấy chị trực lâu hơn có ý kiến gì không ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Ai hỏi thì bảo tôi xếp. Cô cũng vậy, chuyện ca khác đừng tò mò quá."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Kể cả khi khách hỏi lại chuyện đêm trước ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cứ chuyển máy cho tôi."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Nhận lời",
+       "next": "a",
+       "conditions": []
+      },
+      {
+       "text": "Từ chối",
+       "next": "b",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "a",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Dạ, em nhận. Chị cho em giữ tờ này được không?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Giữ làm gì? Cuối tháng có phiếu lương mà."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh chìa tay. Châu gấp mẩu giấy theo nếp cũ, trả lại."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Từ giờ hồ sơ trên phòng tôi, cô khỏi phải chạy lên lấy nữa."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": 3
+      },
+      {
+       "variable": "bribed",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "ch05",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "b",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Dạ, em xin giữ ca đêm. Ban ngày em còn có việc."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Lúc tính lại tiền, tôi thấy cô mừng lắm mà."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ. Em mừng thật."
+      },
+      {
+       "speaker": "",
+       "text": "Châu đẩy tờ giấy về phía Hạnh."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tiếc quá. Nhưng em không đổi được chị ạ."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "bribed",
+       "op": "set",
+       "value": 0
+      },
+      {
+       "variable": "ch05",
+       "op": "set",
+       "value": 2
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT12_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Hạnh trải lịch trực tuần sau lên quầy. Tên Châu nằm ở cột buổi sáng, viết bằng bút chì."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "asked_hanh_early",
+       "op": "!=",
+       "value": 0,
+       "next": "early"
+      }
+     ],
+     "next": "plain"
+    },
+    {
+     "id": "plain",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Mấy hôm nay ban ngày cô ngủ được mấy tiếng?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, được chừng ba tiếng. Nhà bên đang sửa."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "main"
+    },
+    {
+     "id": "early",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Đêm qua cô rời quầy mấy lần?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em có ghi giờ đi, giờ về trong sổ. Chị xem giúp em nhé."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "main"
+    },
+    {
+     "id": "main",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Hạnh xoay lịch cho Châu đọc."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Tuần tới sang ca sáng đi. Tôi tăng lương cho cô."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em tưởng ca sáng đủ người rồi?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô nhận thì tôi sắp được."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh mở nắp bút mực, đặt ngay bên tay Châu."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô làm việc kỹ. Có điều khách ở lâu, người ta ngại nhân viên hỏi nhiều."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Có khách nào phàn nàn về em hả chị?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Chưa."
+      },
+      {
+       "speaker": "",
+       "text": "Châu đợi. Hạnh nhấc một sợi chỉ bám trên vai áo cô."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cứ làm như hôm đầu. Đừng tò mò quá là được."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Nhận lời",
+       "next": "a",
+       "conditions": []
+      },
+      {
+       "text": "Từ chối",
+       "next": "b",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "a",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Vậy chị xếp cho em ca sáng nhé."
+      },
+      {
+       "speaker": "",
+       "text": "Châu tô mực lên tên mình. Hạnh rút tờ phân công lấy hồ sơ khỏi kẹp."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cái đó tối nay em vẫn làm được mà chị."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Thôi. Cô cứ ở dưới này, có khách còn biết đường tìm."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": 3
+      },
+      {
+       "variable": "bribed",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "ch05",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "b",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Chị cứ để em trực đêm như cũ đi ạ."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Tôi còn chưa nói tăng bao nhiêu."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ. Em sợ nghe xong lại đổi ý."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh nhìn Châu một lúc, lấy tẩy xóa tên cô. Giấy rách một lỗ nhỏ."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Vậy cô chép lại bảng này giúp tôi. Trước sáu giờ nhé."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "bribed",
+       "op": "set",
+       "value": 0
+      },
+      {
+       "variable": "ch05",
+       "op": "set",
+       "value": 2
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT13_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu đặt khay cháo lên bàn. Quai máy ảnh tuột khỏi vai, mắc vào tay vịn ghế."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô đừng giật. Cái quai ấy sắp đứt rồi."
+      },
+      {
+       "speaker": "",
+       "text": "Châu gỡ quai. Bà Ngô vẫn nhìn vào chỗ da sát móc sắt."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Bà biết máy này ạ?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô lật mặt trong cái quai lên xem. Chỉ màu gì?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Bà nói trước đi. Cháu còn phải ghi tên người nhận."
+      },
+      {
+       "speaker": "",
+       "text": "Lần đầu tiên bà Ngô mỉm cười với Châu."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Hai mũi trắng. Còn lại màu nâu. Đang khâu thì tôi hết chỉ."
+      },
+      {
+       "speaker": "",
+       "text": "Châu lật quai. Hai mũi chỉ trắng đã ngả vàng nằm sát nhau."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Máy của con trai tôi. Cô cho tôi xin lại. Cả cuộn phim trong ấy nữa."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cháu có mở cái bao da ra xem."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Còn lưng máy?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ chưa. Cháu sợ hỏng phim."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô thở ra, kéo ghế cho Châu."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Giao máy và phim",
+       "next": "a",
+       "conditions": []
+      },
+      {
+       "text": "Giữ lại",
+       "next": "b",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "a",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Bà ký nhận giúp cháu ở đây. Cháu ghi cả cuộn phim vào nhé."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô nhận máy. Bà luồn cổ tay vào quai, kéo thử đúng chỗ mình từng khâu."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Ngô Thanh Tùng. Cô ghi tên nó vào ô chủ đồ."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Anh ấy làm nghề chụp ảnh ạ?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Phóng viên. Hồi ấy nó đến đây làm bài, cứ dặn tôi đừng gọi vào khách sạn."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_ngo",
+       "op": "add",
+       "value": 3
+      },
+      {
+       "variable": "ch04",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "clue_C17",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_M04",
+       "op": "set",
+       "value": 0
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "clue_C03",
+       "op": "!=",
+       "value": 0,
+       "next": "biet"
+      }
+     ],
+     "next": "chua"
+    },
+    {
+     "id": "biet",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Rồi tối xảy ra cháy, anh ấy có ở đây không bà?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "tiep"
+    },
+    {
+     "id": "chua",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Lần cuối anh ấy gọi về là lúc nào ạ?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "tiep"
+    },
+    {
+     "id": "tiep",
+     "lines": [
+      {
+       "speaker": "Bà Ngô",
+       "text": "Đêm mười ba tháng chín. Nó gọi từ đây, bảo có cháy."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Năm nào hả bà?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Hai nghìn lẻ bốn."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô lấy ngón cái che ô đếm phim đã xước."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Tôi còn hỏi nó có mang áo mưa không. Chỗ tôi lúc ấy mưa to lắm."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Anh ấy nói sao ạ?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Tôi chưa kịp nghe."
+      },
+      {
+       "speaker": "",
+       "text": "Bà xoay tờ biên nhận về phía mình, viết thêm một dòng."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Mai cô ghé lấy máy. Tôi nhờ người rửa phim ngay sáng nay."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "b",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Cháu tin bà. Nhưng cháu cần biết cuộn phim chụp gì trước khi giao máy."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô vừa bảo tôi ký vào đâu?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ... cháu chưa giao thì bà chưa cần ký."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô đẩy chiếc ghế vừa kéo ra về sát gầm bàn."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Vậy cô mang về đi. Cả khay nữa."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cháo còn nguyên mà bà."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Tôi biết."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_ngo",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "ch04",
+       "op": "set",
+       "value": 2
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT13_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Bà Ngô hé cửa. Thấy chiếc máy trong tay Châu, bà mở hết dây xích."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô cầm máy thế, ngón tay che mất ống kính rồi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, cháu có chụp đâu."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Ừ. Nó cũng hay nói y câu đó."
+      },
+      {
+       "speaker": "",
+       "text": "Bà nhìn xuống sợi dây chuyền của Châu rồi quay vào lấy kính."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cháu thấy tên Tùng dưới đáy máy. Bà có biết người này không ạ?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Con tôi. Cô đưa máy với cuộn phim lại cho tôi được không?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Bà cho cháu xin họ tên đầy đủ của anh ấy nhé."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Nếu tôi nhờ cô đừng ghi số phòng tôi vào sổ, cô làm được không?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cháu phải ghi ai nhận. Còn số phòng thì trên phiếu không có ô đó."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô đeo kính, xem cả hai mặt tờ phiếu."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Ừ. Cô nói thật."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Giao máy và phim",
+       "next": "a",
+       "conditions": []
+      },
+      {
+       "text": "Giữ lại",
+       "next": "b",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "a",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Bà cầm cả bao nhé. Cháu chưa tháo phim ra."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Ngô Thanh Tùng. Nó làm báo."
+      },
+      {
+       "speaker": "",
+       "text": "Bà lấy bút. Ở dòng “Quan hệ với chủ đồ”, bà nắn nót viết một chữ “Mẹ”."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Tháng chín năm hai nghìn lẻ bốn, nó hay đến đây hỏi chuyện nhân viên."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Anh ấy điều tra chuyện gì vậy bà?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Nó hẹn khi nào bài đăng thì mua báo về cho tôi đọc."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Bà có giữ tờ báo đó không?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Có. Nhưng bài về vụ cháy hôm mười ba là người khác viết."
+      },
+      {
+       "speaker": "",
+       "text": "Bà gập đôi tờ phiếu, miết dọc nếp gấp."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Báo viết cháy kho. Tùng gọi về bảo khói đang tràn xuống cầu thang."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Anh ấy gọi từ trên lầu ạ?"
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Tôi cũng hỏi thế. Bên kia cứ ồn ào, rồi mất tiếng."
+      },
+      {
+       "speaker": "",
+       "text": "Bà Ngô chạm vào cần lên phim, dừng tay."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Để tôi đem rửa cuộn này. Mai cô lên, tôi trả máy cho cô."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_ngo",
+       "op": "add",
+       "value": 3
+      },
+      {
+       "variable": "ch04",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "clue_C17",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_M04",
+       "op": "set",
+       "value": 0
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "b",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Cháu muốn tự mang phim đi rửa. Rửa xong cháu đem ảnh lên cho bà xem."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô đã xem trong máy có mấy kiểu chưa?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cháu chưa ạ."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Có khi toàn ảnh nhà tôi. Cô cũng định xem trước à?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu thu tay lại. Bà Ngô đặt tờ phiếu trắng lên nắp bao da."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô về đi. Khép cửa giúp tôi."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_ngo",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "ch04",
+       "op": "set",
+       "value": 2
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Một người khách đặt chiếc bìa sách rời lên quầy. Hai mép bìa cong lại."
+      },
+      {
+       "speaker": "Khách",
+       "text": "Em tìm hộ chị phần còn lại được không?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị để quên sách ở đâu ạ?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Ghế dài ngoài sảnh. Chị tháo bìa ra bọc vé xe, xong cầm mỗi cái bìa về."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị nhớ đang đọc tới trang nào không?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Một trăm mười tám. Chị kẹp cái lược ở đấy."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v1_kho",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tại kho, Châu rút một cuốn sách gáy vải khỏi chồng báo. Một chiếc lược nhựa thò ra giữa hai trang."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Trăm mười tám. Đúng rồi."
+      },
+      {
+       "speaker": "",
+       "text": "Khi Châu nhấc sách, một mảnh ảnh dính vào bìa sau rồi rơi xuống. Trong ảnh có nửa cánh tay áo tạp vụ."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_I14",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v1_tra",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Cái này cũng của chị hả?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Không em. Chị kẹp mỗi cái lược thôi."
+      },
+      {
+       "speaker": "",
+       "text": "Chị khách thử lồng bìa vào sách. Vừa khít."
+      },
+      {
+       "speaker": "Khách",
+       "text": "Đây rồi. Cảm ơn em nhé."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "q3_1_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "n1"
+    },
+    {
+     "id": "n1",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu kéo ngăn bàn tìm phong bì đựng ảnh. Một góc ảnh khác mắc trong rãnh gỗ."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Hèn gì kéo ra cứ bị vướng."
+      },
+      {
+       "speaker": "",
+       "text": "Cô áp hai mép rách vào nhau. Một cánh tay ôm ngang lưng đứa trẻ. Góc dưới tấm ảnh có số 807."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_I15",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v1_p05",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu gắn mảnh cuối vào khoảng trống. Người phụ nữ mặc đồng phục tạp vụ đang bế một bé gái."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Khoan... trên cổ con bé có cái gì kìa."
+      },
+      {
+       "speaker": "",
+       "text": "Châu kéo mặt dây chuyền ra khỏi cổ áo, đặt cạnh tấm ảnh."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cả cái khoen cũng méo về một bên."
+      },
+      {
+       "speaker": "",
+       "text": "Cô lật tấm ảnh. Mặt sau trắng trơn."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Sao chẳng ai ghi lấy cái tên..."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "clue_C12",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "clue_C13",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Điện thoại quầy reo. Châu nhấc máy."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, lễ tân Liên Hoa xin nghe."
+      },
+      {
+       "speaker": "Khách",
+       "text": "Chú trả phòng sáng nay. Cháu xem có ai nhặt được túi kính của chú không?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, kính gọng màu gì chú?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Kính chú đang đeo. Mất mỗi cái túi thôi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Túi có dấu gì dễ nhận không ạ?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Bóp hai đầu là nó há miệng ra. Bên trong còn cái răng của thằng cháu."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ... răng ạ?"
+      },
+      {
+       "speaker": "Khách",
+       "text": "Răng sữa. Nó dặn chú cất kỹ. Giờ chú chưa dám về nhà đây."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v2_kho",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Trong kho, Châu bóp nhẹ miệng một túi vải. Bên trong có gói giấy nhỏ ghi “Răng đầu tiên”."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chú cứ quay lại quầy nhé. Cháu tìm thấy rồi."
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhấc túi khỏi khay. Miếng ảnh lót dưới đáy trượt ra, lộ nửa bên trái của một biển số phòng."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_I14",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v2_tra",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tại quầy, khách mở túi, thở phào rồi cài túi vào tận mặt trong áo khoác."
+      },
+      {
+       "speaker": "Khách",
+       "text": "Giờ chú giao tận tay mẹ nó. Chú chịu rồi."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "q3_1_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "n1"
+    },
+    {
+     "id": "n1",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu cất phiếu nhận đồ vào ngăn kéo. Mép một bức ảnh nhô khỏi bìa sổ."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Giấy ảnh giống hệt miếng trong kho."
+      },
+      {
+       "speaker": "",
+       "text": "Châu ghép thử. Hai nửa số 8 vừa khít. Biển phòng hiện đủ ba số 807."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_I15",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_v2_p05",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Ảnh hiện đủ. Một người phụ nữ mặc áo tạp vụ bế bé gái trước cửa 807. Bé gái nắm mặt dây chuyền."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Con bé giấu gì trong tay vậy?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu phóng to bức ảnh. Một góc mặt dây lộ ra giữa hai ngón tay."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Sao nó cũng cầm kiểu này?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhìn xuống. Từ lúc ghép ảnh, chính cô vẫn đang nắm mặt dây trong lòng bàn tay."
+      },
+      {
+       "speaker": "Châu",
+       "text": "...Bỏ ra nào."
+      },
+      {
+       "speaker": "",
+       "text": "Cô phải dùng tay kia gỡ từng ngón."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "clue_C12",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "clue_C13",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT14_807",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Bà ơi, có góc ảnh kẹt ở ngăn kéo cạnh giường. Cháu lấy ra xem được không?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "trust_ngo",
+       "op": ">=",
+       "value": 2,
+       "next": "cho"
+      }
+     ],
+     "next": "khong"
+    },
+    {
+     "id": "cho",
+     "lines": [
+      {
+       "speaker": "Bà Ngô",
+       "text": "Kéo hết ngăn ra. Ảnh nằm lọt sau lưng ngăn ấy."
+      },
+      {
+       "speaker": "",
+       "text": "Châu lấy mảnh ảnh ra bằng hai đầu ngón tay."
+      },
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cầm ở mép thôi cô. Chỗ mặt người dễ tróc lắm."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_I13",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "khong",
+     "lines": [
+      {
+       "speaker": "Bà Ngô",
+       "text": "Cô cứ để nguyên đấy cho tôi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ. Cháu xin phép."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT15_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Nước dưới cửa 505 thấm vào mũi giày Châu. Cô gõ cửa rồi ghé tai nghe."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Lễ tân đây ạ. Em xin phép vào kiểm tra nước."
+      },
+      {
+       "speaker": "",
+       "text": "Không ai đáp. Cô mở cửa. Vòi bồn rửa đang chảy, khăn mặt bịt kín miệng thoát nước."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Ai lại nhét khăn vào đây?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu khóa vòi, kéo khăn lên. Nước rút xoáy trong bồn."
+      },
+      {
+       "speaker": "",
+       "text": "Một tiếng lách cách dưới gót giày. Châu nhấc chân. Tấm ván sát cửa phòng tắm bật lên một đầu."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Có gì mắc dưới này..."
+      },
+      {
+       "speaker": "",
+       "text": "Ánh đèn pin bắt vào một chiếc nhẫn cưới kẹt nghiêng giữa hai thanh gỗ."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "n1"
+    },
+    {
+     "id": "n1",
+     "lines": [
+      {
+       "speaker": "Giọng nữ",
+       "text": "Anh đừng kéo nữa. Đau."
+      },
+      {
+       "speaker": "Giọng nam",
+       "text": "Đưa tay đây, anh xoa tí xà phòng là ra."
+      },
+      {
+       "speaker": "",
+       "text": "Châu buông tay. Chiếc nhẫn rơi vào lòng bàn tay bên kia."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Mình có đeo đâu."
+      },
+      {
+       "speaker": "",
+       "text": "Cô xoa ngón áp út. Một vòng da nhợt màu dần hồng trở lại."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_M11",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "q3_2_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT15_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Từ ngoài hành lang, Châu nhìn thấy nước rỉ qua khe cửa. Cô gõ ba lần."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Phòng 505 ơi? Nước chảy ra ngoài rồi ạ."
+      },
+      {
+       "speaker": "",
+       "text": "Châu đợi một lúc rồi mở cửa. Phòng trống. Nước từ vòi sen đang phun vào rèm tắm."
+      },
+      {
+       "speaker": "",
+       "text": "Cô khóa vòi. Một chiếc cốc úp ngược trôi đến chân tường, chạm ván sàn."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cộp... cộp..."
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhấc cốc lên. Tiếng cộp vẫn còn. Mỗi lần cô chuyển chân, tấm ván dưới chân lại bập bênh."
+      },
+      {
+       "speaker": "Châu",
+       "text": "À. Ở dưới này."
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhấc mép ván hở. Một chiếc nhẫn cưới lăn theo thớ gỗ, chạm vào móng tay cô."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "n1"
+    },
+    {
+     "id": "n1",
+     "lines": [
+      {
+       "speaker": "Giọng nữ",
+       "text": "Em úp cái cốc lên rồi. Sáng đi nhớ lấy nhẫn cho em."
+      },
+      {
+       "speaker": "Giọng nam",
+       "text": "Ừ. Anh để chìa phòng lên trên cho khỏi quên."
+      },
+      {
+       "speaker": "",
+       "text": "Tiếng đặt chìa khóa lên đáy cốc vang ngay bên tai. Châu quay phắt lại."
+      },
+      {
+       "speaker": "",
+       "text": "Trên bồn rửa, chiếc cốc cô vừa nhấc lên vẫn nằm nghiêng."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Hai người quên thật rồi."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_M11",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "q3_2_done",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT16_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "q3_1_done",
+       "op": "==",
+       "value": 0,
+       "next": "ev08"
+      }
+     ],
+     "next": "tuan"
+    },
+    {
+     "id": "tuan",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tuấn kê một chiếc xô dưới chỗ rò. Tiếng nước gõ vào đáy xô lấn cả tiếng nói."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Chị nói gì cơ?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị bảo đưa đèn cho chị!"
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn đưa đèn pin. Châu soi lên dãy van."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "bribed",
+       "op": "!=",
+       "value": 0,
+       "next": "bribed"
+      }
+     ],
+     "next": "p07"
+    },
+    {
+     "id": "bribed",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Tưởng chị sắp lên ca ngày rồi. Việc dưới này chị còn lo làm gì?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chưa hết tuần mà em."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "p07"
+    },
+    {
+     "id": "p07",
+     "lines": [],
+     "effects": [],
+     "events": [
+      "puzzle_P07"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "ev08",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu ghé bếp tìm Tuấn. Một chiếc xô đứng giữa lối đi. Chiếc khăn ướt vắt trên quai xô ám mùi khói."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tuấn ơi, chị xuống xem cái van đây. Em có xuống không?"
+      },
+      {
+       "speaker": "",
+       "text": "Chỉ có tiếng nước nhỏ vào xô. Châu mang xô xuống hầm một mình."
+      },
+      {
+       "speaker": "",
+       "text": "Một bóng người lướt qua khe giữa hai đường ống. Châu nhấc đèn pin lên."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tuấn?"
+      },
+      {
+       "speaker": "",
+       "text": "Chùm sáng chiếu vào tường. Tiếng nước gõ vào đáy xô bỗng dồn dập."
+      },
+      {
+       "speaker": "Châu",
+       "text": "...Xô khô mà."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "ev08_seen",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [
+      "sanity_loss_10",
+      "puzzle_P07"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT16_v1_sau",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [],
+     "effects": [
+      {
+       "variable": "q3_3_done",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_I17",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_M09",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "ev08_seen",
+       "op": "!=",
+       "value": 0,
+       "next": ""
+      }
+     ],
+     "next": "tuan"
+    },
+    {
+     "id": "tuan",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Một chiếc kẹp giấy đen sì dính vào đế giày Châu. Cô gỡ ra, đặt lên thành xô."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Kẹp giấy ở đâu rơi đầy ra đây vậy?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "trust_tuan",
+       "op": ">=",
+       "value": 6,
+       "next": "high"
+      }
+     ],
+     "next": "low"
+    },
+    {
+     "id": "low",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Chị coi chừng dính tay. Đen lắm, rửa không ra đâu."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em cũng nhặt được à?"
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn giấu hai đầu ngón tay vào lòng bàn tay."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Chị xong chưa? Em phải lên bếp."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "high",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Của mấy tập hồ sơ đấy."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Hồ sơ gì lại đem xuống đây?"
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Hôm trước hết ca, em quay lại lấy áo. Em thấy chị Hạnh mở cửa lò."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em nhìn rõ chị ấy chứ?"
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Dạ. Chị ấy còn nhờ em tìm cái hộp đựng kẹp."
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn nhặt chiếc kẹp trên thành xô."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Chị ấy tháo từng cái ra. Xong mới bỏ cả tập vào lò đốt."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Thế sao còn kẹp ở đây?"
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Em làm rớt hộp. Mấy cái văng vào tro, em nhặt không hết."
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn lấy đế giày gạt thêm một chiếc kẹp dưới gầm lò."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Lúc em cúi nhặt, chị ấy lấy chân đẩy hết giấy rơi vào trong."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT16_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "q3_1_done",
+       "op": "==",
+       "value": 0,
+       "next": "ev08"
+      }
+     ],
+     "next": "tuan"
+    },
+    {
+     "id": "tuan",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tuấn cầm tờ giấy gấp tư, quạt hơi nước khỏi mặt đồng hồ áp suất."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em quạt thế đến sáng cũng chẳng khô đâu."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Em quạt cho chị thấy kim thôi. Chị thấy chưa?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Rồi. Đứng dịch sang trái một chút nhé."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "bribed",
+       "op": "!=",
+       "value": 0,
+       "next": "bribed"
+      }
+     ],
+     "next": "p07"
+    },
+    {
+     "id": "bribed",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Chị Hạnh bảo em chỉ việc đứng đây đợi chị."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Thì em đang đợi còn gì."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Dạ. Xong chị tự lên báo nhé."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "p07"
+    },
+    {
+     "id": "p07",
+     "lines": [],
+     "effects": [],
+     "events": [
+      "puzzle_P07"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "ev08",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Bếp vắng. Châu nhấc nắp nồi. Nước trong nồi còn nguội. Một luồng gió đưa mùi khói qua cửa bếp."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tuấn ơi? Đồ ăn của em còn ở đây này."
+      },
+      {
+       "speaker": "",
+       "text": "Châu gọi điện cho Tuấn, men theo cầu thang xuống hầm."
+      },
+      {
+       "speaker": "",
+       "text": "Từ sau lò hơi vọng ra tiếng rung ngắt quãng. Một bóng người vừa nghiêng đầu qua mép lò."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em nghe máy đi. Chị không thấy đường qua bên đó."
+      },
+      {
+       "speaker": "",
+       "text": "Châu ngắt cuộc gọi. Tiếng rung dưới hầm vẫn tiếp tục."
+      },
+      {
+       "speaker": "Châu",
+       "text": "...Tiếng đường ống."
+      },
+      {
+       "speaker": "",
+       "text": "Cô lùi đến sát tường rồi mới quay lưng về phía lò."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "ev08_seen",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [
+      "sanity_loss_10",
+      "puzzle_P07"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT16_v2_sau",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [],
+     "effects": [
+      {
+       "variable": "q3_3_done",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_I17",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "item_M09",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "ev08_seen",
+       "op": "!=",
+       "value": 0,
+       "next": ""
+      }
+     ],
+     "next": "tuan"
+    },
+    {
+     "id": "tuan",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tuấn đặt tờ giấy xuống. Một góc giấy cháy khuyết. Qua lớp giấy mỏng, Châu thấy các hàng chữ đánh máy."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Tờ này em lấy đâu ra đấy?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "trust_tuan",
+       "op": ">=",
+       "value": 6,
+       "next": "high"
+      }
+     ],
+     "next": "low"
+    },
+    {
+     "id": "low",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Dưới chân lò. Em nhặt lót cái hộp cơm."
+      },
+      {
+       "speaker": "",
+       "text": "Châu định giở ra. Tuấn gấp tờ giấy lại."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Dính mỡ hết rồi chị. Để em vứt."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "high",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Nó bay ra lúc chị Hạnh đốt hồ sơ."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị Hạnh tự xuống đây đốt à?"
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Dạ. Hết ca rồi. Em ở lại đợi ngớt mưa."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em có đọc được gì không?"
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn mở tờ giấy. Một vệt dầu ăn loang qua chỗ đáng lẽ có tên người."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Em chỉ thấy mấy tấm ảnh thẻ. Chị ấy bóc ảnh ra trước."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Rồi để ảnh ở đâu?"
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Em tưởng chị ấy cất."
+      },
+      {
+       "speaker": "",
+       "text": "Tuấn gấp lại tờ giấy, lần này gấp rất nhỏ."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Đến lúc giấy bén lửa, chị ấy mới thả từng tấm vào."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT17_v1",
+   "nodes": [
+    {
+     "id": "hub",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Hỏi về số tầng",
+       "next": "hl1",
+       "conditions": [
+        {
+         "variable": "lie_hl1",
+         "op": "==",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "text": "Hỏi về vụ cháy năm 2004",
+       "next": "hl2",
+       "conditions": [
+        {
+         "variable": "lie_hl2",
+         "op": "==",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "text": "Dừng hỏi",
+       "next": "roi",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu đặt sổ trực lên quầy, mở đến trang ghi việc cần báo kỹ thuật."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị Hạnh, nếu khách báo hỏng đèn tầng mười ba thì em ghi thế nào?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Khách nào báo?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em đang hỏi nếu có người báo thì sao ạ."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Liên Hoa chỉ có mười hai tầng. Từ trước đến giờ chưa từng có tầng mười ba."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Chất vấn",
+       "next": "hl1_cv",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chất vấn",
+       "next": "hl1_cv",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "variable": "clue_C21",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Không chất vấn",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1_cv",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Đưa C02 — Bản vẽ",
+       "next": "hl1_dung0",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa C21 — Sơ đồ thang máy năm 2004",
+       "next": "hl1_dung1",
+       "conditions": [
+        {
+         "variable": "clue_C21",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa manh mối khác",
+       "next": "hl1_sai",
+       "conditions": []
+      },
+      {
+       "text": "Thôi",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1_dung0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu trải bản vẽ, đặt ngón tay lên đường bao tầng trên cùng."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em đếm từ tầng một lên. Chị đếm lại giúp em xem em dư chỗ nào?"
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh xoay bản vẽ cho ngay ngắn. Bà không đếm."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Ai bảo cô lấy bản này xuống quầy?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl1",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hl1_sau"
+    },
+    {
+     "id": "hl1_dung1",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Sơ đồ cũ ghi thang dừng ở mười ba. Vậy thang mở cửa ra đâu ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô kiếm được bản chưa sửa ở đâu thế?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Mình sửa chỗ nào hả chị?"
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh gấp sơ đồ lại."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl1",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hl1_sau"
+    },
+    {
+     "id": "hl1_sau",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Trước sáu giờ, cô đối chiếu hết số chìa dự phòng với sổ cho tôi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Cả những phòng đang có khách ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cả khách đã trả phòng. Ghi rõ chìa nào thiếu, thiếu từ ca nào."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl1_sai",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Trên này chỗ nào ghi số tầng?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu lật mặt sau. Hạnh đợi cô lật lại."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, em lấy nhầm."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cất đi. Khách đang nhìn kìa."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Năm hai nghìn lẻ bốn, khách sạn mình có cháy phải không chị?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Ừ. Cháy nhỏ ở kho, không ai bị thương."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Thế hôm sau khách vẫn ở lại bình thường ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Ai muốn về thì về. Khách sạn có giữ ai đâu."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Chất vấn",
+       "next": "hl2_cv",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chất vấn",
+       "next": "hl2_cv",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Không chất vấn",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl2_cv",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Đưa C03 và C05 — Bài báo cùng danh sách mất tích",
+       "next": "hl2_dung0",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        },
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chỉ đưa C03 — Bài báo",
+       "next": "hl2_thieu0",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chỉ đưa C05 — Danh sách mất tích",
+       "next": "hl2_thieu1",
+       "conditions": [
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa manh mối khác",
+       "next": "hl2_sai",
+       "conditions": []
+      },
+      {
+       "text": "Thôi",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl2_dung0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu đặt danh sách sát mép bài báo, để hai dòng ngày tháng nằm cạnh nhau."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Báo cũng viết cháy kho. Còn mười ba người mất tích sau đêm ấy thì sao ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Có người nhà lên tìm. Người ta cứ báo mất tích trước cho chắc."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Thế chị biết họ đi đâu không?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Họ tự bỏ đi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Vậy lúc trả phòng, ai nhận lại chìa của họ?"
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh nhìn xuống cuốn sổ trực. Châu đẩy nó sang."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô nghĩ tôi còn giữ sổ của hai mươi năm trước à?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl2",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_thieu0",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Báo viết đúng như tôi vừa kể. Cô thắc mắc chỗ nào?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_thieu1",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Danh sách có ghi người ta bị thương trong đám cháy à?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_sai",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô xem lại ngày tháng rồi hãy hỏi tôi."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "roi",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Dạ, để em kiểm tra lại đã."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT17_v2",
+   "nodes": [
+    {
+     "id": "hub",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Hỏi về số tầng",
+       "next": "hl1",
+       "conditions": [
+        {
+         "variable": "lie_hl1",
+         "op": "==",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "text": "Hỏi về vụ cháy năm 2004",
+       "next": "hl2",
+       "conditions": [
+        {
+         "variable": "lie_hl2",
+         "op": "==",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "text": "Dừng hỏi",
+       "next": "roi",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Điện thoại vừa ngắt. Châu giữ tay trên ống nghe."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị ơi, mình có từng đổi cách đánh số tầng không ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Sao cô hỏi thế?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Nếu trước đây có tầng mười ba, em muốn biết giờ mình gọi là gì."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô nhớ cho rõ. Ở đây có mười hai tầng. Chưa bao giờ có tầng mười ba."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Chất vấn",
+       "next": "hl1_cv",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chất vấn",
+       "next": "hl1_cv",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "variable": "clue_C21",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Không chất vấn",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1_cv",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Đưa C02 — Bản vẽ",
+       "next": "hl1_dung0",
+       "conditions": [
+        {
+         "variable": "clue_C02",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa C21 — Sơ đồ thang máy năm 2004",
+       "next": "hl1_dung1",
+       "conditions": [
+        {
+         "variable": "clue_C21",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa manh mối khác",
+       "next": "hl1_sai",
+       "conditions": []
+      },
+      {
+       "text": "Thôi",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl1_dung0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Trên bản vẽ này, cầu thang đi tiếp từ tầng mười hai. Đây là mặt bằng phía trên."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh rút cây bút trong tay Châu, đậy nắp."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Bản gốc cô để đâu?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị cần bản gốc để làm gì ạ?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl1",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hl1_sau"
+    },
+    {
+     "id": "hl1_dung1",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Còn đây là sơ đồ năm hai nghìn lẻ bốn. Có cả điểm dừng số mười ba."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh đưa ngón tay miết lên con số. Mực không nhòe."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô đã đưa ai xem chưa?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Sao chị không hỏi em lấy ở đâu?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl1",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hl1_sau"
+    },
+    {
+     "id": "hl1_sau",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Hạnh đặt tập phiếu báo thức xuống trước mặt Châu."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô tự gọi từng phòng trong danh sách này cho tôi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Ca sáng vẫn gọi những phòng sau sáu giờ mà chị?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Hôm nay cô làm. Phòng nào nghe máy thì ghi tên người nghe."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl1_sai",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô định dựa vào tờ này để trả lời khách đấy à?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, em xem lại."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Xem cho kỹ. Khách hỏi lại thì gọi tôi."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Người ở đây hồi trước có ai bị thương trong vụ cháy năm hai nghìn lẻ bốn không chị?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Không. Cháy có một góc kho. Dọn xong là hết."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Chất vấn",
+       "next": "hl2_cv",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chất vấn",
+       "next": "hl2_cv",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Không chất vấn",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl2_cv",
+     "lines": [],
+     "effects": [],
+     "events": [],
+     "choices": [
+      {
+       "text": "Đưa C03 và C05 — Bài báo cùng danh sách mất tích",
+       "next": "hl2_dung0",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        },
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chỉ đưa C03 — Bài báo",
+       "next": "hl2_thieu0",
+       "conditions": [
+        {
+         "variable": "clue_C03",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Chỉ đưa C05 — Danh sách mất tích",
+       "next": "hl2_thieu1",
+       "conditions": [
+        {
+         "variable": "clue_C05",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "text": "Đưa manh mối khác",
+       "next": "hl2_sai",
+       "conditions": []
+      },
+      {
+       "text": "Thôi",
+       "next": "hub",
+       "conditions": []
+      }
+     ],
+     "branches": [],
+     "next": ""
+    },
+    {
+     "id": "hl2_dung0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Bài báo viết y như chị nói. Nhưng ở hầm vẫn treo danh sách tìm người."
+      },
+      {
+       "speaker": "",
+       "text": "Châu đưa trang đầu của danh sách cho Hạnh. Những trang còn lại vẫn nằm trong tay cô."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Mười ba người đó tự bỏ đi hết rồi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em còn chưa lật tới trang cuối mà chị."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh tháo kính, dùng vạt áo lau tròng bên trái."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Hồi ấy ngày nào cũng có người đến hỏi. Tôi nhớ chứ."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Rồi có ai đến báo tìm được người nhà chưa chị?"
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh đeo kính lại. Tròng bên phải vẫn in một dấu tay."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Chuyện ấy cô phải hỏi từng nhà."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      },
+      {
+       "variable": "lie_hl2",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "lies_refuted",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_thieu0",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô đọc nốt đoạn cuối đi. Có ai bị thương không?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_thieu1",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô biết từng người này đi đâu mà bảo có liên quan đến vụ cháy?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "hl2_sai",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Cô đang hỏi vụ cháy hay hỏi chuyện khác?"
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "hub"
+    },
+    {
+     "id": "roi",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Dạ, để em kiểm tra lại đã."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT18_v1",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Sau lần bấm cuối, đèn trên két chuyển đỏ. Chuông réo. Châu giật tay khỏi bàn phím."
+      },
+      {
+       "speaker": "",
+       "text": "Tiếng giày dừng ở cửa. Hạnh đứng đó, một bên tai vẫn đeo khuyên, tay cầm chiếc còn lại."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô gọi tôi à?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ? Em đâu có gọi."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh bước vào, tắt chuông."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cái chuông đấy gọi tôi."
+      },
+      {
+       "speaker": "",
+       "text": "Châu đứng dậy. Đầu gối va vào cạnh bàn. Bình hoa giả chao đi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em xin lỗi. Em tưởng..."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô đứng yên."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh đưa tay qua vai Châu, giữ bình hoa lại."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Đau không?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, không sao chị."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Tốt. Vậy tự đi xuống quầy được rồi."
+      },
+      {
+       "speaker": "",
+       "text": "Châu bước qua cửa. Hạnh gọi với theo."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Châu này."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Lần sau muốn gặp tôi thì nhấc điện thoại."
+      },
+      {
+       "speaker": "",
+       "text": "Cửa đóng lại trước khi Châu kịp đáp."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      }
+     ],
+     "events": [
+      "leave_office"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "HT18_v2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Chuông báo bật lên ở lần thử thứ ba. Châu lùi khỏi két. Tiếng Hạnh vang từ cửa."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô vừa bấm số mấy?"
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị Hạnh... em xin lỗi."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh tắt chuông. Căn phòng chỉ còn tiếng chân quạt bàn gõ lạch cạch xuống mặt gỗ."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Dãy số cuối. Đọc lại cho tôi nghe."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em bấm thử thôi. Em không nhớ."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Hai lần đầu thì sao?"
+      },
+      {
+       "speaker": "",
+       "text": "Châu lắc đầu. Hạnh kéo ghế ra ngồi, lấy một tờ giấy trắng."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Thế cô nhớ được gì?"
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
+       "variable": "bribed",
+       "op": "==",
+       "value": 0,
+       "next": "q34"
+      },
+      {
+       "variable": "item_I05",
+       "op": "!=",
+       "value": 0,
+       "next": "i05"
+      }
+     ],
+     "next": "mo"
+    },
+    {
+     "id": "q34",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Em nhớ chị bảo hồ sơ để trong tủ."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "het"
+    },
+    {
+     "id": "mo",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Em nhớ lúc vào đây, cửa đã mở sẵn."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "het"
+    },
+    {
+     "id": "i05",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Em dùng chìa vạn năng mở cửa."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": "het"
+    },
+    {
+     "id": "het",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Hạnh gấp đôi tờ giấy trắng, lót dưới chân quạt. Tiếng lạch cạch ngừng hẳn."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Tôi hỏi cô nhớ số nào."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Dạ, không số nào hết."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh đợi thêm vài giây. Châu nhìn xuống tay mình."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Được rồi. Ra ngoài."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Em có cần ở lại viết tường trình không ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cô vừa bảo cô không nhớ gì mà."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh giữ cửa cho đến khi Châu bước hẳn ra hành lang."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": -2
+      }
+     ],
+     "events": [
+      "leave_office"
+     ],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT31_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT31_v2
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "\u0110i\u1EC7n tho\u1EA1i trong t\xFAi Ch\xE2u rung. C\xF4 cho\xE0ng
+        t\u1EC9nh tr\xEAn gh\u1EBF s\u1EA3nh. C\xE1ch v\xE0i b\u01B0\u1EDBc, H\u1EA1nh
+        \u0111ang \xE1p \u1ED1ng nghe v\xE0o tai."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, em nghe."
+    - speaker: 
+      text: "H\u1EA1nh g\xE1c m\xE1y. Ti\u1EBFng Ch\xE2u v\u1ECDng l\u1EA1i t\u1EEB
+        qu\u1EA7y c\u0169ng t\u1EAFt theo."
+    - speaker: "H\u1EA1nh"
+      text: "Cu\u1ED1i c\xF9ng c\u0169ng ch\u1ECBu nghe."
+    - speaker: "Ch\xE2u"
+      text: "Sao ch\u1ECB kh\xF4ng g\u1ECDi em d\u1EADy lu\xF4n?"
+    - speaker: "H\u1EA1nh"
+      text: "T\xF4i g\u1ECDi \u0111\u1EBFn kh\u1EA3n c\u1EA3 gi\u1ECDng. C\xF4 ch\u1EC9
+        ch\u1ECBu tr\u1EA3 l\u1EDDi \u0111i\u1EC7n tho\u1EA1i."
+    - speaker: 
+      text: "Ch\xE2u nh\xECn m\xE0n h\xECnh. Ba cu\u1ED9c g\u1ECDi nh\u1EE1, \u0111\u1EC1u
+        t\u1EEB s\u1ED1 l\u1EC5 t\xE2n."
+    - speaker: "Ch\xE2u"
+      text: "L\xFAc n\xE3y em c\xF3 n\xF3i m\u1EDB kh\xF4ng ch\u1ECB?"
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 h\u1ECFi c\xF2n ph\xF2ng tr\u1ED1ng kh\xF4ng."
+    - speaker: "Ch\xE2u"
+      text: "Em h\u1ECFi th\u1EBF \u1EA1?"
+    - speaker: "H\u1EA1nh"
+      text: "\u1EEA. C\xF4 tr\xF4ng t\u1EC7 l\u1EAFm. Ngh\u1EC9 m\u1ED9t l\xE1t \u0111i."
+    - speaker: 
+      text: "H\u1EA1nh quay v\u1EC1 qu\u1EA7y. Ch\xE2u ng\u1ED3i th\u1EB3ng l\u1EA1i."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB H\u1EA1nh. Em h\u1ECFi ph\xF2ng cho m\u1EA5y ng\u01B0\u1EDDi?"
+    - speaker: 
+      text: "H\u1EA1nh nh\u1EA5c \u1ED1ng nghe l\xEAn, l\u1EA5y kh\u0103n lau ch\u1ED7
+        \xE1p tai."
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 b\u1EA3o \u0111\u1EC3 c\xF4 \u0111\u1EBFm l\u1EA1i."
+    choices: []
+    branches: []
+    next: 

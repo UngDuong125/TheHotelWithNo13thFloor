@@ -1,0 +1,59 @@
+{
+ "nights": [
+  { "night": 1, "title": "Ca 1 · Nhận ca · Đêm 09/09/2024" },
+  { "night": 2, "title": "Ca 2 · Con số bị xóa · Đêm 10/09/2024" },
+  { "night": 3, "title": "Ca 3 · Những lời nói dối · Đêm 11/09/2024" },
+  { "night": 4, "title": "Ca 4 · Quá khứ · Đêm 12/09/2024" },
+  { "night": 5, "title": "Ca 5 · Đêm 13 · Đêm 13/09/2024" }
+ ],
+ "quests": [
+  { "id": "Q1-1", "night": 1, "required": true, "title": "Nhận ca với Hạnh",
+    "doneWhen": [ { "variable": "q1_1_done", "op": "==", "value": 1 } ] },
+  { "id": "Q1-2", "night": 1, "required": true, "title": "Mang khăn lên phòng 502",
+    "doneWhen": [ { "variable": "q1_2_done", "op": "==", "value": 1 } ] },
+  { "id": "Q1-3", "night": 1, "required": true, "title": "Tìm chìa thất lạc của khách",
+    "doneWhen": [ { "variable": "q1_3_done", "op": "==", "value": 1 } ] },
+
+  { "id": "Q2-1", "night": 2, "required": true, "title": "Mang đồ ăn lên phòng 807",
+    "doneWhen": [ { "variable": "q2_1_done", "op": "==", "value": 1 } ] },
+  { "id": "Q2-2", "night": 2, "required": true, "title": "Kiểm tra tiếng động ở kho lạnh",
+    "doneWhen": [ { "variable": "q2_2_done", "op": "==", "value": 1 } ] },
+  { "id": "Q2-3", "night": 2, "required": true, "title": "Giao hồ sơ cho Hạnh",
+    "doneWhen": [ { "variable": "q2_3_done", "op": "==", "value": 1 } ] },
+
+  { "id": "Q3-1", "night": 3, "required": true, "title": "Tìm đồ thất lạc cho khách",
+    "doneWhen": [ { "variable": "q3_1_done", "op": "==", "value": 1 } ] },
+  { "id": "Q3-2", "night": 3, "required": true, "title": "Kiểm tra phòng 505",
+    "doneWhen": [ { "variable": "q3_2_done", "op": "==", "value": 1 } ] },
+  { "id": "Q3-3", "night": 3, "required": true, "title": "Sửa van nồi hơi",
+    "doneWhen": [ { "variable": "q3_3_done", "op": "==", "value": 1 } ] },
+  { "id": "Q3-4", "night": 3, "required": false, "title": "Lấy hồ sơ cho Hạnh ở văn phòng",
+    "doneWhen": [ { "variable": "q3_4_done", "op": "==", "value": 1 } ],
+    "lockedWhen": [ { "variable": "bribed", "op": "==", "value": 1 } ],
+    "lockedText": "Hạnh đã tự lo phần hồ sơ." },
+
+  { "id": "Q4-1", "night": 4, "required": true, "title": "Kiểm tra sân thượng cùng Bảo",
+    "doneWhen": [ { "variable": "q4_1_done", "op": "==", "value": 1 } ] },
+  { "id": "Q4-2", "night": 4, "required": true, "title": "Tìm tiếng nhạc ở phòng 1104",
+    "doneWhen": [ { "variable": "q4_2_done", "op": "==", "value": 1 } ] },
+  { "id": "Q4-3", "night": 4, "required": true, "title": "Phát băng cassette với Bảo",
+    "doneWhen": [ { "variable": "q4_3_done", "op": "==", "value": 1 } ] },
+
+  { "id": "Q5-1", "night": 5, "required": true, "title": "Ca trực một mình",
+    "doneWhen": [ { "variable": "q5_1_done", "op": "==", "value": 1 } ] },
+  { "id": "Q5-2", "night": 5, "required": true, "title": "Bật đèn hiệu trên sân thượng",
+    "doneWhen": [ { "variable": "q5_2_done", "op": "==", "value": 1 } ] },
+  { "id": "Q5-3", "night": 5, "required": true, "title": "Lên tầng 13 thật",
+    "doneWhen": [ { "variable": "q5_3_done", "op": "==", "value": 1 } ] }
+ ],
+ "notes": [
+  { "night": 0, "text": "Việc có dấu sao phải xong trước 06:00." },
+  { "night": 0, "text": "Tuấn nói thang máy tự chạy lúc 00:13.",
+    "showWhen": [ { "variable": "clue_C18", "op": "==", "value": 1 } ] },
+  { "night": 2, "text": "Hạnh không đưa chìa vạn năng. Kho đồ có một chìa dự phòng.",
+    "showWhen": [ { "variable": "asked_hanh_early", "op": "==", "value": 1 },
+                  { "variable": "item_I05", "op": "==", "value": 0 } ] },
+  { "night": 3, "text": "Hạnh muốn chuyển mình sang ca ngày từ tuần sau.",
+    "showWhen": [ { "variable": "bribed", "op": "==", "value": 1 } ] }
+ ]
+}

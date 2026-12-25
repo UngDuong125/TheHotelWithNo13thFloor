@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT35_bao_9_A
+  m_EditorClassIdentifier: 
+  sceneId: HT35_bao_9_A
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "Ch\xE2u b\u01B0\u1EDBc v\xE0o thang. B\u1EA3o v\u1EABn gi\u1EEF m\xE9p
+        c\u1EEDa."
+    - speaker: "Ch\xE2u"
+      text: "Ch\xFA bu\xF4ng tay \u0111\u01B0\u1EE3c r\u1ED3i."
+    - speaker: "B\u1EA3o"
+      text: "Ch\xFA \u0111ang \u0111\u1EE3i ch\xE1u nh\xEDch sang cho ch\xFA v\xE0o."
+    choices: []
+    branches: []
+    next: 

@@ -53,6 +53,17 @@ public static class DialogueVariables
             Set(effect.variable, effect.value);
     }
 
+    // Danh sách rỗng hoặc null là đúng: lựa chọn, nhiệm vụ, ghi chú không có điều kiện thì luôn hiện.
+    public static bool AllTrue(List<DialogueCondition> conditions)
+    {
+        if (conditions == null)
+            return true;
+        foreach (DialogueCondition condition in conditions)
+            if (!Compare(condition.variable, condition.op, condition.value))
+                return false;
+        return true;
+    }
+
     public static bool Compare(string name, string op, int value)
     {
         int current = Get(name);

@@ -56,8 +56,10 @@ MonoBehaviour:
     choices:
     - text: "\u0110\u1EE3i ch\xFA n\xF3i ti\u1EBFp"
       next: n1
+      conditions: []
     - text: "Th\xF4i kh\xF4ng h\u1ECFi n\u1EEFa"
       next: n2
+      conditions: []
     branches: []
     next: 
   - id: n1

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT25_v2_bep_xong
+  m_EditorClassIdentifier: 
+  sceneId: HT25_v2_bep_xong
+  nodes:
+  - id: n0
+    effects:
+    - variable: clue_C16
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: 
+      text: "Choang. Ti\u1EBFng b\u0103ng ch\u1EA1y ng\u01B0\u1EE3c. C\xE2u l\u1EC7nh
+        tr\u01B0\u1EDBc \u0111\xF3 v\u1ECDng l\u1EA1i. Ti\u1EBFng \u0111\xE0n trong
+        ph\xF2ng tr\xE0 b\u1ECB c\u1EAFt ngang."
+    - speaker: "H\u01B0ng"
+      text: "Kh\xF3a l\u1EA1i. \u0110\u1EEBng \u0111\u1EC3 ai mang gi\u1EA5y t\u1EDD
+        xu\u1ED1ng d\u01B0\u1EDBi."
+    - speaker: "H\u1EA1nh"
+      text: "Kh\xF3a c\u1EEDa l\u1EA1i. Kh\xF4ng ai \u0111\u01B0\u1EE3c ra kh\u1ECFi
+        t\u1EA7ng n\xE0y."
+    - speaker: 
+      text: "Qua \xF4 k\xEDnh c\u1EEDa b\u1EBFp, Ch\xE2u th\u1EA5y tay H\u1EA1nh
+        v\u1EB7n ch\xECa c\u1EEDa tho\xE1t hi\u1EC3m. B\xE0 r\xFAt ch\xECa, b\u1ECF
+        v\xE0o t\xFAi \xE1o."
+    choices: []
+    branches: []
+    next: n1
+  - id: n1
+    effects: []
+    events: []
+    lines:
+    - speaker: "Thu H\xE0"
+      text: "Khoa, tr\xE1nh tay ra. \u0110\u1EC3 ch\u1ECB th\u1EED b\xEAn n\xE0y."
+    - speaker: 
+      text: "Ph\xEDa sau \xF4 k\xEDnh, b\xE0n tay m\u1EB7c \xE1o t\u1EA1p v\u1EE5
+        \u0111\u1EADp l\xEAn c\u1EEDa. Ch\xE2u \xE1p tay m\xECnh l\xEAn m\u1EB7t
+        k\xEDnh b\xEAn n\xE0y."
+    - speaker: 
+      text: "Hai b\xE0n tay l\u1EC7ch nhau m\u1ED9t ch\xFAt. Ch\xE2u d\u1ECBch tay
+        cho kh\u1EDBp. B\xF3ng ng\u01B0\u1EDDi ph\u1EE5 n\u1EEF \u0111\xE3 \u0111i
+        kh\u1ECFi."
+    choices: []
+    branches: []
+    next: 

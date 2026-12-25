@@ -1,0 +1,346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT17_v2
+  m_EditorClassIdentifier: 
+  sceneId: HT17_v2
+  nodes:
+  - id: hub
+    effects: []
+    events: []
+    lines: []
+    choices:
+    - text: "H\u1ECFi v\u1EC1 s\u1ED1 t\u1EA7ng"
+      next: hl1
+      conditions:
+      - variable: lie_hl1
+        op: ==
+        value: 0
+    - text: "H\u1ECFi v\u1EC1 v\u1EE5 ch\xE1y n\u0103m 2004"
+      next: hl2
+      conditions:
+      - variable: lie_hl2
+        op: ==
+        value: 0
+    - text: "D\u1EEBng h\u1ECFi"
+      next: roi
+      conditions: []
+    branches: []
+    next: 
+  - id: hl1
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "\u0110i\u1EC7n tho\u1EA1i v\u1EEBa ng\u1EAFt. Ch\xE2u gi\u1EEF tay tr\xEAn
+        \u1ED1ng nghe."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB \u01A1i, m\xECnh c\xF3 t\u1EEBng \u0111\u1ED5i c\xE1ch \u0111\xE1nh
+        s\u1ED1 t\u1EA7ng kh\xF4ng \u1EA1?"
+    - speaker: "H\u1EA1nh"
+      text: "Sao c\xF4 h\u1ECFi th\u1EBF?"
+    - speaker: "Ch\xE2u"
+      text: "N\u1EBFu tr\u01B0\u1EDBc \u0111\xE2y c\xF3 t\u1EA7ng m\u01B0\u1EDDi
+        ba, em mu\u1ED1n bi\u1EBFt gi\u1EDD m\xECnh g\u1ECDi l\xE0 g\xEC."
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 nh\u1EDB cho r\xF5. \u1EDE \u0111\xE2y c\xF3 m\u01B0\u1EDDi hai
+        t\u1EA7ng. Ch\u01B0a bao gi\u1EDD c\xF3 t\u1EA7ng m\u01B0\u1EDDi ba."
+    choices:
+    - text: "Ch\u1EA5t v\u1EA5n"
+      next: hl1_cv
+      conditions:
+      - variable: clue_C02
+        op: ==
+        value: 1
+    - text: "Ch\u1EA5t v\u1EA5n"
+      next: hl1_cv
+      conditions:
+      - variable: clue_C02
+        op: ==
+        value: 0
+      - variable: clue_C21
+        op: ==
+        value: 1
+    - text: "Kh\xF4ng ch\u1EA5t v\u1EA5n"
+      next: hub
+      conditions: []
+    branches: []
+    next: 
+  - id: hl1_cv
+    effects: []
+    events: []
+    lines: []
+    choices:
+    - text: "\u0110\u01B0a C02 \u2014 B\u1EA3n v\u1EBD"
+      next: hl1_dung0
+      conditions:
+      - variable: clue_C02
+        op: ==
+        value: 1
+    - text: "\u0110\u01B0a C21 \u2014 S\u01A1 \u0111\u1ED3 thang m\xE1y n\u0103m
+        2004"
+      next: hl1_dung1
+      conditions:
+      - variable: clue_C21
+        op: ==
+        value: 1
+    - text: "\u0110\u01B0a manh m\u1ED1i kh\xE1c"
+      next: hl1_sai
+      conditions: []
+    - text: "Th\xF4i"
+      next: hub
+      conditions: []
+    branches: []
+    next: 
+  - id: hl1_dung0
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -2
+    - variable: lie_hl1
+      op: set
+      value: 1
+    - variable: lies_refuted
+      op: add
+      value: 1
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Tr\xEAn b\u1EA3n v\u1EBD n\xE0y, c\u1EA7u thang \u0111i ti\u1EBFp t\u1EEB
+        t\u1EA7ng m\u01B0\u1EDDi hai. \u0110\xE2y l\xE0 m\u1EB7t b\u1EB1ng ph\xEDa
+        tr\xEAn."
+    - speaker: 
+      text: "H\u1EA1nh r\xFAt c\xE2y b\xFAt trong tay Ch\xE2u, \u0111\u1EADy n\u1EAFp."
+    - speaker: "H\u1EA1nh"
+      text: "B\u1EA3n g\u1ED1c c\xF4 \u0111\u1EC3 \u0111\xE2u?"
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB c\u1EA7n b\u1EA3n g\u1ED1c \u0111\u1EC3 l\xE0m g\xEC \u1EA1?"
+    choices: []
+    branches: []
+    next: hl1_sau
+  - id: hl1_dung1
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -2
+    - variable: lie_hl1
+      op: set
+      value: 1
+    - variable: lies_refuted
+      op: add
+      value: 1
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "C\xF2n \u0111\xE2y l\xE0 s\u01A1 \u0111\u1ED3 n\u0103m hai ngh\xECn
+        l\u1EBB b\u1ED1n. C\xF3 c\u1EA3 \u0111i\u1EC3m d\u1EEBng s\u1ED1 m\u01B0\u1EDDi
+        ba."
+    - speaker: 
+      text: "H\u1EA1nh \u0111\u01B0a ng\xF3n tay mi\u1EBFt l\xEAn con s\u1ED1. M\u1EF1c
+        kh\xF4ng nh\xF2e."
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 \u0111\xE3 \u0111\u01B0a ai xem ch\u01B0a?"
+    - speaker: "Ch\xE2u"
+      text: "Sao ch\u1ECB kh\xF4ng h\u1ECFi em l\u1EA5y \u1EDF \u0111\xE2u?"
+    choices: []
+    branches: []
+    next: hl1_sau
+  - id: hl1_sau
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "H\u1EA1nh \u0111\u1EB7t t\u1EADp phi\u1EBFu b\xE1o th\u1EE9c xu\u1ED1ng
+        tr\u01B0\u1EDBc m\u1EB7t Ch\xE2u."
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 t\u1EF1 g\u1ECDi t\u1EEBng ph\xF2ng trong danh s\xE1ch n\xE0y
+        cho t\xF4i."
+    - speaker: "Ch\xE2u"
+      text: "Ca s\xE1ng v\u1EABn g\u1ECDi nh\u1EEFng ph\xF2ng sau s\xE1u gi\u1EDD
+        m\xE0 ch\u1ECB?"
+    - speaker: "H\u1EA1nh"
+      text: "H\xF4m nay c\xF4 l\xE0m. Ph\xF2ng n\xE0o nghe m\xE1y th\xEC ghi t\xEAn
+        ng\u01B0\u1EDDi nghe."
+    choices: []
+    branches: []
+    next: hub
+  - id: hl1_sai
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -1
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 \u0111\u1ECBnh d\u1EF1a v\xE0o t\u1EDD n\xE0y \u0111\u1EC3 tr\u1EA3
+        l\u1EDDi kh\xE1ch \u0111\u1EA5y \xE0?"
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, em xem l\u1EA1i."
+    - speaker: "H\u1EA1nh"
+      text: "Xem cho k\u1EF9. Kh\xE1ch h\u1ECFi l\u1EA1i th\xEC g\u1ECDi t\xF4i."
+    choices: []
+    branches: []
+    next: hub
+  - id: hl2
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "Ng\u01B0\u1EDDi \u1EDF \u0111\xE2y h\u1ED3i tr\u01B0\u1EDBc c\xF3 ai
+        b\u1ECB th\u01B0\u01A1ng trong v\u1EE5 ch\xE1y n\u0103m hai ngh\xECn l\u1EBB
+        b\u1ED1n kh\xF4ng ch\u1ECB?"
+    - speaker: "H\u1EA1nh"
+      text: "Kh\xF4ng. Ch\xE1y c\xF3 m\u1ED9t g\xF3c kho. D\u1ECDn xong l\xE0 h\u1EBFt."
+    choices:
+    - text: "Ch\u1EA5t v\u1EA5n"
+      next: hl2_cv
+      conditions:
+      - variable: clue_C03
+        op: ==
+        value: 1
+    - text: "Ch\u1EA5t v\u1EA5n"
+      next: hl2_cv
+      conditions:
+      - variable: clue_C03
+        op: ==
+        value: 0
+      - variable: clue_C05
+        op: ==
+        value: 1
+    - text: "Kh\xF4ng ch\u1EA5t v\u1EA5n"
+      next: hub
+      conditions: []
+    branches: []
+    next: 
+  - id: hl2_cv
+    effects: []
+    events: []
+    lines: []
+    choices:
+    - text: "\u0110\u01B0a C03 v\xE0 C05 \u2014 B\xE0i b\xE1o c\xF9ng danh s\xE1ch
+        m\u1EA5t t\xEDch"
+      next: hl2_dung0
+      conditions:
+      - variable: clue_C03
+        op: ==
+        value: 1
+      - variable: clue_C05
+        op: ==
+        value: 1
+    - text: "Ch\u1EC9 \u0111\u01B0a C03 \u2014 B\xE0i b\xE1o"
+      next: hl2_thieu0
+      conditions:
+      - variable: clue_C03
+        op: ==
+        value: 1
+    - text: "Ch\u1EC9 \u0111\u01B0a C05 \u2014 Danh s\xE1ch m\u1EA5t t\xEDch"
+      next: hl2_thieu1
+      conditions:
+      - variable: clue_C05
+        op: ==
+        value: 1
+    - text: "\u0110\u01B0a manh m\u1ED1i kh\xE1c"
+      next: hl2_sai
+      conditions: []
+    - text: "Th\xF4i"
+      next: hub
+      conditions: []
+    branches: []
+    next: 
+  - id: hl2_dung0
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -2
+    - variable: lie_hl2
+      op: set
+      value: 1
+    - variable: lies_refuted
+      op: add
+      value: 1
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "B\xE0i b\xE1o vi\u1EBFt y nh\u01B0 ch\u1ECB n\xF3i. Nh\u01B0ng \u1EDF
+        h\u1EA7m v\u1EABn treo danh s\xE1ch t\xECm ng\u01B0\u1EDDi."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u01B0a trang \u0111\u1EA7u c\u1EE7a danh s\xE1ch cho
+        H\u1EA1nh. Nh\u1EEFng trang c\xF2n l\u1EA1i v\u1EABn n\u1EB1m trong tay c\xF4."
+    - speaker: "H\u1EA1nh"
+      text: "M\u01B0\u1EDDi ba ng\u01B0\u1EDDi \u0111\xF3 t\u1EF1 b\u1ECF \u0111i
+        h\u1EBFt r\u1ED3i."
+    - speaker: "Ch\xE2u"
+      text: "Em c\xF2n ch\u01B0a l\u1EADt t\u1EDBi trang cu\u1ED1i m\xE0 ch\u1ECB."
+    - speaker: 
+      text: "H\u1EA1nh th\xE1o k\xEDnh, d\xF9ng v\u1EA1t \xE1o lau tr\xF2ng b\xEAn
+        tr\xE1i."
+    - speaker: "H\u1EA1nh"
+      text: "H\u1ED3i \u1EA5y ng\xE0y n\xE0o c\u0169ng c\xF3 ng\u01B0\u1EDDi \u0111\u1EBFn
+        h\u1ECFi. T\xF4i nh\u1EDB ch\u1EE9."
+    - speaker: "Ch\xE2u"
+      text: "R\u1ED3i c\xF3 ai \u0111\u1EBFn b\xE1o t\xECm \u0111\u01B0\u1EE3c ng\u01B0\u1EDDi
+        nh\xE0 ch\u01B0a ch\u1ECB?"
+    - speaker: 
+      text: "H\u1EA1nh \u0111eo k\xEDnh l\u1EA1i. Tr\xF2ng b\xEAn ph\u1EA3i v\u1EABn
+        in m\u1ED9t d\u1EA5u tay."
+    - speaker: "H\u1EA1nh"
+      text: "Chuy\u1EC7n \u1EA5y c\xF4 ph\u1EA3i h\u1ECFi t\u1EEBng nh\xE0."
+    choices: []
+    branches: []
+    next: hub
+  - id: hl2_thieu0
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -1
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 \u0111\u1ECDc n\u1ED1t \u0111o\u1EA1n cu\u1ED1i \u0111i. C\xF3
+        ai b\u1ECB th\u01B0\u01A1ng kh\xF4ng?"
+    choices: []
+    branches: []
+    next: hub
+  - id: hl2_thieu1
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -1
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 bi\u1EBFt t\u1EEBng ng\u01B0\u1EDDi n\xE0y \u0111i \u0111\xE2u
+        m\xE0 b\u1EA3o c\xF3 li\xEAn quan \u0111\u1EBFn v\u1EE5 ch\xE1y?"
+    choices: []
+    branches: []
+    next: hub
+  - id: hl2_sai
+    effects:
+    - variable: trust_hanh
+      op: add
+      value: -1
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "C\xF4 \u0111ang h\u1ECFi v\u1EE5 ch\xE1y hay h\u1ECFi chuy\u1EC7n kh\xE1c?"
+    choices: []
+    branches: []
+    next: hub
+  - id: roi
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1, \u0111\u1EC3 em ki\u1EC3m tra l\u1EA1i \u0111\xE3."
+    choices: []
+    branches: []
+    next: 

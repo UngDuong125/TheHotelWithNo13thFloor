@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT30_v1_o13
+  m_EditorClassIdentifier: 
+  sceneId: HT30_v1_o13
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: 
+      text: "T\u1EEB ph\xEDa sau v\xE1ch, m\u1ED9t gi\u1ECDng ph\u1EE5 n\u1EEF l\u1EABn
+        v\xE0o ti\u1EBFng l\xEAn d\xE2y c\xF3t."
+    - speaker: "Thu H\xE0"
+      text: "Ch\xE2u \u01A1i..."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1."
+    - speaker: 
+      text: "Ch\xE2u \u0111\u01B0a tay l\xEAn che mi\u1EC7ng. Trong m\u1ED9t tho\xE1ng,
+        ti\u1EBFng th\u1EDF c\u1EE7a c\xF4 nghe nh\u1ECF nh\u01B0 c\u1EE7a m\u1ED9t
+        \u0111\u1EE9a tr\u1EBB."
+    choices: []
+    branches:
+    - variable: bao_follows
+      op: '!='
+      value: 0
+      next: bao
+    next: chon
+  - id: bao
+    effects: []
+    events: []
+    lines:
+    - speaker: "B\u1EA3o"
+      text: "Ch\xFA \u1EDF ngay \u0111\xE2y."
+    - speaker: 
+      text: "Ch\xE2u t\xECm c\u1ED5 tay \xE1o \xF4ng, n\u1EAFm m\u1ED9t l\xFAc r\u1ED3i
+        th\u1EA3 ra."
+    choices: []
+    branches: []
+    next: chon
+  - id: chon
+    effects: []
+    events: []
+    lines: []
+    choices:
+    - text: "B\u01B0\u1EDBc v\xE0o \xF4"
+      next: vao
+      conditions: []
+    - text: "T\u1EEB ch\u1ED1i, r\u1EDDi \u0111i"
+      next: roi
+      conditions: []
+    - text: "G\u1ECDi t\xEAn m\xECnh"
+      next: goi_ten
+      conditions:
+      - variable: truth_T5
+        op: ==
+        value: 1
+    branches: []
+    next: 
+  - id: vao
+    effects:
+    - variable: ch08
+      op: set
+      value: 1
+    events:
+    - cutscene_CS03
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Trong kho\u1EA3ng t\u1ED1i sau t\u1EA5m bi\u1EC3n, m\u1ED9t v\u1EC7t
+        s\xE1ng \u1EA5m hi\u1EC7n tr\xEAn n\u1EC1n g\u1EA1ch. Ch\xE2u c\xFAi \u0111\u1EA7u
+        b\u01B0\u1EDBc qua."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1... con v\xE0o \u0111\xE2y."
+    - speaker: 
+      text: "\u0110\xE8n pin l\u0103n kh\u1ECFi tay. V\u1EC7t s\xE1ng d\u1EEBng b\xEAn
+        ngo\xE0i \xF4, chi\u1EBFu ngang \u0111\xF4i gi\xE0y tr\u1ED1ng."
+    choices: []
+    branches: []
+    next: 
+  - id: roi
+    effects:
+    - variable: ch08
+      op: set
+      value: 2
+    events:
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Ch\xE2u \u0111\u1EE9ng d\u1EADy. C\xF4 v\u1EABn ph\u1EA3i v\u1ECBn tay
+        v\xE0o th\xE0nh b\xE0n m\u1EDBi \u0111\u1EE9ng v\u1EEFng."
+    - speaker: "Ch\xE2u"
+      text: "Con nghe r\u1ED3i."
+    - speaker: "Ch\xE2u"
+      text: "Nh\u01B0ng con c\xF2n ph\u1EA3i v\u1EC1."
+    - speaker: 
+      text: "C\xF4 quay \u0111\u1EA7u \u0111\xE8n v\u1EC1 l\u1ED1i ra. \xD4 cu\u1ED1i
+        v\u1EABn tr\u1ED1ng."
+    choices: []
+    branches: []
+    next: 
+  - id: goi_ten
+    effects:
+    - variable: ch08
+      op: set
+      value: 3
+    events:
+    - check_ending
+    lines:
+    - speaker: 
+      text: "Ch\xE2u th\xE1o d\xE2y chuy\u1EC1n. C\xF4 \u0111\u1EB7t I02 v\xE0o \xF4,
+        hai b\xE0n ch\xE2n v\u1EABn \u0111\u1EE9ng b\xEAn ngo\xE0i."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1."
+    - speaker: 
+      text: "L\u1EA7n n\xE0y Ch\xE2u kh\xF4ng \u0111\u01B0a tay l\xEAn che mi\u1EC7ng."
+    - speaker: "Ch\xE2u"
+      text: "Con l\xE0 Minh Ch\xE2u. Con g\xE1i m\u1EB9 H\xE0."
+    - speaker: "Ch\xE2u"
+      text: "N\u0103m nay con hai m\u01B0\u01A1i s\xE1u tu\u1ED5i r\u1ED3i, m\u1EB9
+        \u01A1i."
+    - speaker: 
+      text: "C\xF4 \u0111\u1EE3i. \u1EDE m\u1EB7t trong n\u1EAFp h\u1ED9p, m\u1ED9t
+        ch\u1EA5m s\xE1ng rung theo nh\u1ECBp th\u1EDF."
+    choices: []
+    branches: []
+    next: 

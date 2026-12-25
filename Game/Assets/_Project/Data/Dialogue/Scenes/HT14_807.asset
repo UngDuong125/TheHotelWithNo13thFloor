@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: HT14_807
+  m_EditorClassIdentifier: 
+  sceneId: HT14_807
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "Ch\xE2u"
+      text: "B\xE0 \u01A1i, c\xF3 g\xF3c \u1EA3nh k\u1EB9t \u1EDF ng\u0103n k\xE9o
+        c\u1EA1nh gi\u01B0\u1EDDng. Ch\xE1u l\u1EA5y ra xem \u0111\u01B0\u1EE3c kh\xF4ng?"
+    choices: []
+    branches:
+    - variable: trust_ngo
+      op: '>='
+      value: 2
+      next: cho
+    next: khong
+  - id: cho
+    effects:
+    - variable: item_I13
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: "B\xE0 Ng\xF4"
+      text: "K\xE9o h\u1EBFt ng\u0103n ra. \u1EA2nh n\u1EB1m l\u1ECDt sau l\u01B0ng
+        ng\u0103n \u1EA5y."
+    - speaker: 
+      text: "Ch\xE2u l\u1EA5y m\u1EA3nh \u1EA3nh ra b\u1EB1ng hai \u0111\u1EA7u ng\xF3n
+        tay."
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\u1EA7m \u1EDF m\xE9p th\xF4i c\xF4. Ch\u1ED7 m\u1EB7t ng\u01B0\u1EDDi
+        d\u1EC5 tr\xF3c l\u1EAFm."
+    choices: []
+    branches: []
+    next: 
+  - id: khong
+    effects: []
+    events: []
+    lines:
+    - speaker: "B\xE0 Ng\xF4"
+      text: "C\xF4 c\u1EE9 \u0111\u1EC3 nguy\xEAn \u0111\u1EA5y cho t\xF4i."
+    - speaker: "Ch\xE2u"
+      text: "D\u1EA1. Ch\xE1u xin ph\xE9p."
+    choices: []
+    branches: []
+    next: 

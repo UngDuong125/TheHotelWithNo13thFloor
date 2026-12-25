@@ -103,10 +103,14 @@
        "text": "Cửa khép lại. Tiếng tivi vẫn nhỏ như lúc Châu mới gõ cửa."
       }
      ],
-     "effects": [],
-     "events": [
-      "Hoàn thành Q2-1"
+     "effects": [
+      {
+       "variable": "q2_1_done",
+       "op": "set",
+       "value": 1
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -224,10 +228,14 @@
        "text": "Ừ. Vẫn giờ này nhé."
       }
      ],
-     "effects": [],
-     "events": [
-      "Hoàn thành Q2-1"
+     "effects": [
+      {
+       "variable": "q2_1_done",
+       "op": "set",
+       "value": 1
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -300,10 +308,14 @@
     {
      "id": "n2",
      "lines": [],
-     "effects": [],
-     "events": [
-      "Hoàn thành Q2-3"
+     "effects": [
+      {
+       "variable": "q2_3_done",
+       "op": "set",
+       "value": 1
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -526,10 +538,14 @@
     {
      "id": "n2",
      "lines": [],
-     "effects": [],
-     "events": [
-      "Hoàn thành Q2-3"
+     "effects": [
+      {
+       "variable": "q2_3_done",
+       "op": "set",
+       "value": 1
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -806,9 +822,7 @@
      "id": "n3",
      "lines": [],
      "effects": [],
-     "events": [
-      "Kết thúc HT09. Xem ghi chú P04 ở cuối cảnh."
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -841,6 +855,11 @@
       },
       {
        "variable": "item_I06",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "ch02",
        "op": "set",
        "value": 1
       }
@@ -888,6 +907,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 2
+      },
+      {
+       "variable": "ch02",
+       "op": "set",
+       "value": 2
       }
      ],
      "events": [],
@@ -915,7 +939,13 @@
        "text": "Ừ. Kéo cửa hé ra một chút cho đỡ lạnh."
       }
      ],
-     "effects": [],
+     "effects": [
+      {
+       "variable": "ch02",
+       "op": "set",
+       "value": 3
+      }
+     ],
      "events": [],
      "choices": [],
      "branches": [],
@@ -947,7 +977,7 @@
      ],
      "effects": [
       {
-       "variable": "has_C18",
+       "variable": "clue_C18",
        "op": "set",
        "value": 1
       }
@@ -974,9 +1004,7 @@
       }
      ],
      "effects": [],
-     "events": [
-      "Tạm dừng HT09. Chưa mở CH02. Có thể quay lại khi trust_tuan >= 2."
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1131,9 +1159,7 @@
      "id": "n3",
      "lines": [],
      "effects": [],
-     "events": [
-      "Kết thúc HT09. Xem ghi chú P04 ở cuối cảnh."
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1170,6 +1196,11 @@
       },
       {
        "variable": "item_I06",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "ch02",
        "op": "set",
        "value": 1
       }
@@ -1213,6 +1244,11 @@
        "variable": "trust_hanh",
        "op": "add",
        "value": 2
+      },
+      {
+       "variable": "ch02",
+       "op": "set",
+       "value": 2
       }
      ],
      "events": [],
@@ -1244,7 +1280,13 @@
        "text": "Ừ nhỉ."
       }
      ],
-     "effects": [],
+     "effects": [
+      {
+       "variable": "ch02",
+       "op": "set",
+       "value": 3
+      }
+     ],
      "events": [],
      "choices": [],
      "branches": [],
@@ -1288,7 +1330,7 @@
      ],
      "effects": [
       {
-       "variable": "has_C18",
+       "variable": "clue_C18",
        "op": "set",
        "value": 1
       }
@@ -1315,9 +1357,7 @@
       }
      ],
      "effects": [],
-     "events": [
-      "Tạm dừng HT09. Chưa mở CH02. Có thể quay lại khi trust_tuan >= 2."
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1388,9 +1428,7 @@
      "id": "n1",
      "lines": [],
      "effects": [],
-     "events": [
-      "Kết thúc phần thoại EV06"
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1559,9 +1597,7 @@
      "id": "n1",
      "lines": [],
      "effects": [],
-     "events": [
-      "Kết thúc phần thoại EV06"
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1699,9 +1735,7 @@
      "id": "n1",
      "lines": [],
      "effects": [],
-     "events": [
-      "Kết thúc HT10"
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -1727,19 +1761,17 @@
      "lines": [],
      "effects": [
       {
-       "variable": "has_M08",
+       "variable": "item_M08",
        "op": "set",
        "value": 1
       },
       {
-       "variable": "has_C06",
+       "variable": "clue_C06",
        "op": "set",
        "value": 1
       }
      ],
-     "events": [
-      "Mở thành công P03 · Nhận M08 — Còi và C06 — Nhật ký Khoa"
-     ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": "n1"
@@ -1894,13 +1926,13 @@
      ],
      "effects": [
       {
-       "variable": "ch03_pressed",
+       "variable": "ch03",
        "op": "set",
        "value": 1
       }
      ],
      "events": [
-      "Chuyển sang F13-A — Hành lang vô tận · P09"
+      "goto_F13_A"
      ],
      "choices": [],
      "branches": [],
@@ -1926,10 +1958,14 @@
        "text": "Không biết từ lúc nào, cô lại đứng nhón chân."
       }
      ],
-     "effects": [],
-     "events": [
-      "Kết thúc HT11. Tiếp tục ca 2."
+     "effects": [
+      {
+       "variable": "ch03",
+       "op": "set",
+       "value": 2
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""
@@ -2016,13 +2052,13 @@
      ],
      "effects": [
       {
-       "variable": "ch03_pressed",
+       "variable": "ch03",
        "op": "set",
        "value": 1
       }
      ],
      "events": [
-      "Chuyển sang F13-A — Hành lang vô tận · P09"
+      "goto_F13_A"
      ],
      "choices": [],
      "branches": [],
@@ -2048,10 +2084,14 @@
        "text": "Cô đọc lại một lần, thêm ngày giờ rồi lưu."
       }
      ],
-     "effects": [],
-     "events": [
-      "Kết thúc HT11. Tiếp tục ca 2."
+     "effects": [
+      {
+       "variable": "ch03",
+       "op": "set",
+       "value": 2
+      }
      ],
+     "events": [],
      "choices": [],
      "branches": [],
      "next": ""

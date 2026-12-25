@@ -21,14 +21,15 @@ MonoBehaviour:
     choices:
     - text: "M\u1EDF t\u1EE7"
       next: n2
+      conditions: []
     - text: "B\u1ECF qua t\u1EE7"
       next: n6
+      conditions: []
     branches: []
     next: 
   - id: n1
     effects: []
-    events:
-    - "K\u1EBFt th\xFAc HT10"
+    events: []
     lines: []
     choices: []
     branches: []
@@ -46,15 +47,13 @@ MonoBehaviour:
     next: n5
   - id: n3
     effects:
-    - variable: has_M08
+    - variable: item_M08
       op: set
       value: 1
-    - variable: has_C06
+    - variable: clue_C06
       op: set
       value: 1
-    events:
-    - "M\u1EDF th\xE0nh c\xF4ng P03 \xB7 Nh\u1EADn M08 \u2014 C\xF2i v\xE0 C06 \u2014
-      Nh\u1EADt k\xFD Khoa"
+    events: []
     lines: []
     choices: []
     branches: []
