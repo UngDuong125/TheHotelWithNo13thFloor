@@ -730,7 +730,12 @@ MonoBehaviour:
   clueContainer: {fileID: 3426273090471318627}
   clueButtonPrefab: {fileID: 6752267223964575507, guid: 479bcdb015b0f5c4588495120ee5d4bb, type: 3}
   detailText: {fileID: 916550440541994833}
-  truthTexts: []
+  truthTexts:
+  - {fileID: 5599927464015097126}
+  - {fileID: 8092144752080673830}
+  - {fileID: 1917363265596718080}
+  - {fileID: 7585372492206042357}
+  - {fileID: 6138773348634901308}
   linkButton: {fileID: 2505263170540463988}
   linkResultText: {fileID: 202240025710319131}
   normalColor: {r: 0.22745098, g: 0.21176471, b: 0.1882353, a: 1}
@@ -1253,7 +1258,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 893549993802102944}
   m_HandleRect: {fileID: 9024373323317490756}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2797,7 +2802,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2910296745859160112}
   m_HandleRect: {fileID: 4801558894939044615}
   m_Direction: 0
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
