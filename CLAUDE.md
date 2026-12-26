@@ -56,6 +56,8 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | Manh mối | `clue_C01` đến `clue_C22` | 1 khi có |
 | Sự thật | `truth_T1` đến `truth_T5` | 1 khi đã xác nhận |
 | Nhiệm vụ | `q<ca>_<số>_done`, ví dụ `q2_1_done` | 1 khi xong |
+| | `carry_q<ca>_<số>`, ví dụ `carry_q1_2` | Ca gần nhất mà việc chưa xong này được dồn sang |
+| | `late_<ca>` | 1 nếu ca đó hết giờ mà còn việc có dấu sao |
 | Câu đố | `p01_done` đến `p13_done` | 1 khi xong |
 | Lựa chọn | `ch01` đến `ch08` | Số thứ tự lựa chọn, 0 là chưa chọn |
 | Cờ | `asked_hanh_early`, `bribed`, `give_evidence`, `ngo_helped`, `sanity_zero_d` | 1 khi đúng |

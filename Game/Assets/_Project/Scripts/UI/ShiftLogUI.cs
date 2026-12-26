@@ -33,6 +33,7 @@ public class ShiftLogUI : MonoBehaviour
     [SerializeField] string doneMark = "✓";
     [SerializeField] string todoMark = "○";
     [SerializeField] string noNotesText = "Chưa có ghi chú.";
+    [SerializeField] string carriedTitle = "Việc còn lại từ ca trước";
 
     [Header("Ca 5, khi chỉ còn đường lên tầng 13")]
     [SerializeField] string onlyWayNote = "Chữ trong sổ nhòe hết, không đọc được nữa. Chỉ còn tiếng thang máy đang chờ.";
@@ -122,9 +123,16 @@ public class ShiftLogUI : MonoBehaviour
     {
         int night = CurrentNight;
         var sb = new StringBuilder().Append(night).Append('|');
-        foreach (ShiftQuest quest in data.QuestsOf(night))
+        foreach (ShiftQuest quest in ShownQuests(night))
             sb.Append(quest.IsDone ? 'x' : quest.IsLocked ? 'k' : '-');
         return sb.Append('|').Append(data.NotesOf(night).Count).Append(Floor13.IsOnlyWay ? "!" : "").ToString();
+    }
+
+    List<ShiftQuest> ShownQuests(int night)
+    {
+        List<ShiftQuest> shown = data.QuestsOf(night);
+        shown.AddRange(data.CarriedTo(night));
+        return shown;
     }
 
     void Refresh()
@@ -134,9 +142,17 @@ public class ShiftLogUI : MonoBehaviour
 
         doneQuests.Clear();
         var quests = new StringBuilder();
-        foreach (ShiftQuest quest in data.QuestsOf(shownNight))
+        bool carriedTitleShown = false;
+        foreach (ShiftQuest quest in ShownQuests(shownNight))
         {
-            string star = quest.required ? requiredMark + " " : "";
+            bool carried = quest.night < shownNight;
+            if (carried && !carriedTitleShown)
+            {
+                carriedTitleShown = true;
+                quests.AppendLine().AppendLine(carriedTitle);
+            }
+            // Việc dồn từ ca trước không chặn ký sổ nên không còn dấu sao.
+            string star = quest.required && !carried ? requiredMark + " " : "";
             if (quest.IsDone)
             {
                 doneQuests.Add(quest.id);
@@ -170,7 +186,7 @@ public class ShiftLogUI : MonoBehaviour
     string SmudgedQuests()
     {
         var smudged = new StringBuilder();
-        foreach (ShiftQuest quest in data.QuestsOf(shownNight))
+        foreach (ShiftQuest quest in ShownQuests(shownNight))
         {
             string letters = quest.title.Replace(" ", "");
             for (int i = 0; i < quest.title.Length; i++)
