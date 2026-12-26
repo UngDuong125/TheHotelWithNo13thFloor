@@ -63,6 +63,6 @@ public class Sanity : MonoBehaviour
 
         // Runs every frame once sanity is 0; SceneFader ignores calls after the first.
         if (current <= 0)
-            SceneFader.instance.FadeTo(sceneOnCollapse);
+            SceneFader.instance.FadeWithoutTime(sceneOnCollapse);
     }
 }

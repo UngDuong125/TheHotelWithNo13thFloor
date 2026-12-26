@@ -31,6 +31,8 @@ public class KeyBoardPuzzle : MonoBehaviour
     [SerializeField] TMP_Text hintText;
     [SerializeField] Button leaveButton;
     [SerializeField] int wrongPenaltyMinutes = 2;
+    [Tooltip("Số phút của ca khi giải xong.")]
+    [SerializeField] int solveMinutes = 10;
     [SerializeField] List<string> hints = new List<string>
     {
         "Đọc kỹ ghi chú của khách.",
@@ -93,7 +95,7 @@ public class KeyBoardPuzzle : MonoBehaviour
         }
         else if (gameEvent.StartsWith("Hoàn thành P01"))
         {
-            DialogueVariables.Set(Done, 1);
+            MarkSolved();
         }
     }
 
@@ -145,10 +147,18 @@ public class KeyBoardPuzzle : MonoBehaviour
         {
             Debug.LogWarning("P01 has no dialogue HT03_v" + variant + "_" + (right ? "dung" : "sai"));
             if (right)
-                DialogueVariables.Set(Done, 1);
+                MarkSolved();
             return;
         }
         runner.StartDialogue(outcome, "Hạnh");
+    }
+
+    void MarkSolved()
+    {
+        if (DialogueVariables.Get(Done) != 0)
+            return;
+        DialogueVariables.Set(Done, 1);
+        ShiftTime.Advance(solveMinutes, "P01");
     }
 
     DialogueScene FindOutcome(int variant, string result)
@@ -165,10 +175,15 @@ public class KeyBoardPuzzle : MonoBehaviour
     {
         int shown = DialogueVariables.Get("p01_hints");
         if (shown < hints.Count)
+        {
             DialogueVariables.Set("p01_hints", ++shown);
-
-        if (shown >= hints.Count)
-            DialogueVariables.Set("p01_hint3_used", 1);
+            // Chỉ tính lần đầu: bấm lại khi đã hết gợi ý chỉ để đọc lại.
+            if (shown == hints.Count)
+            {
+                DialogueVariables.Set("p01_hint3_used", 1);
+                ShiftTime.Advance(ShiftTime.LastHint, "gợi ý cấp 3 của P01");
+            }
+        }
         hintText.text = "Gợi ý " + shown + ": " + hints[shown - 1];
         RefreshHintLabel();
     }

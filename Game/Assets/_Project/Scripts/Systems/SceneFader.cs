@@ -12,7 +12,7 @@ public class SceneFader : MonoBehaviour
     [SerializeField] Image cover;
     [SerializeField] float fadeTime = 0.5f;
 
-    bool leaving;
+    public bool leaving { get; private set; }
 
     // The prefab keeps the cover clear so the Game and Scene views are not black while editing;
     // Awake runs before the first frame is drawn, so the scene still opens on black.
@@ -27,7 +27,17 @@ public class SceneFader : MonoBehaviour
         StartCoroutine(Fade(1, 0));
     }
 
+    // Cửa và thang máy dùng hàm này: sang phòng khác tốn 2 phút của ca.
     public void FadeTo(string sceneName)
+    {
+        if (leaving)
+            return;
+        ShiftTime.Advance(ShiftTime.RoomChange, "sang " + sceneName);
+        FadeWithoutTime(sceneName);
+    }
+
+    // Cho những lần đổi scene không phải Châu tự đi: vào ca mới, bị đẩy khỏi tầng 13.
+    public void FadeWithoutTime(string sceneName)
     {
         if (leaving)
             return;

@@ -30,8 +30,8 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         Vector2 raw = controls.Player.Move.ReadValue<Vector2>();
-        // Chau stands still while talking.
-        if (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+        // Chau stands still while talking, and does not turn on the spot behind an open window.
+        if (UIWindow.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             raw = Vector2.zero;
         var held = new Vector2(Digital(raw.x), Digital(raw.y));
 

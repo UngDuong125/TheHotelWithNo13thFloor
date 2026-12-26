@@ -37,6 +37,7 @@ public class DialogueRunner : MonoBehaviour
     {
         if (isRunning || dialogueScene == null || dialogueScene.nodes.Count == 0)
             return;
+        UIWindow.CloseCurrent();
         scene = dialogueScene;
         partner = partnerName;
         startedFrame = Time.frameCount;

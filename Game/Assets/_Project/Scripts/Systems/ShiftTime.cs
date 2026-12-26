@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 
 // Đồng hồ ca chạy theo hành động, không theo giây thật: chuyển phòng +2 phút, quan sát hoặc tìm kiếm +5,
-// xong một nhiệm vụ +10, giải đố +10 đến +20. Vì vậy khi đang hội thoại, mở túi đồ hay menu,
+// xong một nhiệm vụ +10, giải đố +10 đến +20, xem gợi ý cấp 3 +10. Vì vậy khi đang hội thoại, mở túi đồ hay menu,
 // đồng hồ tự đứng yên mà không cần kiểm tra gì thêm.
 // Giá trị nằm ở biến shift_minutes (0 là 22:00, 480 là 06:00), nên lưu game tự lưu được.
 public static class ShiftTime
@@ -13,6 +13,7 @@ public static class ShiftTime
     public const int RoomChange = 2;
     public const int Observe = 5;
     public const int QuestStep = 10;
+    public const int LastHint = 10;
 
     static readonly Regex QuestDone = new Regex(@"^q\d+_\d+_done$");
 
