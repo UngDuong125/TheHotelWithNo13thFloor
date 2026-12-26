@@ -11,12 +11,10 @@ public class ShiftManager : MonoBehaviour
 {
     public const int LastNight = 5;
 
+    static ShiftManager instance;
+
     [Tooltip("shift_log.json, để biết nhiệm vụ bắt buộc và tên từng ca.")]
     [SerializeField] TextAsset shiftLogFile;
-    [Tooltip("Scene mở đầu mỗi ca, ví dụ sảnh L01.")]
-    [SerializeField] string shiftStartScene = "L01";
-    [Tooltip("Dùng khi scene đầu ca chưa có trong Build Settings, để không kẹt ở màn hình đen.")]
-    [SerializeField] string fallbackScene = "L02";
     [SerializeField] int lateHanhPenalty = 1;
 
     [Header("Màn chuyển ca")]
@@ -34,6 +32,7 @@ public class ShiftManager : MonoBehaviour
 
     void Awake()
     {
+        instance = this;
         shiftLog = ShiftLogData.FromJson(shiftLogFile, this);
         continueButton.onClick.AddListener(StartNextShift);
         card.SetActive(false);
@@ -76,16 +75,22 @@ public class ShiftManager : MonoBehaviour
         NoticeUI.Show("Đã 06:00, hết ca. Hạnh nhắc: Việc chưa xong phải làm nốt ở ca sau.");
     }
 
-    // Không cắt ngang lúc đang nói chuyện, đọc sổ, giải đố, đổi phòng hay còn ở tầng 13.
-    static bool IsPlayerBusy()
+    // Đang ở giữa một việc chưa xong: nói chuyện, đổi phòng, giải đố. Tự lưu cũng phải chờ qua lúc này.
+    public static bool IsMidAction
     {
-        DialogueRunner runner = DialogueRunner.instance;
-        return (runner != null && (runner.isRunning || runner.changedThisFrame))
-            || (SceneFader.instance != null && SceneFader.instance.IsLeaving)
-            || Floor13Pause.IsWindowOpen
-            || Sanity.instance != null
-            || FindObjectOfType<PuzzleFrame>() != null;
+        get
+        {
+            DialogueRunner runner = DialogueRunner.instance;
+            return (runner != null && (runner.isRunning || runner.changedThisFrame))
+                || (SceneFader.instance != null && SceneFader.instance.IsLeaving)
+                || FindObjectOfType<PuzzleFrame>() != null;
+        }
     }
+
+    public static bool IsCardShown => instance != null && instance.card.activeSelf;
+
+    // Không cắt ngang cả lúc đang đọc sổ hay còn ở tầng 13.
+    static bool IsPlayerBusy() => IsMidAction || Floor13Pause.IsWindowOpen || Sanity.instance != null;
 
     int RequiredLeft()
     {
@@ -122,10 +127,11 @@ public class ShiftManager : MonoBehaviour
         shiftLog.CarryUnfinished(next - 1);
         DialogueVariables.Set("night", next);
         // Hết giờ có thể xảy ra ở bất kỳ tầng nào, còn ca mới luôn bắt đầu ở sảnh.
-        DialogueVariables.Set(RoomTravel.FloorVariable, 1);
+        DialogueVariables.Set(RoomTravel.FloorVariable, RoomTravel.LobbyFloor);
         DialogueVariables.Set(ShiftTime.Variable, 0);
         DialogueVariables.Set("f13_entered_tonight", 0);
-        // Lưu tự động khi hết ca sẽ gọi ở đây khi có hệ thống lưu game.
+        // Biến đã là của đầu ca mới, nên một lần lưu này tính cho cả kết ca lẫn đầu ca sau.
+        SaveSystem.Save(RoomTravel.Lobby);
         cardTitle.text = shiftLog.TitleOf(next);
         card.SetActive(true);
     }
@@ -134,9 +140,9 @@ public class ShiftManager : MonoBehaviour
     {
         if (SceneFader.instance == null)
         {
-            Debug.LogWarning("Không có SceneFader trong scene, không tải được " + shiftStartScene + ".", this);
+            Debug.LogWarning("Không có SceneFader trong scene, không tải được " + RoomTravel.Lobby + ".", this);
             return;
         }
-        SceneFader.instance.FadeTo(Application.CanStreamedLevelBeLoaded(shiftStartScene) ? shiftStartScene : fallbackScene);
+        SceneFader.instance.FadeTo(RoomTravel.Lobby);
     }
 }

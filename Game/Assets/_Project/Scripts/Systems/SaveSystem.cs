@@ -92,6 +92,7 @@ public static class SaveSystem
         return true;
     }
 
+    // Bản lưu cũ chỉ bị ghi đè khi đã vào tới phòng đầu tiên.
     public static void NewGame()
     {
         SceneFader fader = SceneFader.instance;
@@ -105,6 +106,7 @@ public static class SaveSystem
         DialogueVariables.Set("night", 1);
         DialogueVariables.Set(RoomTravel.FloorVariable, RoomTravel.LobbyFloor);
         loadedSanity = 0;
+        AutoSave.Request();
         fader.FadeTo(RoomTravel.Lobby);
     }
 
