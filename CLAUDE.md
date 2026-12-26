@@ -65,5 +65,6 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | | `flashlight_upgraded` | 1 khi ông Bảo đã đưa đèn pin tốt hơn |
 | | `altar_score` | Số di vật đặt đúng ở P13 |
 | Hotspot | `hs_<id>`, ví dụ `hs_L02_drawer` | 0 chưa thấy, 1 đã thấy, 2 đã dùng |
+| Cửa | `open_<phòng>`, ví dụ `open_L08` | 1 khi đã kéo chìa vào mở khóa |
 
 Thêm biến mới thì thêm vào bảng này trong cùng PR.
