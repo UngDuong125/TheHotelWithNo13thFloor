@@ -20,6 +20,9 @@ public static class ShiftTime
 
     public static bool IsOver => Minutes >= ShiftLength;
 
+    // Ca 5 đồng hồ đứng ở 00:13 cho tới hết game, vì lúc đó chỉ còn việc lên tầng 13.
+    static int LastMinute => Floor13.IsLastNight ? Floor13.WindowStart : ShiftLength;
+
     // reason chỉ để ghi log, giúp dò vì sao đồng hồ nhảy.
     public static void Advance(int minutes, string reason)
     {
@@ -28,7 +31,9 @@ public static class ShiftTime
             Debug.LogWarning("Đồng hồ ca chỉ cộng số phút dương, nhận " + minutes + " (" + reason + ").");
             return;
         }
-        DialogueVariables.Set(Variable, Mathf.Min(Minutes + minutes, ShiftLength));
+        if (Minutes >= LastMinute)
+            return;
+        DialogueVariables.Set(Variable, Mathf.Min(Minutes + minutes, LastMinute));
         Debug.Log("Đồng hồ ca +" + minutes + " phút (" + reason + "), giờ là " + Format(Minutes) + ".");
     }
 
