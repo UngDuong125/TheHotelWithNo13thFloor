@@ -10,6 +10,8 @@ using UnityEngine.UI;
 // Manh mối mới hoặc sự thật mới (kể cả do hội thoại đặt) đều hiện một dòng NoticeUI.
 public class ClueBoardUI : MonoBehaviour
 {
+    public static ClueBoardUI instance { get; private set; }
+
     [SerializeField] TextAsset dataFile;
 
     [Header("Nút trên HUD")]
@@ -43,6 +45,7 @@ public class ClueBoardUI : MonoBehaviour
 
     void Awake()
     {
+        instance = this;
         data = ClueBoardData.FromJson(dataFile, this);
         if (truthTexts.Count != data.truths.Count)
             Debug.LogWarning("Bảng manh mối có " + truthTexts.Count + " dòng sự thật, dữ liệu có " + data.truths.Count + ".", this);

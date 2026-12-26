@@ -48,6 +48,8 @@
  ],
  "notes": [
   { "night": 0, "text": "Việc có dấu sao phải xong trước 06:00." },
+  { "night": 0, "text": "Hết việc sớm thì nghỉ một lát ở quầy lễ tân, chỗ đèn bàn.",
+    "showWhen": [ { "variable": "shift_minutes", "op": "<", "value": 133 } ] },
   { "night": 0, "text": "Tuấn nói thang máy tự chạy lúc 00:13.",
     "showWhen": [ { "variable": "clue_C18", "op": "==", "value": 1 } ] },
   { "night": 2, "text": "Hạnh không đưa chìa vạn năng. Kho đồ có một chìa dự phòng.",

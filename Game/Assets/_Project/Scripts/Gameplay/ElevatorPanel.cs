@@ -10,15 +10,8 @@ public class ElevatorPanel : MonoBehaviour
     [SerializeField] float chimeToFade = 1f;
     [SerializeField] float shakeTime = 0.3f;
     [SerializeField] float shakeDistance = 4f;
-    [SerializeField] GameObject floor13Button;
-    [SerializeField] bool showFloor13 = true;
     bool travelling;
     bool shaking;
-
-    void Awake()
-    {
-        floor13Button.SetActive(showFloor13);
-    }
 
     public void Press(ElevatorButton button)
     {
@@ -58,7 +51,11 @@ public class ElevatorPanel : MonoBehaviour
         // Bấm đúng tầng đang đứng thì chỉ là bước ra lại, không tốn phút.
         int minutes = button.Floor == RoomTravel.Floor ? 0 : ShiftTime.RoomChange;
         if (RoomTravel.Go(button.TargetScene, button.Floor, minutes))
+        {
+            if (button.Floor == Floor13.Number)
+                Floor13.MarkEntered();
             yield break;
+        }
         button.SetLit(false);
         travelling = false;
     }

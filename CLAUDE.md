@@ -49,15 +49,20 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | | `floor` | Tầng đang đứng, 1 đến 13. Tầng hầm là -1 |
 | | `f13_enter_count` | Số lần đã vào tầng 13 |
 | | `f13_entered_tonight` | 1 nếu ca này đã vào |
+| | `f13_exit_minute` | Phút của ca khi rời tầng 13, tính lúc vừa vào |
+| | `f13_called` | Số của ca gần nhất đã báo "00:13, có tiếng thang máy" |
 | Tin tưởng | `trust_hanh`, `trust_bao`, `trust_tuan`, `trust_ngo` | 0 đến 10 |
 | Vật phẩm, di vật | `item_I01` đến `item_I18`, `item_M01` đến `item_M12` | 1 khi có |
 | Manh mối | `clue_C01` đến `clue_C22` | 1 khi có |
 | Sự thật | `truth_T1` đến `truth_T5` | 1 khi đã xác nhận |
 | Nhiệm vụ | `q<ca>_<số>_done`, ví dụ `q2_1_done` | 1 khi xong |
+| | `carry_q<ca>_<số>`, ví dụ `carry_q1_2` | Ca gần nhất mà việc chưa xong này được dồn sang |
+| | `late_<ca>` | 1 nếu ca đó hết giờ mà còn việc có dấu sao |
 | Câu đố | `p01_done` đến `p13_done` | 1 khi xong |
 | Lựa chọn | `ch01` đến `ch08` | Số thứ tự lựa chọn, 0 là chưa chọn |
 | Cờ | `asked_hanh_early`, `bribed`, `give_evidence`, `ngo_helped`, `sanity_zero_d` | 1 khi đúng |
 | | `thrown_out_<ca>` | 1 khi bị đẩy khỏi tầng 13 ở ca đó |
+| | `flashlight_upgraded` | 1 khi ông Bảo đã đưa đèn pin tốt hơn |
 | | `altar_score` | Số di vật đặt đúng ở P13 |
 | Hotspot | `hs_<id>`, ví dụ `hs_L02_drawer` | 0 chưa thấy, 1 đã thấy, 2 đã dùng |
 

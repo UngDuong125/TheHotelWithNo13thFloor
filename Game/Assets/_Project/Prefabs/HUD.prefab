@@ -5545,9 +5545,9 @@ MonoBehaviour:
   m_fontSize: 32
   m_fontSizeBase: 32
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -6011,6 +6011,29 @@ MonoBehaviour:
     - variable: p01_hints
       op: '>='
       value: 1
+    doneKey: 0
+  - id: rest
+    text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t."
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: shift_minutes
+      op: <
+      value: 133
+    - variable: q1_1_done
+      op: '>='
+      value: 1
+    - variable: q1_2_done
+      op: '>='
+      value: 1
+    - variable: q1_3_done
+      op: '>='
+      value: 1
+    doneWhen:
+    - variable: shift_minutes
+      op: '>='
+      value: 133
     doneKey: 0
   - id: end_shift
     text: "Xong vi\u1EC7c th\xEC k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u1EDF qu\u1EA7y"

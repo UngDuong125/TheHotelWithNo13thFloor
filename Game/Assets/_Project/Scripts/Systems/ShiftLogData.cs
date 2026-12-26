@@ -36,6 +36,17 @@ public class ShiftLogData
 
     public List<ShiftQuest> QuestsOf(int night) => quests.FindAll(q => q.night == night);
 
+    // Việc có dấu sao của các ca trước, lúc bắt đầu ca này vẫn chưa xong.
+    public List<ShiftQuest> CarriedTo(int night) =>
+        quests.FindAll(q => q.night < night && DialogueVariables.Get(q.CarryVariable) == night);
+
+    public void CarryUnfinished(int fromNight)
+    {
+        foreach (ShiftQuest quest in quests)
+            if (quest.required && quest.night <= fromNight && !quest.IsDone && !quest.IsLocked)
+                DialogueVariables.Set(quest.CarryVariable, fromNight + 1);
+    }
+
     // Ghi chú có night = 0 hiện ở mọi ca.
     public List<ShiftNote> NotesOf(int night) =>
         notes.FindAll(n => (n.night == 0 || n.night == night) && DialogueVariables.AllTrue(n.showWhen));
@@ -60,6 +71,8 @@ public class ShiftQuest
     public List<DialogueCondition> lockedWhen = new List<DialogueCondition>();
     public string lockedText;
 
+    // Q1-2 -> carry_q1_2, giá trị là ca gần nhất mà việc này được dồn sang.
+    public string CarryVariable => "carry_" + id.ToLowerInvariant().Replace('-', '_');
     public bool IsDone => doneWhen.Count > 0 && DialogueVariables.AllTrue(doneWhen);
     public bool IsLocked => lockedWhen.Count > 0 && DialogueVariables.AllTrue(lockedWhen);
 }
