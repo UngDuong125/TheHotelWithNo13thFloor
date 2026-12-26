@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,9 +15,17 @@ public class ElevatorButton : MonoBehaviour
     [SerializeField] Color onColor = new Color32(255, 214, 110, 255);
     [Tooltip("Scene this floor leads to. Leave empty for a floor the lift never reaches.")]
     [SerializeField] string targetScene;
+    [Tooltip("Tầng ghi vào biến floor khi tới nơi. Tầng hầm là -1.")]
+    [SerializeField] int floor;
+    [Tooltip("Chưa đúng thì nút chỉ rung và hiện câu báo khóa.")]
+    [SerializeField] List<DialogueCondition> openWhen = new List<DialogueCondition>();
+    [SerializeField] string lockedLine;
     [SerializeField] ElevatorPanel panel;
 
     public string TargetScene => targetScene;
+    public int Floor => floor;
+    public string LockedLine => lockedLine;
+    public bool IsLocked => string.IsNullOrEmpty(targetScene) || !DialogueVariables.AllTrue(openWhen);
 
     public void Press()
     {

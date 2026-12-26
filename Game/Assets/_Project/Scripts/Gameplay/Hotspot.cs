@@ -197,7 +197,7 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         pointer is ExtendedPointerEventData extended && extended.pointerType == UIPointerType.Touch;
 
     // Thông báo hiện lần lượt, nên bấm tiếp lúc này thì thông báo sau sẽ hiện trễ.
-    static bool IsBusy()
+    public static bool IsBusy()
     {
         DialogueRunner runner = DialogueRunner.instance;
         bool talking = runner != null && (runner.isRunning || runner.changedThisFrame);
