@@ -47,7 +47,7 @@ public class TutorialHints : MonoBehaviour
     {
         // Đang hội thoại thì nhường màn hình cho hộp thoại.
         bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
-        Step step = talking ? null : Current();
+        Step step = talking || GameSettings.HideTutorial ? null : Current();
         currentStep = step != null ? step.id : "";
         panel.SetActive(step != null);
         if (step == null)

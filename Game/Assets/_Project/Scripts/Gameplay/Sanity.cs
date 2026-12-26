@@ -77,7 +77,12 @@ public class Sanity : MonoBehaviour
         }
 
         Color color = spriteRenderer.color;
-        color.a = isInvincible && (int)(invincibleTimer / blinkInterval) % 2 == 0 ? 0.3f : 1f;
+        if (!isInvincible)
+            color.a = 1f;
+        else if (GameSettings.ReduceFlicker)
+            color.a = 0.6f;
+        else
+            color.a = (int)(invincibleTimer / blinkInterval) % 2 == 0 ? 0.3f : 1f;
         spriteRenderer.color = color;
     }
 

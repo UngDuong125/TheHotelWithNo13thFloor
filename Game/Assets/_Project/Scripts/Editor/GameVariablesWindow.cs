@@ -65,6 +65,8 @@ public class GameVariablesWindow : EditorWindow
                 SaveSystem.Load();
             if (GUILayout.Button("Xóa bản lưu"))
                 System.IO.File.Delete(SaveSystem.FilePath);
+            if (GUILayout.Button("Xóa cài đặt"))
+                PlayerPrefs.DeleteAll();
         }
 
         EditorGUILayout.Space();
