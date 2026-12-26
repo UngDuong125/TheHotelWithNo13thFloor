@@ -8,8 +8,11 @@ using UnityEngine.UI;
 // Sổ ca trên màn hình: nút trên HUD (hoặc phím J) mở bảng liệt kê nhiệm vụ của ca hiện tại và các ghi chú.
 // Người chơi tự chọn thứ tự làm, nên sổ chỉ liệt kê, không dẫn đường.
 // Khi có nhiệm vụ vừa xong hoặc ghi chú mới lúc sổ đang đóng, nút hiện dấu báo mới.
+// Ca 5 tới 00:13 thì chữ nhiệm vụ nhòe đi, chỉ còn ghi chú trỏ về thang máy.
 public class ShiftLogUI : MonoBehaviour
 {
+    public static ShiftLogUI instance { get; private set; }
+
     [SerializeField] TextAsset dataFile;
 
     [Header("Nút trên HUD")]
@@ -31,6 +34,11 @@ public class ShiftLogUI : MonoBehaviour
     [SerializeField] string todoMark = "○";
     [SerializeField] string noNotesText = "Chưa có ghi chú.";
 
+    [Header("Ca 5, khi chỉ còn đường lên tầng 13")]
+    [SerializeField] string onlyWayNote = "Chữ trong sổ nhòe hết, không đọc được nữa. Chỉ còn tiếng thang máy đang chờ.";
+    [Range(0, 1)] [SerializeField] float blurSoftness = 1f;
+    [Range(0, 1)] [SerializeField] float blurAlpha = 0.45f;
+
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] int shownNight;
     [SerializeField] List<string> doneQuests = new List<string>();
@@ -46,6 +54,7 @@ public class ShiftLogUI : MonoBehaviour
 
     void Awake()
     {
+        instance = this;
         data = ShiftLogData.FromJson(dataFile, this);
         openButton.onClick.AddListener(Toggle);
         closeButton.onClick.AddListener(Close);
@@ -115,7 +124,7 @@ public class ShiftLogUI : MonoBehaviour
         var sb = new StringBuilder().Append(night).Append('|');
         foreach (ShiftQuest quest in data.QuestsOf(night))
             sb.Append(quest.IsDone ? 'x' : quest.IsLocked ? 'k' : '-');
-        return sb.Append('|').Append(data.NotesOf(night).Count).ToString();
+        return sb.Append('|').Append(data.NotesOf(night).Count).Append(Floor13.IsOnlyWay ? "!" : "").ToString();
     }
 
     void Refresh()
@@ -143,7 +152,9 @@ public class ShiftLogUI : MonoBehaviour
                 quests.AppendLine(todoMark + " " + star + quest.id + " " + quest.title);
             }
         }
-        questText.text = quests.ToString();
+        bool onlyWay = Floor13.IsOnlyWay;
+        questText.text = onlyWay ? SmudgedQuests() : quests.ToString();
+        BlurQuests(onlyWay);
 
         List<ShiftNote> notes = data.NotesOf(shownNight);
         shownNotes = notes.Count;
@@ -151,5 +162,28 @@ public class ShiftLogUI : MonoBehaviour
         foreach (ShiftNote note in notes)
             noteLines.AppendLine("- " + note.text);
         noteText.text = notes.Count > 0 ? noteLines.ToString() : noNotesText;
+        if (onlyWay)
+            noteText.text = onlyWayNote;
+    }
+
+    // Shader chữ chỉ làm mờ được chút ít, vẫn đọc ra. Nên đảo lộn chữ cái trước rồi mới làm mờ.
+    string SmudgedQuests()
+    {
+        var smudged = new StringBuilder();
+        foreach (ShiftQuest quest in data.QuestsOf(shownNight))
+        {
+            string letters = quest.title.Replace(" ", "");
+            for (int i = 0; i < quest.title.Length; i++)
+                smudged.Append(quest.title[i] == ' ' ? ' ' : letters[(i * 7 + 3) % letters.Length]);
+            smudged.AppendLine();
+        }
+        return smudged.ToString();
+    }
+
+    // fontMaterial là bản sao riêng của dòng chữ này, nên chữ ở chỗ khác không bị nhòe theo.
+    void BlurQuests(bool blurred)
+    {
+        questText.fontMaterial.SetFloat(ShaderUtilities.ID_OutlineSoftness, blurred ? blurSoftness : 0);
+        questText.alpha = blurred ? blurAlpha : 1;
     }
 }
