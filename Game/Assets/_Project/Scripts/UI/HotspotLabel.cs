@@ -28,6 +28,7 @@ public class HotspotLabel : MonoBehaviour
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] Hotspot target;
     [SerializeField] bool byTouch;
+    [SerializeField] float extraGap;
 
     readonly List<RaycastResult> hits = new List<RaycastResult>();
     Canvas canvas;
@@ -47,13 +48,15 @@ public class HotspotLabel : MonoBehaviour
     public static bool IsShowing(Hotspot hotspot) => instance != null && instance.target == hotspot;
 
     // Trả về false khi scene chưa đặt HotspotUI, để hotspot vẫn bấm được.
-    public static bool Show(Hotspot hotspot, bool touch)
+    // extraGap: đẩy nhãn lên thêm, dùng khi đang kéo một món đồ ở đầu con trỏ.
+    public static bool Show(Hotspot hotspot, bool touch, float extraGap = 0)
     {
         if (instance == null)
         {
             Debug.LogWarning("Scene chưa có prefab HotspotUI nên không hiện được nhãn.", hotspot);
             return false;
         }
+        instance.extraGap = extraGap;
         instance.ShowOn(hotspot, touch);
         return true;
     }
@@ -104,7 +107,7 @@ public class HotspotLabel : MonoBehaviour
         panel.gameObject.SetActive(visible);
         if (visible)
             Place(byTouch ? TopOf((RectTransform)target.transform)
-                          : Pointer.current.position.ReadValue() + new Vector2(0, mouseGap * canvas.scaleFactor));
+                          : Pointer.current.position.ReadValue() + new Vector2(0, (mouseGap + extraGap) * canvas.scaleFactor));
     }
 
     // point là chỗ đặt giữa cạnh dưới của nhãn. Đẩy vào trong nếu sát mép màn hình.

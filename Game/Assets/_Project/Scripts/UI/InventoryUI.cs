@@ -15,6 +15,7 @@ public class InventoryUI : MonoBehaviour
     public static InventoryUI instance { get; private set; }
 
     [SerializeField] ItemDatabase database;
+    [SerializeField] ItemDrag itemDrag;
 
     [Header("Bag button")]
     [SerializeField] Button bagButton;
@@ -80,6 +81,13 @@ public class InventoryUI : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
+        // Đang kéo một món thì Esc chỉ bỏ kéo, chưa đóng túi.
+        if (itemDrag.IsDragging)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                itemDrag.Cancel();
+            return;
+        }
         if (keyboard.iKey.wasPressedThisFrame)
             Toggle();
         else if (keyboard.escapeKey.wasPressedThisFrame)
