@@ -15,6 +15,8 @@ public class ShiftManager : MonoBehaviour
     [SerializeField] TextAsset shiftLogFile;
     [Tooltip("Scene mở đầu mỗi ca, ví dụ sảnh L01.")]
     [SerializeField] string shiftStartScene = "L01";
+    [Tooltip("Dùng khi scene đầu ca chưa có trong Build Settings, để không kẹt ở màn hình đen.")]
+    [SerializeField] string fallbackScene = "L02";
     [SerializeField] int lateHanhPenalty = 1;
 
     [Header("Màn chuyển ca")]
@@ -97,6 +99,6 @@ public class ShiftManager : MonoBehaviour
             Debug.LogWarning("Không có SceneFader trong scene, không tải được " + shiftStartScene + ".", this);
             return;
         }
-        SceneFader.instance.FadeTo(shiftStartScene);
+        SceneFader.instance.FadeTo(Application.CanStreamedLevelBeLoaded(shiftStartScene) ? shiftStartScene : fallbackScene);
     }
 }
