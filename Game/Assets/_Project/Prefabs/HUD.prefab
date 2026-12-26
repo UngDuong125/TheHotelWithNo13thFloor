@@ -6012,6 +6012,29 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneKey: 0
+  - id: rest
+    text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t, ho\u1EB7c k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u0111\u1EC3 h\u1EBFt ca"
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: shift_minutes
+      op: <
+      value: 133
+    - variable: q1_1_done
+      op: '>='
+      value: 1
+    - variable: q1_2_done
+      op: '>='
+      value: 1
+    - variable: q1_3_done
+      op: '>='
+      value: 1
+    doneWhen:
+    - variable: shift_minutes
+      op: '>='
+      value: 133
+    doneKey: 0
   - id: end_shift
     text: "Xong vi\u1EC7c th\xEC k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u1EDF qu\u1EA7y"
     showWhen:
