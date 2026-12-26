@@ -93,7 +93,7 @@ public class ShiftLogUI : MonoBehaviour
     public void Open()
     {
         // Đang nói chuyện thì hộp thoại giữ màn hình, giống túi đồ.
-        if (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+        if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
         window.SetActive(true);
         if (newBadge != null)

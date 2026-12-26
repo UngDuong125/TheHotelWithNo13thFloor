@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// Bảng gỡ lỗi khi đang Play: nhảy ca, chỉnh giờ, đưa vật phẩm, đặt biến bất kỳ, lưu, tải. Mở ở menu Khách sạn > Bảng gỡ lỗi.
+// Bảng gỡ lỗi khi đang Play: nhảy ca, chỉnh giờ, đưa vật phẩm, đặt biến bất kỳ, lưu, tải, mở kết thúc. Mở ở menu Khách sạn > Bảng gỡ lỗi.
 public class GameVariablesWindow : EditorWindow
 {
     static readonly (string name, int minutes)[] Times =
@@ -65,9 +65,13 @@ public class GameVariablesWindow : EditorWindow
                 SaveSystem.Load();
             if (GUILayout.Button("Xóa bản lưu"))
                 System.IO.File.Delete(SaveSystem.FilePath);
-            if (GUILayout.Button("Xóa cài đặt"))
+            if (GUILayout.Button("Xóa cài đặt, kết thúc"))
                 PlayerPrefs.DeleteAll();
         }
+        using (new EditorGUILayout.HorizontalScope())
+            foreach (string ending in new[] { "E1", "E2", "E3", "E4", "E5" })
+                if (GUILayout.Button("Mở " + ending))
+                    EndingRecord.Unlock(ending);
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Đưa nhanh");

@@ -89,7 +89,7 @@ public class ShiftManager : MonoBehaviour
 
     public static bool IsCardShown => instance != null && instance.card.activeSelf;
 
-    // Không cắt ngang cả lúc đang đọc sổ hay còn ở tầng 13.
+    // Không cắt ngang cả lúc đang đọc sổ, tạm dừng hay còn ở tầng 13.
     static bool IsPlayerBusy() => IsMidAction || Floor13Pause.IsWindowOpen || Sanity.instance != null;
 
     int RequiredLeft()

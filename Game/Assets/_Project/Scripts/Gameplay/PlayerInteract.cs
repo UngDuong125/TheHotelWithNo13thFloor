@@ -34,7 +34,7 @@ public class PlayerInteract : MonoBehaviour
 
     void Update()
     {
-        if (!controls.Player.Interact.WasPressedThisFrame())
+        if (!controls.Player.Interact.WasPressedThisFrame() || PauseMenu.IsOpen)
             return;
 
         // The same key advances the dialogue; while one runs, or on the frame it ended, leave it alone.

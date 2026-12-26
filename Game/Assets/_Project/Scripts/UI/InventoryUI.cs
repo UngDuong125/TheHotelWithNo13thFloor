@@ -97,7 +97,7 @@ public class InventoryUI : MonoBehaviour
     public void Open()
     {
         // Not in the middle of a conversation: the dialogue owns the screen then.
-        if (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+        if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
         window.SetActive(true);
         newBadge.SetActive(false);

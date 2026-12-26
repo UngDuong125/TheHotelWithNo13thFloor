@@ -54,6 +54,9 @@ public class NoticeUI : MonoBehaviour
 
     void Update()
     {
+        // Bảng tạm dừng che mất thông báo, nên giữ lại chờ đóng bảng.
+        if (PauseMenu.IsOpen)
+            return;
         // Hộp thoại đang chạy thì giữ thông báo lại, tránh che lời thoại.
         bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
         if (timer > 0)
