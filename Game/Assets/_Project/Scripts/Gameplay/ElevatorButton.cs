@@ -32,6 +32,9 @@ public class ElevatorButton : MonoBehaviour
         panel.Press(this);
     }
 
+    // Nút 13: mỗi lần lên là một biến thể khác nhau.
+    public void SetTarget(string scene) => targetScene = scene;
+
     public void SetLit(bool lit)
     {
         image.sprite = lit ? onSprite : offSprite;
