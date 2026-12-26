@@ -5967,7 +5967,8 @@ MonoBehaviour:
   text: {fileID: 5590737308727930076}
   steps:
   - id: talk
-    text: "\u0110\u1EBFn g\u1EA7n H\u1EA1nh, nh\u1EA5n E \u0111\u1EC3 n\xF3i chuy\u1EC7n"
+    text: "\u0110\u1EBFn qu\u1EA7y l\u1EC5 t\xE2n, b\u1EA5m v\xE0o chu\xF4ng \u0111\u1EC3
+      n\xF3i chuy\u1EC7n v\u1EDBi H\u1EA1nh"
     showWhen: []
     doneWhen:
     - variable: q1_1_done
