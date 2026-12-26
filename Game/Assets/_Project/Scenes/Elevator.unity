@@ -170,6 +170,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6206539317849190735, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206539317849190735, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619419288684314124, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7619419288684314124, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7969352108207436090, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
       propertyPath: m_Name
       value: RoomUI
@@ -326,6 +342,7 @@ GameObject:
   - component: {fileID: 159696540}
   - component: {fileID: 159696539}
   - component: {fileID: 159696538}
+  - component: {fileID: 159696542}
   m_Layer: 0
   m_Name: Floor_9
   m_TagString: Untagged
@@ -473,6 +490,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159696536}
   m_CullTransparentMesh: 1
+--- !u!225 &159696542
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159696536}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &172053996
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,6 +733,7 @@ GameObject:
   - component: {fileID: 225045314}
   - component: {fileID: 225045313}
   - component: {fileID: 225045312}
+  - component: {fileID: 225045316}
   m_Layer: 0
   m_Name: Floor_1
   m_TagString: Untagged
@@ -848,6 +878,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225045310}
   m_CullTransparentMesh: 1
+--- !u!225 &225045316
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225045310}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &355983974
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,6 +983,7 @@ GameObject:
   - component: {fileID: 372962968}
   - component: {fileID: 372962967}
   - component: {fileID: 372962966}
+  - component: {fileID: 372962989}
   - component: {fileID: 372962972}
   m_Layer: 0
   m_Name: ElevatorPanel
@@ -1001,8 +1044,6 @@ MonoBehaviour:
   chimeToFade: 1
   shakeTime: 0.3
   shakeDistance: 4
-  floor13Button: {fileID: 1021153979}
-  showFloor13: 1
 --- !u!82 &372962967
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1176,6 +1217,38 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.6}
   m_EffectDistance: {x: 3, y: -3}
   m_UseGraphicAlpha: 1
+--- !u!114 &372962989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 372962964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 828cd2268607433299733788e8dff5ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1021153980}
+  buttonGroup: {fileID: 1021153999}
+  otherButtons:
+  - {fileID: 1646412914}
+  - {fileID: 1295903579}
+  - {fileID: 949263983}
+  - {fileID: 771433204}
+  - {fileID: 159696542}
+  - {fileID: 875052694}
+  - {fileID: 421632897}
+  - {fileID: 1739091566}
+  - {fileID: 1793785704}
+  - {fileID: 980613859}
+  - {fileID: 2013323006}
+  - {fileID: 374563738}
+  - {fileID: 225045316}
+  flickerAlpha: {x: 0.05, y: 0.45}
+  flickerSpeed: 6
+  state: 0
+  nextScene: 
 --- !u!1 &374563732
 GameObject:
   m_ObjectHideFlags: 0
@@ -1189,6 +1262,7 @@ GameObject:
   - component: {fileID: 374563736}
   - component: {fileID: 374563735}
   - component: {fileID: 374563734}
+  - component: {fileID: 374563738}
   m_Layer: 0
   m_Name: Floor_B1
   m_TagString: Untagged
@@ -1336,6 +1410,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 374563732}
   m_CullTransparentMesh: 1
+--- !u!225 &374563738
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374563732}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &421632891
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,6 +1435,7 @@ GameObject:
   - component: {fileID: 421632895}
   - component: {fileID: 421632894}
   - component: {fileID: 421632893}
+  - component: {fileID: 421632897}
   m_Layer: 0
   m_Name: Floor_7
   m_TagString: Untagged
@@ -1496,6 +1583,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 421632891}
   m_CullTransparentMesh: 1
+--- !u!225 &421632897
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421632891}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &506988503
 GameObject:
   m_ObjectHideFlags: 0
@@ -2366,6 +2465,7 @@ GameObject:
   - component: {fileID: 771433202}
   - component: {fileID: 771433201}
   - component: {fileID: 771433200}
+  - component: {fileID: 771433204}
   m_Layer: 0
   m_Name: Floor_8
   m_TagString: Untagged
@@ -2513,6 +2613,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771433198}
   m_CullTransparentMesh: 1
+--- !u!225 &771433204
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771433198}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &828765257
 GameObject:
   m_ObjectHideFlags: 0
@@ -2794,6 +2906,7 @@ GameObject:
   - component: {fileID: 875052692}
   - component: {fileID: 875052691}
   - component: {fileID: 875052690}
+  - component: {fileID: 875052694}
   m_Layer: 0
   m_Name: Floor_6
   m_TagString: Untagged
@@ -2941,6 +3054,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 875052688}
   m_CullTransparentMesh: 1
+--- !u!225 &875052694
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875052688}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &949263977
 GameObject:
   m_ObjectHideFlags: 0
@@ -2954,6 +3079,7 @@ GameObject:
   - component: {fileID: 949263981}
   - component: {fileID: 949263980}
   - component: {fileID: 949263979}
+  - component: {fileID: 949263983}
   m_Layer: 0
   m_Name: Floor_11
   m_TagString: Untagged
@@ -3101,6 +3227,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 949263977}
   m_CullTransparentMesh: 1
+--- !u!225 &949263983
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949263977}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &980613853
 GameObject:
   m_ObjectHideFlags: 0
@@ -3114,6 +3252,7 @@ GameObject:
   - component: {fileID: 980613857}
   - component: {fileID: 980613856}
   - component: {fileID: 980613855}
+  - component: {fileID: 980613859}
   m_Layer: 0
   m_Name: Floor_2
   m_TagString: Untagged
@@ -3258,6 +3397,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 980613853}
   m_CullTransparentMesh: 1
+--- !u!225 &980613859
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980613853}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1021153979
 GameObject:
   m_ObjectHideFlags: 0
@@ -3271,6 +3422,7 @@ GameObject:
   - component: {fileID: 1021153982}
   - component: {fileID: 1021153981}
   - component: {fileID: 1021153980}
+  - component: {fileID: 1021153999}
   m_Layer: 0
   m_Name: Floor_13
   m_TagString: Untagged
@@ -3296,7 +3448,7 @@ MonoBehaviour:
   label: {fileID: 182123598}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.36078432, b: 0.2509804, a: 1}
-  targetScene: F13_B
+  targetScene: 
   floor: 13
   openWhen: []
   lockedLine: 
@@ -3415,6 +3567,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1021153999
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021153979}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1039772715
 GameObject:
   m_ObjectHideFlags: 0
@@ -3830,6 +3994,7 @@ GameObject:
   - component: {fileID: 1295903577}
   - component: {fileID: 1295903576}
   - component: {fileID: 1295903575}
+  - component: {fileID: 1295903579}
   m_Layer: 0
   m_Name: Floor_10
   m_TagString: Untagged
@@ -3977,6 +4142,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1295903573}
   m_CullTransparentMesh: 1
+--- !u!225 &1295903579
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1295903573}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1646412908
 GameObject:
   m_ObjectHideFlags: 0
@@ -3990,6 +4167,7 @@ GameObject:
   - component: {fileID: 1646412912}
   - component: {fileID: 1646412911}
   - component: {fileID: 1646412910}
+  - component: {fileID: 1646412914}
   m_Layer: 0
   m_Name: Floor_12
   m_TagString: Untagged
@@ -4137,6 +4315,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1646412908}
   m_CullTransparentMesh: 1
+--- !u!225 &1646412914
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646412908}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1739091560
 GameObject:
   m_ObjectHideFlags: 0
@@ -4150,6 +4340,7 @@ GameObject:
   - component: {fileID: 1739091564}
   - component: {fileID: 1739091563}
   - component: {fileID: 1739091562}
+  - component: {fileID: 1739091566}
   m_Layer: 0
   m_Name: Floor_4
   m_TagString: Untagged
@@ -4297,6 +4488,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1739091560}
   m_CullTransparentMesh: 1
+--- !u!225 &1739091566
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739091560}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1757719776
 GameObject:
   m_ObjectHideFlags: 0
@@ -4444,6 +4647,7 @@ GameObject:
   - component: {fileID: 1793785702}
   - component: {fileID: 1793785701}
   - component: {fileID: 1793785700}
+  - component: {fileID: 1793785704}
   m_Layer: 0
   m_Name: Floor_5
   m_TagString: Untagged
@@ -4588,6 +4792,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1793785698}
   m_CullTransparentMesh: 1
+--- !u!225 &1793785704
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793785698}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1981667853
 GameObject:
   m_ObjectHideFlags: 0
@@ -4869,6 +5085,7 @@ GameObject:
   - component: {fileID: 2013323004}
   - component: {fileID: 2013323003}
   - component: {fileID: 2013323002}
+  - component: {fileID: 2013323006}
   m_Layer: 0
   m_Name: Floor_3
   m_TagString: Untagged
@@ -5013,6 +5230,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2013323000}
   m_CullTransparentMesh: 1
+--- !u!225 &2013323006
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013323000}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
