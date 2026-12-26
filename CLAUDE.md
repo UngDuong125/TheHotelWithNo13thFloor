@@ -60,6 +60,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | Lựa chọn | `ch01` đến `ch08` | Số thứ tự lựa chọn, 0 là chưa chọn |
 | Cờ | `asked_hanh_early`, `bribed`, `give_evidence`, `ngo_helped`, `sanity_zero_d` | 1 khi đúng |
 | | `thrown_out_<ca>` | 1 khi bị đẩy khỏi tầng 13 ở ca đó |
+| | `flashlight_upgraded` | 1 khi ông Bảo đã đưa đèn pin tốt hơn |
 | | `altar_score` | Số di vật đặt đúng ở P13 |
 | Hotspot | `hs_<id>`, ví dụ `hs_L02_drawer` | 0 chưa thấy, 1 đã thấy, 2 đã dùng |
 
