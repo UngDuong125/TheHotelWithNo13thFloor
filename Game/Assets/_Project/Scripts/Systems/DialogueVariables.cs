@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Trust points, items and flags that dialogue reads and writes. Booleans are 0 / 1.
-// Static so it survives scene loads. Saving the game can copy All and restore it with Set.
+// Static so it survives scene loads. Saving the game copies All and restores it with LoadAll.
 // Changed lets the UI react (trust popup, inventory) without the dialogue knowing about it.
 public static class DialogueVariables
 {
@@ -25,6 +25,14 @@ public static class DialogueVariables
 
     // New game: forget everything. Listeners stay subscribed; no Changed events are raised.
     public static void ResetAll() => values.Clear();
+
+    // Tải bản lưu. Không phát Changed: nếu phát, mỗi nhiệm vụ đã xong lại cộng 10 phút và mỗi món đồ lại báo vừa nhận.
+    public static void LoadAll(IReadOnlyList<string> names, IReadOnlyList<int> savedValues)
+    {
+        values.Clear();
+        for (int i = 0; i < names.Count; i++)
+            values[names[i]] = savedValues[i];
+    }
 
     // A variable never set yet is 0, except trust, which starts at the NPC's start value.
     public static int Get(string name)
