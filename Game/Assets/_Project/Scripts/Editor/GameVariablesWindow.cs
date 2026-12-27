@@ -15,6 +15,9 @@ public class GameVariablesWindow : EditorWindow
         ("Chìa kho đồ", "item_I04", 1), ("Chìa vạn năng", "item_I05", 1),
         ("Chìa tầng hầm", "item_I06", 1), ("Chìa sân thượng", "item_I07", 1),
         ("Tuấn tin 2", "trust_tuan", 2), ("Bảo tin 4", "trust_bao", 4),
+        ("Đồng hồ bỏ túi", "item_M02", 1), ("Đã lên tầng 13 một lần", "f13_enter_count", 1),
+        ("Nhạc hộp", "item_M01", 1), ("Đèn pin", "item_I03", 1),
+        ("Đèn pin tốt hơn", "flashlight_upgraded", 1), ("Máy ảnh (di vật)", "item_M04", 1),
     };
 
     string variable = "item_I04";
@@ -26,6 +29,14 @@ public class GameVariablesWindow : EditorWindow
     static void Open() => GetWindow<GameVariablesWindow>("Bảng gỡ lỗi");
 
     void OnInspectorUpdate() => Repaint();
+
+    // Ghi thẳng vào ô đang xem trên Inspector, để Sanity không phải mở thêm hàm chỉ dùng khi thử.
+    static void SetSanity(float amount)
+    {
+        var sanity = new SerializedObject(Sanity.instance);
+        sanity.FindProperty("currentSanity").floatValue = amount;
+        sanity.ApplyModifiedPropertiesWithoutUndo();
+    }
 
     void OnGUI()
     {
@@ -53,6 +64,16 @@ public class GameVariablesWindow : EditorWindow
                 foreach (var item in Shortcuts.Skip(i).Take(2))
                     if (GUILayout.Button(item.name))
                         DialogueVariables.Set(item.variable, item.value);
+
+        if (Sanity.instance != null)
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Tỉnh táo (đang ở tầng 13): " + Sanity.instance.current.ToString("0.0"));
+            using (new EditorGUILayout.HorizontalScope())
+                foreach (int amount in new[] { 100, 60, 40, 20, 5, 1 })
+                    if (GUILayout.Button(amount.ToString()))
+                        SetSanity(amount);
+        }
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Đặt biến bất kỳ");
