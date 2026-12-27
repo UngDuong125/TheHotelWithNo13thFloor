@@ -99,7 +99,7 @@ Chọn biến thể: nếu `night == 5` thì luôn là **D**; ngược lại `va
 | EV05 | Bóng người áo mưa ở cuối hành lang | Ca 1, 2, 4 | −5 Tỉnh táo nếu đang ở tầng 13; ngoài thì chỉ là hiệu ứng |
 | EV06 | CCTV hiện tầng không tồn tại | Ca 2+, phòng bảo vệ | Hé lộ T1, mở hội thoại với Bảo |
 | EV07 | Đồng hồ sảnh nhích từ 00:13 | Ca 3+ | Báo hiệu cửa sổ tầng 13 |
-| EV08 | Tuấn biến mất, bếp có mùi khói | Ca 3, nếu làm Q3-3 trước Q3-1 | Gặp bóng người ở hầm (−10 Tỉnh táo), nhặt M09 sớm |
+| EV08 | Tuấn biến mất, bếp có mùi khói | Ca 3, nếu làm Q3-3 trước Q3-1 | Gặp bóng người ở hầm, nhặt M09 sớm |
 | EV09 | Radio phòng bảo vệ phát tiếng ồn nhiễu rồi giọng Thu Hà | Ca 4, trước khi phát băng | Mở C11 gợi ý |
 | EV10 | Lửa hiện trên bảng thang máy | Ca 5 | Dẫn tới F13-D |
 

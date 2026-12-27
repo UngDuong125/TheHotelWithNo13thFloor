@@ -75,7 +75,6 @@ MonoBehaviour:
       op: set
       value: 1
     events:
-    - sanity_loss_10
     - puzzle_P07
     lines:
     - speaker: 
