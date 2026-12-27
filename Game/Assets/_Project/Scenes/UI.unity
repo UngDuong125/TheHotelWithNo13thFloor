@@ -343,7 +343,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: -150}
+  m_AnchoredPosition: {x: -200, y: -150}
   m_SizeDelta: {x: 260, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &727704156
@@ -1550,9 +1550,33 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5325189810283023504, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325189810283023504, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325189810283023504, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5325189810283023504, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6396197287657704767, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
       propertyPath: m_Name
       value: HUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634959570878583044, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634959570878583044, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9024373323317490756, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1560,6 +1584,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9024373323317490756, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196309844006564943, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196309844006564943, guid: 2838d5797450cfc4e82726f73300f38f, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
