@@ -20,4 +20,34 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/F13_B.unity
     guid: 6d04d84cb754a794ca3861ab934c620d
+  - enabled: 1
+    path: Assets/_Project/Scenes/L03.unity
+    guid: 3f25db62d2e3ea9478a2b38f86d5f321
+  - enabled: 1
+    path: Assets/_Project/Scenes/L05.unity
+    guid: c1383df4dad38b748a5c88ec5189cf71
+  - enabled: 1
+    path: Assets/_Project/Scenes/L08.unity
+    guid: 43c757f72cb4cc54bad90d7c17657886
+  - enabled: 1
+    path: Assets/_Project/Scenes/L10.unity
+    guid: d76e775113dc8ce4eb93eb8a9749b66e
+  - enabled: 1
+    path: Assets/_Project/Scenes/L11.unity
+    guid: c65354587bab5164d8f3afe403dcf973
+  - enabled: 1
+    path: Assets/_Project/Scenes/L12.unity
+    guid: 5c442d74747fcda44b10f88001614475
+  - enabled: 1
+    path: Assets/_Project/Scenes/L13.unity
+    guid: 2d7bc435fdd339a48bf1c3e0392d3b1d
+  - enabled: 1
+    path: Assets/_Project/Scenes/L14.unity
+    guid: 57aa279b0b5eda74b94a13436a7b6081
+  - enabled: 1
+    path: Assets/_Project/Scenes/L15.unity
+    guid: 3594a35bf2d33ec4fbcaa59f3bfe28a1
+  - enabled: 1
+    path: Assets/_Project/Scenes/Corridor.unity
+    guid: 5a96408ee3ba4e64ea6eef00ceb27d1f
   m_configObjects: {}

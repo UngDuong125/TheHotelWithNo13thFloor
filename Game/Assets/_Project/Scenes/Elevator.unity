@@ -122,6 +122,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &50269715
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4021085803759618401, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7969352108207436090, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+      propertyPath: m_Name
+      value: RoomUI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
 --- !u!1 &143773078
 GameObject:
   m_ObjectHideFlags: 0
@@ -314,7 +371,13 @@ MonoBehaviour:
   label: {fileID: 828765259}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 9
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &159696539
 MonoBehaviour:
@@ -687,6 +750,9 @@ MonoBehaviour:
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
   targetScene: L02
+  floor: 1
+  openWhen: []
+  lockedLine: 
   panel: {fileID: 372962966}
 --- !u!114 &225045313
 MonoBehaviour:
@@ -933,7 +999,8 @@ MonoBehaviour:
   chimeSound: {fileID: 8300000, guid: fd316fe922566fc4aa4f7a23abffb174, type: 3}
   travelTime: 2
   chimeToFade: 1
-  blinkTime: 0.6
+  shakeTime: 0.3
+  shakeDistance: 4
   floor13Button: {fileID: 1021153979}
   showFloor13: 1
 --- !u!82 &372962967
@@ -1167,7 +1234,13 @@ MonoBehaviour:
   label: {fileID: 843360188}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: L15
+  floor: -1
+  openWhen:
+  - variable: item_I06
+    op: '>='
+    value: 1
+  lockedLine: "C\u1EA7n ch\xECa kh\xF3a t\u1EA7ng h\u1EA7m."
   panel: {fileID: 372962966}
 --- !u!114 &374563735
 MonoBehaviour:
@@ -1321,7 +1394,13 @@ MonoBehaviour:
   label: {fileID: 1105266325}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 7
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &421632894
 MonoBehaviour:
@@ -1632,7 +1711,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2274,103 +2353,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1001 &758215304
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2154922752256441132, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_Name
-      value: SceneFader
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6171353310368738614, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d09dc7f19d69ff54c9abf5fe290560eb, type: 3}
 --- !u!1 &771433198
 GameObject:
   m_ObjectHideFlags: 0
@@ -2429,7 +2411,13 @@ MonoBehaviour:
   label: {fileID: 1091411644}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: L11
+  floor: 8
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &771433201
 MonoBehaviour:
@@ -2851,7 +2839,13 @@ MonoBehaviour:
   label: {fileID: 651742627}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 6
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &875052691
 MonoBehaviour:
@@ -3005,7 +2999,13 @@ MonoBehaviour:
   label: {fileID: 143773080}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: L12
+  floor: 11
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 4
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &949263980
 MonoBehaviour:
@@ -3159,7 +3159,10 @@ MonoBehaviour:
   label: {fileID: 2003961237}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: L05
+  floor: 2
+  openWhen: []
+  lockedLine: 
   panel: {fileID: 372962966}
 --- !u!114 &980613856
 MonoBehaviour:
@@ -3294,6 +3297,9 @@ MonoBehaviour:
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.36078432, b: 0.2509804, a: 1}
   targetScene: F13_B
+  floor: 13
+  openWhen: []
+  lockedLine: 
   panel: {fileID: 372962966}
 --- !u!114 &1021153981
 MonoBehaviour:
@@ -3869,7 +3875,13 @@ MonoBehaviour:
   label: {fileID: 1757719778}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 10
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &1295903576
 MonoBehaviour:
@@ -4023,7 +4035,13 @@ MonoBehaviour:
   label: {fileID: 1981667855}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 12
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 3
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &1646412911
 MonoBehaviour:
@@ -4177,7 +4195,13 @@ MonoBehaviour:
   label: {fileID: 1039772717}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 4
+  openWhen:
+  - variable: night
+    op: '>='
+    value: 2
+  lockedLine: "Ch\u01B0a \u0111\u01B0\u1EE3c giao tr\u1EF1c t\u1EA7ng n\xE0y."
   panel: {fileID: 372962966}
 --- !u!114 &1739091563
 MonoBehaviour:
@@ -4465,7 +4489,10 @@ MonoBehaviour:
   label: {fileID: 706197414}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: L10
+  floor: 5
+  openWhen: []
+  lockedLine: 
   panel: {fileID: 372962966}
 --- !u!114 &1793785701
 MonoBehaviour:
@@ -4887,7 +4914,10 @@ MonoBehaviour:
   label: {fileID: 699054544}
   offColor: {r: 0.92941177, g: 0.9019608, b: 0.8352941, a: 1}
   onColor: {r: 1, g: 0.8392157, b: 0.43137255, a: 1}
-  targetScene: 
+  targetScene: Corridor
+  floor: 3
+  openWhen: []
+  lockedLine: 
   panel: {fileID: 372962966}
 --- !u!114 &2013323003
 MonoBehaviour:
@@ -4989,7 +5019,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
-  - {fileID: 758215304}
   - {fileID: 172053998}
   - {fileID: 724087480}
   - {fileID: 355983977}
+  - {fileID: 50269715}

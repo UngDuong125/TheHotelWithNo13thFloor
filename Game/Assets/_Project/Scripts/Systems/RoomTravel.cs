@@ -1,0 +1,37 @@
+using UnityEngine;
+
+// Đi từ khu này sang khu khác của khách sạn: ghi tầng đang đứng, tính phút, mờ màn hình rồi tải scene.
+// Tầng nằm ở biến floor để lưu game lưu được, và để scene hành lang dùng chung biết mình là tầng mấy.
+public static class RoomTravel
+{
+    public const string FloorVariable = "floor";
+    // Không dùng 0 cho tầng hầm vì biến chưa đặt cũng là 0.
+    public const int Basement = -1;
+
+    public static int Floor => DialogueVariables.Get(FloorVariable);
+
+    // Trả về false khi không đi được, để thang máy mở lại các nút.
+    public static bool Go(string scene, int floor, int minutes)
+    {
+        SceneFader fader = SceneFader.instance;
+        if (fader == null)
+        {
+            Debug.LogWarning("Scene này chưa có SceneFader nên không sang được " + scene + ".");
+            return false;
+        }
+        // Đang mờ màn hình mà bấm tiếp thì không tính phút thêm lần nữa.
+        if (fader.IsLeaving)
+            return false;
+        if (!Application.CanStreamedLevelBeLoaded(scene))
+        {
+            Debug.LogWarning("Chưa có scene " + scene + " trong Build Settings.");
+            NoticeUI.Show("Khu này chưa mở.");
+            return false;
+        }
+        DialogueVariables.Set(FloorVariable, floor);
+        if (minutes > 0)
+            ShiftTime.Advance(minutes, "sang " + scene);
+        fader.FadeTo(scene);
+        return true;
+    }
+}

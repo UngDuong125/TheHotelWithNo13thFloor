@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // Nút Quan sát (hoặc phím Q): làm lộ các điểm bất thường chưa thấy trong phòng, tốn 5 phút của ca và phải chờ hồi.
 // Phòng không còn gì để lộ thì không tốn phút, để người chơi không bị phạt vì phòng đã tìm hết.
-// Scene không có hotspot nào (tầng 13 đi lại tự do) thì nút tự ẩn. Đang hội thoại cũng ẩn.
+// Scene không có hotspot lẫn nút rời phòng (tầng 13 đi lại tự do) thì nút tự ẩn. Đang hội thoại cũng ẩn.
 public class ObserveButton : MonoBehaviour
 {
     [SerializeField] CanvasGroup group;
@@ -21,7 +21,7 @@ public class ObserveButton : MonoBehaviour
     // Static để sang phòng ở scene khác vẫn phải chờ hết giờ hồi.
     static float readyAt;
 
-    readonly List<RaycastResult> hits = new List<RaycastResult>();
+    static readonly List<RaycastResult> hits = new List<RaycastResult>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => readyAt = 0;
@@ -34,7 +34,8 @@ public class ObserveButton : MonoBehaviour
     void Update()
     {
         bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
-        bool visible = Hotspot.InRoom.Count > 0 && !talking;
+        bool inRoom = Hotspot.InRoom.Count > 0 || RoomExitButton.instance != null;
+        bool visible = inRoom && !talking;
         group.alpha = visible ? 1 : 0;
         group.blocksRaycasts = visible;
 
@@ -43,12 +44,12 @@ public class ObserveButton : MonoBehaviour
         label.text = secondsLeft > 0 ? "Quan sát (" + Mathf.CeilToInt(secondsLeft) + ")" : "Quan sát (Q)";
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.qKey.wasPressedThisFrame && visible && button.interactable && !IsCovered())
+        if (keyboard != null && keyboard.qKey.wasPressedThisFrame && visible && button.interactable && !IsCovered(button))
             Observe();
     }
 
     // Sổ ca, túi đồ hay màn chuyển ca che nút thì chuột không bấm được, phím cũng phải vậy.
-    bool IsCovered()
+    public static bool IsCovered(Button button)
     {
         Vector2 center = button.transform.TransformPoint(((RectTransform)button.transform).rect.center);
         hits.Clear();

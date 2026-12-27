@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -20,6 +21,8 @@ public class NoticeUI : MonoBehaviour
     [SerializeField] TMP_Text text;
     [SerializeField] Button closeButton;
     [SerializeField] float showTime = 2.5f;
+    [Tooltip("Khoảng trống giữa chữ và khung, cộng cả hai bên.")]
+    [SerializeField] Vector2 padding = new Vector2(160, 40);
 
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] string current;
@@ -27,10 +30,14 @@ public class NoticeUI : MonoBehaviour
 
     readonly Queue<string> queue = new Queue<string>();
     float timer;
+    RectTransform box;
+    Vector2 minSize;
 
     void Awake()
     {
         instance = this;
+        box = (RectTransform)group.transform;
+        minSize = box.sizeDelta;
         closeButton.onClick.AddListener(Close);
         SetVisible(false);
     }
@@ -59,11 +66,22 @@ public class NoticeUI : MonoBehaviour
         else if (queue.Count > 0 && !talking)
         {
             current = queue.Dequeue();
-            text.text = current;
+            text.text = Regex.Replace(current, @"(?<=[.!?]) +", "\n");
+            FitBox();
             SetVisible(true);
             timer = showTime;
         }
         waiting = queue.Count;
+    }
+
+    // Mỗi câu một dòng: khung rộng ra theo câu dài nhất, chỉ xuống dòng giữa câu khi đã gần hết bề ngang màn hình.
+    void FitBox()
+    {
+        float maxWidth = ((RectTransform)box.parent).rect.width - padding.x;
+        Vector2 oneLine = text.GetPreferredValues(text.text, Mathf.Infinity, Mathf.Infinity);
+        float width = Mathf.Clamp(Mathf.Ceil(oneLine.x) + padding.x, minSize.x, maxWidth);
+        float height = text.GetPreferredValues(text.text, width - padding.x, Mathf.Infinity).y + padding.y;
+        box.sizeDelta = new Vector2(width, Mathf.Max(minSize.y, height));
     }
 
     void Close()

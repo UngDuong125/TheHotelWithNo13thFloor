@@ -46,6 +46,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 |---|---|---|
 | Tiến trình | `night` | Ca 1 đến 5 |
 | | `shift_minutes` | 0 là 22:00, 480 là 06:00 |
+| | `floor` | Tầng đang đứng, 1 đến 13. Tầng hầm là -1 |
 | | `f13_enter_count` | Số lần đã vào tầng 13 |
 | | `f13_entered_tonight` | 1 nếu ca này đã vào |
 | Tin tưởng | `trust_hanh`, `trust_bao`, `trust_tuan`, `trust_ngo` | 0 đến 10 |
