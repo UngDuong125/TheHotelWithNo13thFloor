@@ -107,7 +107,9 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         if (!glow.enabled)
             return;
         float left = state == Seen ? brightUntil - Time.time : 0;
-        float pulse = Mathf.Lerp(faintAlpha, brightAlpha, (Mathf.Sin(Time.time * 2.5f) + 1) / 2);
+        float pulse = GameSettings.ReduceFlicker
+            ? brightAlpha
+            : Mathf.Lerp(faintAlpha, brightAlpha, (Mathf.Sin(Time.time * 2.5f) + 1) / 2);
         Color color = glow.color;
         color.a = Mathf.Lerp(faintAlpha, pulse, left);
         glow.color = color;

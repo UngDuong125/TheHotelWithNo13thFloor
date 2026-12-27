@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Tỉnh táo trên tầng 13, từ 0 đến 100, mỗi lần lên bắt đầu lại từ 100. Giảm dần theo thời gian thật,
+// Tỉnh táo trên tầng 13, từ 0 đến 100, mỗi lần lên bắt đầu lại từ 100, trừ khi tải bản lưu. Giảm dần theo thời gian thật,
 // nhưng đứng yên khi đang hội thoại, hoặc khi mở túi đồ, sổ ca, bảng manh mối (Floor13Pause dừng cả tầng).
 // Giải câu đố thì vẫn giảm.
 // Về 0: bị đẩy về sảnh, mất thêm 60 phút so với tự ra, đồ đã nhặt vẫn giữ. Riêng tầng 13 thật ở ca 5 thì dẫn tới kết thúc E1.
@@ -9,9 +9,6 @@ public class Sanity : MonoBehaviour
     public static Sanity instance { get; private set; }
 
     const int CollapseMinutes = 60;
-    const int LobbyFloor = 1;
-    // Sảnh L01 chưa có trong bản dựng thì về tạm quầy lễ tân L02.
-    static readonly string[] LobbyScenes = { "L01", "L02" };
 
     [SerializeField] float maxSanity = 100f;
 
@@ -52,7 +49,8 @@ public class Sanity : MonoBehaviour
     void Awake()
     {
         instance = this;
-        currentSanity = maxSanity;
+        float loaded = SaveSystem.TakeLoadedSanity();
+        currentSanity = loaded > 0 ? loaded : maxSanity;
     }
 
     void Start()
@@ -79,7 +77,12 @@ public class Sanity : MonoBehaviour
         }
 
         Color color = spriteRenderer.color;
-        color.a = isInvincible && (int)(invincibleTimer / blinkInterval) % 2 == 0 ? 0.3f : 1f;
+        if (!isInvincible)
+            color.a = 1f;
+        else if (GameSettings.ReduceFlicker)
+            color.a = 0.6f;
+        else
+            color.a = (int)(invincibleTimer / blinkInterval) % 2 == 0 ? 0.3f : 1f;
         spriteRenderer.color = color;
     }
 
@@ -145,13 +148,6 @@ public class Sanity : MonoBehaviour
         // Chạy thẳng scene tầng 13 để thử thì night còn là 0.
         int night = Mathf.Max(1, DialogueVariables.Get("night"));
         DialogueVariables.Set("thrown_out_" + night, 1);
-        foreach (string lobby in LobbyScenes)
-        {
-            if (!Application.CanStreamedLevelBeLoaded(lobby))
-                continue;
-            RoomTravel.Go(lobby, LobbyFloor, Floor13.MinutesToExit + CollapseMinutes);
-            return;
-        }
-        Debug.LogWarning("Không có scene sảnh nào trong Build Settings để đưa Châu về.", this);
+        RoomTravel.Go(RoomTravel.Lobby, RoomTravel.LobbyFloor, Floor13.MinutesToExit + CollapseMinutes);
     }
 }

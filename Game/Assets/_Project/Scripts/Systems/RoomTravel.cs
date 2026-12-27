@@ -8,6 +8,13 @@ public static class RoomTravel
     // Không dùng 0 cho tầng hầm vì biến chưa đặt cũng là 0.
     public const int Basement = -1;
 
+    const string LobbyScene = "L01";
+    const string ReceptionScene = "L02";
+    public const int LobbyFloor = 1;
+
+    // Nơi mở đầu mỗi ca và nơi Châu bị đưa về từ tầng 13. Sảnh chưa có trong Build Settings thì dùng tạm quầy lễ tân.
+    public static string Lobby => Application.CanStreamedLevelBeLoaded(LobbyScene) ? LobbyScene : ReceptionScene;
+
     public static int Floor => DialogueVariables.Get(FloorVariable);
 
     // Trả về false khi không đi được, để thang máy mở lại các nút.

@@ -84,7 +84,7 @@ public class ClueBoardUI : MonoBehaviour
 
     public void Open()
     {
-        if (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+        if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
         window.SetActive(true);
         if (newBadge != null)

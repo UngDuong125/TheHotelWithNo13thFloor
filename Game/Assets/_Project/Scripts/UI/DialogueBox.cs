@@ -76,7 +76,7 @@ public class DialogueBox : MonoBehaviour
     void Update()
     {
         // The press that opened the dialogue, or the click on a choice, must not also skip the next line.
-        if (!runner.isRunning || runner.changedThisFrame || choiceFrame == Time.frameCount)
+        if (!runner.isRunning || runner.changedThisFrame || choiceFrame == Time.frameCount || PauseMenu.IsOpen)
             return;
 
         if (choicesVisible)

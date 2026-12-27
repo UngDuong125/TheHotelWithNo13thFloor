@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Boot is the first scene in the build; for now it only hands over to the first playable scene.
+// Boot is the first scene in the build; it only hands over to the main menu.
 public class LoadSceneOnStart : MonoBehaviour
 {
-    [SerializeField] string sceneName = "L02";
+    [SerializeField] string sceneName = "MainMenu";
 
     void Start()
     {

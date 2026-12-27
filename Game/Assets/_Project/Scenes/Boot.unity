@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be6c79cbc91ea334ebc588965ac057d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: L02
+  sceneName: MainMenu
 --- !u!4 &1352366661
 Transform:
   m_ObjectHideFlags: 0

@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class SanityOverlay : MonoBehaviour
 {
     static readonly int StrengthId = Shader.PropertyToID("_Strength");
+    static readonly int NoiseAmountId = Shader.PropertyToID("_NoiseAmount");
 
     [Tooltip("Tỉnh táo dưới mức này (0 đến 1) thì bắt đầu thấy hiệu ứng.")]
     [Range(0, 1)] [SerializeField] float startBelow = 0.6f;
@@ -18,6 +19,7 @@ public class SanityOverlay : MonoBehaviour
     RawImage image;
     Material material;
     float velocity;
+    float noiseAmount;
 
     void Awake()
     {
@@ -26,6 +28,7 @@ public class SanityOverlay : MonoBehaviour
         material = new Material(image.material);
         image.material = material;
         material.SetFloat(StrengthId, 0);
+        noiseAmount = material.GetFloat(NoiseAmountId);
     }
 
     void OnDestroy() => Destroy(material);
@@ -35,6 +38,8 @@ public class SanityOverlay : MonoBehaviour
         float target = Mathf.InverseLerp(startBelow, 0, Sanity.instance.Ratio);
         strength = Mathf.SmoothDamp(strength, target, ref velocity, smoothTime);
         material.SetFloat(StrengthId, strength);
+        // Giảm nhấp nháy thì bỏ nhiễu, chỉ còn viền tối.
+        material.SetFloat(NoiseAmountId, GameSettings.ReduceFlicker ? 0 : noiseAmount);
         image.enabled = strength > 0.001f;
     }
 }

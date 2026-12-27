@@ -47,8 +47,12 @@ public class Floor13Button : MonoBehaviour
         button.SetLit(true);
         Show(buttonGroup, ready
             ? 1
-            : Mathf.Lerp(flickerAlpha.x, flickerAlpha.y, Mathf.PerlinNoise(Time.time * flickerSpeed, 0)));
+            : FlickerAlpha());
     }
+
+    // Giảm nhấp nháy thì để mờ đều, vẫn khác với nút bấm được.
+    float FlickerAlpha() => Mathf.Lerp(flickerAlpha.x, flickerAlpha.y,
+        GameSettings.ReduceFlicker ? 0.5f : Mathf.PerlinNoise(Time.time * flickerSpeed, 0));
 
     static void Show(CanvasGroup group, float alpha)
     {
