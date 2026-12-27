@@ -2,19 +2,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Chuyển ca. Người chơi tự kết thúc ca bằng hotspot sổ chấm công ở quầy (On Click gọi EndShift),
-// chỉ khi đã xong mọi nhiệm vụ có dấu sao. Đồng hồ chạm 06:00 thì ca tự kết thúc, kể cả khi còn việc:
-// lúc đó Hạnh nhắc và trừ thiện cảm một lần (late_<ca>).
+// Chuyển ca. Xong mọi nhiệm vụ có dấu sao thì người chơi ký sổ chấm công ở quầy để hết ca sớm (On Click gọi EndShift).
+// Đồng hồ chạm 06:00 thì ca tự hết. Còn việc có dấu sao thì Hạnh trừ thiện cảm một lần (late_<ca>),
+// việc đó dồn sang ca sau, không chặn ký sổ và không bị trừ thêm lần nữa.
 // Khi hết ca: tăng night, đưa đồng hồ về 22:00, hiện màn tên ca mới rồi tải scene đầu ca.
 // Ca 5 không chuyển tiếp ở đây: kết thúc game đi qua sự kiện check_ending của HT30.
 public class ShiftManager : MonoBehaviour
 {
     public const int LastNight = 5;
 
+    static ShiftManager instance;
+
     [Tooltip("shift_log.json, để biết nhiệm vụ bắt buộc và tên từng ca.")]
     [SerializeField] TextAsset shiftLogFile;
-    [Tooltip("Scene mở đầu mỗi ca, ví dụ sảnh L01.")]
-    [SerializeField] string shiftStartScene = "L01";
     [SerializeField] int lateHanhPenalty = 1;
 
     [Header("Màn chuyển ca")]
@@ -28,9 +28,11 @@ public class ShiftManager : MonoBehaviour
     [SerializeField] int requiredLeft;
 
     ShiftLogData shiftLog;
+    bool timeUpShown;
 
     void Awake()
     {
+        instance = this;
         shiftLog = ShiftLogData.FromJson(shiftLogFile, this);
         continueButton.onClick.AddListener(StartNextShift);
         card.SetActive(false);
@@ -45,36 +47,50 @@ public class ShiftManager : MonoBehaviour
         clock = ShiftTime.Format(ShiftTime.Minutes);
         requiredLeft = RequiredLeft();
 
-        if (ShiftTime.IsOver && !IsBusy())
+        if (ShiftTime.IsOver && night < LastNight && !card.activeSelf && !IsPlayerBusy())
             TimeUp();
     }
 
-    // Đang nói chuyện thì chờ nói xong. Đang rời scene thì để ShiftManager của scene sau xử lý,
-    // nếu không màn chuyển ca sẽ mất theo scene này.
-    bool IsBusy()
-    {
-        DialogueRunner runner = DialogueRunner.instance;
-        bool talking = runner != null && (runner.isRunning || runner.changedThisFrame);
-        bool leaving = SceneFader.instance != null && SceneFader.instance.leaving;
-        return card.activeSelf || talking || leaving;
-    }
-
+    // Báo hết giờ trước, thông báo tắt rồi mới hiện màn chuyển ca.
     void TimeUp()
     {
-        string reminder = "";
+        if (timeUpShown)
+        {
+            if (!NoticeUI.IsShowing)
+                StartNight(night + 1);
+            return;
+        }
+        timeUpShown = true;
+        if (requiredLeft == 0)
+        {
+            NoticeUI.Show("Đã 06:00, hết ca.");
+            return;
+        }
         string lateVariable = "late_" + night;
-        if (requiredLeft > 0 && DialogueVariables.Get(lateVariable) == 0)
+        if (DialogueVariables.Get(lateVariable) == 0)
         {
             DialogueVariables.Set(lateVariable, 1);
             DialogueVariables.Set("trust_hanh", DialogueVariables.Get("trust_hanh") - lateHanhPenalty);
-            reminder = "Đã 06:00. Hạnh nhắc: việc có dấu sao vẫn chưa xong.";
         }
-
-        if (night < LastNight)
-            ShowNextShift(reminder);
-        else if (reminder != "")
-            NoticeUI.Show(reminder);
+        NoticeUI.Show("Đã 06:00, hết ca. Hạnh nhắc: Việc chưa xong phải làm nốt ở ca sau.");
     }
+
+    // Đang ở giữa một việc chưa xong: nói chuyện, đổi phòng, giải đố. Tự lưu cũng phải chờ qua lúc này.
+    public static bool IsMidAction
+    {
+        get
+        {
+            DialogueRunner runner = DialogueRunner.instance;
+            return (runner != null && (runner.isRunning || runner.changedThisFrame))
+                || (SceneFader.instance != null && SceneFader.instance.IsLeaving)
+                || FindObjectOfType<PuzzleFrame>() != null;
+        }
+    }
+
+    public static bool IsCardShown => instance != null && instance.card.activeSelf;
+
+    // Không cắt ngang cả lúc đang đọc sổ, tạm dừng hay còn ở tầng 13.
+    static bool IsPlayerBusy() => IsMidAction || Floor13Pause.IsWindowOpen || Sanity.instance != null;
 
     int RequiredLeft()
     {
@@ -88,33 +104,35 @@ public class ShiftManager : MonoBehaviour
     // Hotspot sổ chấm công.
     public void EndShift()
     {
-        if (IsBusy())
+        DialogueRunner runner = DialogueRunner.instance;
+        if (card.activeSelf || (runner != null && (runner.isRunning || runner.changedThisFrame)))
             return;
         if (RequiredLeft() > 0)
         {
             NoticeUI.Show("Còn việc có dấu sao chưa xong. Xem Sổ ca (J).");
             return;
         }
-        if (DialogueVariables.Get("night") >= LastNight)
+        int current = DialogueVariables.Get("night");
+        if (current >= LastNight)
         {
             Debug.LogWarning("Ca 5 kết thúc bằng việc xét kết thúc, không ký sổ hết ca.", this);
             return;
         }
 
-        ShowNextShift("");
+        StartNight(current + 1);
     }
 
-    // reminder hiện trên màn chuyển ca, vì màn này che mất NoticeUI.
-    void ShowNextShift(string reminder)
+    void StartNight(int next)
     {
-        UIWindow.CloseCurrent();
-        int next = DialogueVariables.Get("night") + 1;
+        shiftLog.CarryUnfinished(next - 1);
         DialogueVariables.Set("night", next);
+        // Hết giờ có thể xảy ra ở bất kỳ tầng nào, còn ca mới luôn bắt đầu ở sảnh.
+        DialogueVariables.Set(RoomTravel.FloorVariable, RoomTravel.LobbyFloor);
         DialogueVariables.Set(ShiftTime.Variable, 0);
         DialogueVariables.Set("f13_entered_tonight", 0);
-        // Lưu tự động khi hết ca sẽ gọi ở đây khi có hệ thống lưu game.
-        string title = shiftLog.TitleOf(next);
-        cardTitle.text = reminder == "" ? title : "<size=50%>" + reminder + "</size>\n" + title;
+        // Biến đã là của đầu ca mới, nên một lần lưu này tính cho cả kết ca lẫn đầu ca sau.
+        SaveSystem.Save(RoomTravel.Lobby);
+        cardTitle.text = shiftLog.TitleOf(next);
         card.SetActive(true);
     }
 
@@ -122,9 +140,9 @@ public class ShiftManager : MonoBehaviour
     {
         if (SceneFader.instance == null)
         {
-            Debug.LogWarning("Không có SceneFader trong scene, không tải được " + shiftStartScene + ".", this);
+            Debug.LogWarning("Không có SceneFader trong scene, không tải được " + RoomTravel.Lobby + ".", this);
             return;
         }
-        SceneFader.instance.FadeWithoutTime(shiftStartScene);
+        SceneFader.instance.FadeTo(RoomTravel.Lobby);
     }
 }

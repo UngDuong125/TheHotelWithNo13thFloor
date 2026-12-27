@@ -15,6 +15,7 @@ public class InventoryUI : MonoBehaviour
     public static InventoryUI instance { get; private set; }
 
     [SerializeField] ItemDatabase database;
+    [SerializeField] ItemDrag itemDrag;
 
     [Header("Bag button")]
     [SerializeField] Button bagButton;
@@ -84,6 +85,13 @@ public class InventoryUI : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
+        // Đang kéo một món thì Esc chỉ bỏ kéo, chưa đóng túi.
+        if (itemDrag.IsDragging)
+        {
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                itemDrag.Cancel();
+            return;
+        }
         if (keyboard.iKey.wasPressedThisFrame)
             Toggle();
         else if (keyboard.escapeKey.wasPressedThisFrame)
@@ -101,7 +109,7 @@ public class InventoryUI : MonoBehaviour
     public void Open()
     {
         // Not in the middle of a conversation: the dialogue owns the screen then.
-        if (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+        if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
         UIWindow.Opened(this, Close);
         window.SetActive(true);
@@ -113,6 +121,9 @@ public class InventoryUI : MonoBehaviour
 
     public void Close()
     {
+        // Mở sổ ca hay bảng manh mối lúc đang kéo thì túi bị đóng giữa chừng, ô đang kéo không còn nhận được lúc thả.
+        if (itemDrag.IsDragging)
+            itemDrag.Cancel();
         window.SetActive(false);
         UIWindow.Closed(this);
     }

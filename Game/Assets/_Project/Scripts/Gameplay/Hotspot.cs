@@ -31,6 +31,10 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     [SerializeField] List<DialogueCondition> useWhen = new List<DialogueCondition>();
     [TextArea] [SerializeField] string lockedLine;
 
+    [Header("Kéo vật từ túi vào")]
+    [Tooltip("Để trống: vật nào kéo vào cũng báo không dùng được. Cửa khóa: vật là chìa, Effects đặt open_<phòng> thành 1, Use When của cửa đọc biến đó.")]
+    [SerializeField] List<HotspotItemUse> itemUses = new List<HotspotItemUse>();
+
     [Header("Khi làm")]
     [Tooltip("Không bắt buộc. Mã vật nhận được, ví dụ I04. Túi đầy thì vật vẫn nằm lại.")]
     [SerializeField] string itemId;
@@ -82,6 +86,9 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
             Debug.LogWarning("Hotspot " + name + " cần id để nhớ đã thấy hay đã dùng.", this);
         if (useWhen.Count > 0 && string.IsNullOrEmpty(lockedLine))
             Debug.LogWarning("Hotspot " + name + " có thể bị khóa nhưng chưa có câu báo khóa.", this);
+        foreach (HotspotItemUse use in itemUses)
+            if (string.IsNullOrEmpty(use.itemId) || (use.when.Count > 0 && string.IsNullOrEmpty(use.notYetLine)))
+                Debug.LogWarning("Hotspot " + name + " có vật dùng được bị thiếu mã vật hoặc câu báo chưa tới lúc.", this);
     }
 
     void OnEnable()
@@ -107,7 +114,9 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         if (!glow.enabled)
             return;
         float left = state == Seen ? brightUntil - Time.time : 0;
-        float pulse = Mathf.Lerp(faintAlpha, brightAlpha, (Mathf.Sin(Time.time * 2.5f) + 1) / 2);
+        float pulse = GameSettings.ReduceFlicker
+            ? brightAlpha
+            : Mathf.Lerp(faintAlpha, brightAlpha, (Mathf.Sin(Time.time * 2.5f) + 1) / 2);
         Color color = glow.color;
         color.a = Mathf.Lerp(faintAlpha, pulse, left);
         glow.color = color;
@@ -175,7 +184,7 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
             return;
         if (!DialogueVariables.AllTrue(useWhen))
         {
-            NoticeUI.Show(lockedLine);
+            NoticeUI.Show(LockedLine());
             return;
         }
         if (!string.IsNullOrEmpty(itemId) && !Inventory.Add(itemId))
@@ -193,11 +202,41 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         onUse.Invoke();
     }
 
+    // Người chơi kéo một món từ túi thả vào đây. Trả về false khi món đó không dùng được ở chỗ này.
+    public bool UseItem(string item)
+    {
+        foreach (HotspotItemUse use in itemUses)
+        {
+            if (use.itemId != item)
+                continue;
+            if (use.IsReady)
+                use.Use();
+            else
+                NoticeUI.Show(use.notYetLine);
+            return true;
+        }
+        return false;
+    }
+
+    // Đã có đúng vật trong túi thì nhắc kéo vào, để người chơi không tưởng là còn thiếu đồ.
+    string LockedLine()
+    {
+        foreach (HotspotItemUse use in itemUses)
+        {
+            if (!Inventory.Has(use.itemId))
+                continue;
+            string hint = use.IsReady ? use.hintLine : use.notYetLine;
+            if (!string.IsNullOrEmpty(hint))
+                return hint;
+        }
+        return lockedLine;
+    }
+
     static bool IsTouch(PointerEventData pointer) =>
         pointer is ExtendedPointerEventData extended && extended.pointerType == UIPointerType.Touch;
 
     // Thông báo hiện lần lượt, nên bấm tiếp lúc này thì thông báo sau sẽ hiện trễ.
-    static bool IsBusy()
+    public static bool IsBusy()
     {
         DialogueRunner runner = DialogueRunner.instance;
         bool talking = runner != null && (runner.isRunning || runner.changedThisFrame);

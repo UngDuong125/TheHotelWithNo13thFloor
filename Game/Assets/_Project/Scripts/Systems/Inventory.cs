@@ -48,6 +48,24 @@ public static class Inventory
         WasReset?.Invoke();
     }
 
+    // Tải bản lưu. Gọi sau DialogueVariables.LoadAll, vì món nào đang có là do biến quyết định, danh sách chỉ giữ thứ tự.
+    public static void Restore(IReadOnlyList<string> savedOrder)
+    {
+        order.Clear();
+        foreach (string id in savedOrder)
+            if (Has(id) && !order.Contains(id))
+                order.Add(id);
+        foreach (KeyValuePair<string, int> entry in DialogueVariables.All)
+        {
+            if (entry.Value == 0 || !entry.Key.StartsWith(Prefix))
+                continue;
+            string id = entry.Key.Substring(Prefix.Length);
+            if (!order.Contains(id))
+                order.Add(id);
+        }
+        WasReset?.Invoke();
+    }
+
     public static bool IsKeepsake(string id) => id.StartsWith("M") || id == "I02";
 
     public static bool Has(string id) => DialogueVariables.Get(Prefix + id) != 0;
