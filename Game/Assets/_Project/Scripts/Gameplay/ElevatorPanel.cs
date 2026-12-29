@@ -48,6 +48,9 @@ public class ElevatorPanel : MonoBehaviour
         yield return new WaitForSeconds(travelTime);
         audioSource.PlayOneShot(chimeSound);
         yield return new WaitForSeconds(chimeToFade);
+        // Tuấn có thể bắt chuyện khi thang đang chạy: nghe xong mới mở cửa, kẻo đổi scene cắt ngang hội thoại.
+        while (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
+            yield return null;
         // Bấm đúng tầng đang đứng thì chỉ là bước ra lại, không tốn phút.
         int minutes = button.Floor == RoomTravel.Floor ? 0 : ShiftTime.RoomChange;
         if (RoomTravel.Go(button.TargetScene, button.Floor, minutes))

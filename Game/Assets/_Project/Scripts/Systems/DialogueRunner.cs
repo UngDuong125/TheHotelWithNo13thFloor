@@ -9,6 +9,7 @@ public class DialogueRunner : MonoBehaviour
     public static DialogueRunner instance { get; private set; }
 
     public bool isRunning => scene != null;
+    public DialogueScene current => scene;
 
     // Frame numbers of the last start and end. The key that opens or closes a dialogue must not
     // also advance it or open it again in the same frame (scripts run in no fixed order).

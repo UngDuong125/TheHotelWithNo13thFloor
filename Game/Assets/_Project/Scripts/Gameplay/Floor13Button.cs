@@ -11,6 +11,8 @@ public class Floor13Button : MonoBehaviour
     [Tooltip("Độ rõ thấp nhất và cao nhất khi nhấp nháy ở ca 1.")]
     [SerializeField] Vector2 flickerAlpha = new Vector2(0.05f, 0.45f);
     [SerializeField] float flickerSpeed = 6;
+    [Tooltip("Nút 13 nháy suốt hội thoại này dù chưa tới 00:13. HT04: Tuấn và Châu cùng thấy số 13 sáng lên.")]
+    [SerializeField] DialogueScene flickerDuring;
 
     [Header("Đang có (chỉ để xem khi Play)")]
     [SerializeField] Floor13.ButtonState state;
@@ -29,7 +31,7 @@ public class Floor13Button : MonoBehaviour
 
     void Apply()
     {
-        state = Floor13.State;
+        state = IsPlayingFlickerScene() ? Floor13.ButtonState.Flicker : Floor13.State;
         nextScene = Floor13.Scene;
 
         foreach (CanvasGroup other in otherButtons)
@@ -48,6 +50,12 @@ public class Floor13Button : MonoBehaviour
         Show(buttonGroup, ready
             ? 1
             : FlickerAlpha());
+    }
+
+    bool IsPlayingFlickerScene()
+    {
+        DialogueRunner runner = DialogueRunner.instance;
+        return flickerDuring != null && runner != null && runner.current == flickerDuring;
     }
 
     // Giảm nhấp nháy thì để mờ đều, vẫn khác với nút bấm được.
