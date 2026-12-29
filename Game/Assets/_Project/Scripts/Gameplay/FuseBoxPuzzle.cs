@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// P02, the fuse box on the fifth floor (Q1-2). Drag each of the three wires onto a socket.
+// P02, the fuse box on the fifth floor (Q1-2). Drag the end of each of the three wires onto a socket
+// (FuseWire stretches the wire from its fixed left end).
 // The lid diagram says Đỏ -> 1, Xanh -> 3, Vàng -> 2. When all three sockets are filled, a wrong
 // layout sends the wrong wires back (the box sparks); the right layout lights the corridor and plays
 // the second half of HT05, which holds EV05 (the raincoat figure) and finishes Q1-2.
@@ -15,8 +15,12 @@ using UnityEngine.UI;
 public class FuseBoxPuzzle : MonoBehaviour
 {
     [SerializeField] GameObject panel;
-    [SerializeField] List<RectTransform> wires = new List<RectTransform>();
+    [SerializeField] List<FuseWire> wires = new List<FuseWire>();
     [SerializeField] List<RectTransform> sockets = new List<RectTransform>();
+    [Tooltip("Thả đầu dây cách tâm ổ trong khoảng này thì dây cắm vào ổ.")]
+    [SerializeField] float socketReach = 90;
+    [Tooltip("Đầu tròn cắm cách mép trái ổ bao nhiêu, để không che số của ổ.")]
+    [SerializeField] float plugInset = 8;
     [Tooltip("Socket number (1-3) each wire belongs to, in wire order.")]
     [SerializeField] List<int> solution = new List<int> { 1, 3, 2 };
     [Tooltip("HT05_v1_b, HT05_v2_b...")]
@@ -40,7 +44,6 @@ public class FuseBoxPuzzle : MonoBehaviour
 
     DialogueRunner runner;
     bool openAfterDialogue;
-    Vector2[] homes;
     int[] placedOn;   // socket index per wire, -1 = at home
 
     public bool isOpen => panel != null && panel.activeSelf;
@@ -49,15 +52,11 @@ public class FuseBoxPuzzle : MonoBehaviour
 
     void Awake()
     {
-        homes = new Vector2[wires.Count];
         placedOn = new int[wires.Count];
         for (int i = 0; i < wires.Count; i++)
         {
-            homes[i] = wires[i].anchoredPosition;
             placedOn[i] = -1;
-            int index = i;
-            WireDrag drag = wires[i].gameObject.AddComponent<WireDrag>();
-            drag.Setup(this, index);
+            wires[i].Setup(this, i);
         }
         hintButton.onClick.AddListener(ShowNextHint);
         leaveButton.onClick.AddListener(Close);
@@ -126,13 +125,16 @@ public class FuseBoxPuzzle : MonoBehaviour
     void SendHome(int wire)
     {
         placedOn[wire] = -1;
-        wires[wire].anchoredPosition = homes[wire];
+        wires[wire].SendHome();
     }
 
-    // Called by WireDrag when a wire is let go at a screen position.
-    public void Drop(int wire, Vector2 screenPoint)
+    // FuseWire gọi khi bắt đầu kéo: dây đang cắm thì rời ổ.
+    public void Unplug(int wire) => placedOn[wire] = -1;
+
+    // FuseWire gọi khi thả, tip là chỗ thả tính theo góc trên trái của bảng.
+    public void Drop(int wire, Vector2 tip)
     {
-        int socket = SocketAt(wire, screenPoint);
+        int socket = SocketAt(tip);
         if (socket < 0)
         {
             SendHome(wire);
@@ -145,44 +147,27 @@ public class FuseBoxPuzzle : MonoBehaviour
                 SendHome(other);
 
         placedOn[wire] = socket;
-        // The wire's round end sits inside the socket.
-        RectTransform target = sockets[socket];
-        wires[wire].anchoredPosition = new Vector2(
-            target.anchoredPosition.x + 40 - wires[wire].sizeDelta.x,
-            target.anchoredPosition.y - (target.sizeDelta.y - wires[wire].sizeDelta.y) / 2);
+        wires[wire].StretchTo(sockets[socket].anchoredPosition + new Vector2(plugInset, -sockets[socket].sizeDelta.y / 2));
         messageText.text = "";
 
         CheckAll();
     }
 
-    // The socket the wire's round end is over, or else the one under the pointer. Judging by the pointer alone
-    // fails when the wire is grabbed by its middle and its end is dragged to the socket.
-    int SocketAt(int wire, Vector2 screenPoint)
+    int SocketAt(Vector2 tip)
     {
-        RectTransform rect = wires[wire];
-        Vector3 end = rect.TransformPoint(new Vector3(rect.sizeDelta.x - 30, -rect.sizeDelta.y / 2, 0));
-        Vector2 endScreen = RectTransformUtility.WorldToScreenPoint(null, end);
-
         int best = -1;
-        float bestDistance = float.MaxValue;
+        float bestDistance = socketReach;
         for (int i = 0; i < sockets.Count; i++)
         {
-            Vector2 center = RectTransformUtility.WorldToScreenPoint(null, sockets[i].TransformPoint(sockets[i].rect.center));
-            float reach = 90f * rect.lossyScale.x;   // a bit more than a socket's half height, in screen pixels
-            float distance = Vector2.Distance(endScreen, center);
-            if (distance <= reach && distance < bestDistance)
+            Vector2 center = sockets[i].anchoredPosition + new Vector2(sockets[i].sizeDelta.x, -sockets[i].sizeDelta.y) / 2;
+            float distance = Vector2.Distance(tip, center);
+            if (distance <= bestDistance)
             {
                 best = i;
                 bestDistance = distance;
             }
         }
-        if (best >= 0)
-            return best;
-
-        for (int i = 0; i < sockets.Count; i++)
-            if (RectTransformUtility.RectangleContainsScreenPoint(sockets[i], screenPoint, null))
-                return i;
-        return -1;
+        return best;
     }
 
     void CheckAll()
@@ -247,32 +232,5 @@ public class FuseBoxPuzzle : MonoBehaviour
     {
         int shown = Mathf.Min(DialogueVariables.Get("p02_hints"), hints.Count);
         hintLabel.text = shown >= hints.Count ? "Gợi ý (hết)" : "Gợi ý (" + shown + "/" + hints.Count + ")";
-    }
-
-    // Moves one wire with the pointer; the puzzle decides where it lands.
-    class WireDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
-    {
-        FuseBoxPuzzle puzzle;
-        int index;
-        RectTransform rect;
-        Canvas canvas;
-
-        public void Setup(FuseBoxPuzzle owner, int wireIndex)
-        {
-            puzzle = owner;
-            index = wireIndex;
-            rect = (RectTransform)transform;
-        }
-
-        public void OnBeginDrag(PointerEventData eventData)
-        {
-            canvas = GetComponentInParent<Canvas>();
-            puzzle.placedOn[index] = -1;
-            rect.SetAsLastSibling();
-        }
-
-        public void OnDrag(PointerEventData eventData) => rect.anchoredPosition += eventData.delta / canvas.scaleFactor;
-
-        public void OnEndDrag(PointerEventData eventData) => puzzle.Drop(index, eventData.position);
     }
 }

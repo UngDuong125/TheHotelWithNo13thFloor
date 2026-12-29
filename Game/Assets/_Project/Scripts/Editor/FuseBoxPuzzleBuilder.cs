@@ -51,9 +51,17 @@ public static class FuseBoxPuzzleBuilder
             sockets[i] = NewLayer("Socket_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_socket_" + (i + 1) + ".png", SocketPositions[i], SocketSize);
             sockets[i].GetComponent<Image>().raycastTarget = false;
         }
-        var wires = new RectTransform[3];
+        // The wire art has left and right sprite borders, so a sliced image stretches only the middle.
+        // The pivot is the middle of the left edge: the wire turns around its fixed end.
+        var wires = new FuseWire[3];
         for (int i = 0; i < 3; i++)
-            wires[i] = NewLayer("Wire_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_wire_" + (i + 1) + ".png", WirePositions[i], WireSize);
+        {
+            RectTransform wire = NewLayer("Wire_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_wire_" + (i + 1) + ".png", WirePositions[i], WireSize);
+            wire.pivot = new Vector2(0, 0.5f);
+            wire.anchoredPosition += Vector2.down * WireSize.y / 2;
+            wire.GetComponent<Image>().type = Image.Type.Sliced;
+            wires[i] = wire.gameObject.AddComponent<FuseWire>();
+        }
 
         TMP_Text message = NewText("Message", board.transform, 34, TextAlignmentOptions.Center);
         message.color = new Color32(232, 196, 122, 255);
@@ -69,8 +77,8 @@ public static class FuseBoxPuzzleBuilder
         so.FindProperty("hintLabel").objectReferenceValue = hintLabel;
         so.FindProperty("messageText").objectReferenceValue = message;
         so.FindProperty("leaveButton").objectReferenceValue = leaveButton;
-        SetRects(so.FindProperty("wires"), wires);
-        SetRects(so.FindProperty("sockets"), sockets);
+        SetList(so.FindProperty("wires"), wires);
+        SetList(so.FindProperty("sockets"), sockets);
         SerializedProperty outcomeList = so.FindProperty("outcomes");
         outcomeList.arraySize = OutcomeScenes.Length;
         for (int i = 0; i < OutcomeScenes.Length; i++)
@@ -89,11 +97,11 @@ public static class FuseBoxPuzzleBuilder
         return prefab;
     }
 
-    static void SetRects(SerializedProperty list, RectTransform[] rects)
+    static void SetList(SerializedProperty list, Component[] items)
     {
-        list.arraySize = rects.Length;
-        for (int i = 0; i < rects.Length; i++)
-            list.GetArrayElementAtIndex(i).objectReferenceValue = rects[i];
+        list.arraySize = items.Length;
+        for (int i = 0; i < items.Length; i++)
+            list.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
     }
 
     static RectTransform NewLayer(string name, Transform parent, string spritePath, Vector2 topLeft, Vector2 size)

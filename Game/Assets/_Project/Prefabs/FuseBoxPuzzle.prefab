@@ -402,13 +402,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 303128170197807234}
   wires:
-  - {fileID: 2168432879945204102}
-  - {fileID: 4234954703160546665}
-  - {fileID: 614680075002496177}
+  - {fileID: 2168432879945204201}
+  - {fileID: 4234954703160546701}
+  - {fileID: 614680075002496201}
   sockets:
   - {fileID: 3702282270925724884}
   - {fileID: 8836790376181076561}
   - {fileID: 7043900870292683226}
+  socketReach: 90
+  plugInset: 8
   solution: 010000000300000002000000
   outcomes:
   - {fileID: 11400000, guid: a44954852730ec6449c60986ad1347d3, type: 2}
@@ -643,6 +645,7 @@ GameObject:
   - component: {fileID: 4234954703160546665}
   - component: {fileID: 3206285061543119140}
   - component: {fileID: 837182691359941503}
+  - component: {fileID: 4234954703160546701}
   m_Layer: 0
   m_Name: Wire_2
   m_TagString: Untagged
@@ -666,9 +669,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 402, y: -562}
+  m_AnchoredPosition: {x: 402, y: -596}
   m_SizeDelta: {x: 290, y: 68}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3206285061543119140
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -698,7 +701,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: f51b81c0bb97acb4b807eac52e9843ac, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -707,6 +710,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4234954703160546701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3259508810023260807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a692449db0fc495ba8517d7e3049b5e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startInset: 18
+  tipInset: 32
+  minLength: 60
 --- !u!1 &3903540443300357329
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,6 +736,7 @@ GameObject:
   - component: {fileID: 614680075002496177}
   - component: {fileID: 6213088593958160978}
   - component: {fileID: 6817151218544089284}
+  - component: {fileID: 614680075002496201}
   m_Layer: 0
   m_Name: Wire_3
   m_TagString: Untagged
@@ -741,9 +760,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 402, y: -734}
+  m_AnchoredPosition: {x: 402, y: -768}
   m_SizeDelta: {x: 290, y: 68}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &6213088593958160978
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -773,7 +792,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 2affc4c7577d9024381289d05a5ebd0c, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -782,6 +801,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &614680075002496201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3903540443300357329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a692449db0fc495ba8517d7e3049b5e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startInset: 18
+  tipInset: 32
+  minLength: 60
 --- !u!1 &5473514371979411947
 GameObject:
   m_ObjectHideFlags: 0
@@ -1207,6 +1241,7 @@ GameObject:
   - component: {fileID: 2168432879945204102}
   - component: {fileID: 4161187565190749595}
   - component: {fileID: 779532410602025269}
+  - component: {fileID: 2168432879945204201}
   m_Layer: 0
   m_Name: Wire_1
   m_TagString: Untagged
@@ -1230,9 +1265,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 402, y: -390}
+  m_AnchoredPosition: {x: 402, y: -424}
   m_SizeDelta: {x: 290, y: 68}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4161187565190749595
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1262,7 +1297,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: ed1dfa8e26bc7b54f8ca4b8bce37879d, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1271,6 +1306,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2168432879945204201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7858650514592920436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a692449db0fc495ba8517d7e3049b5e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startInset: 18
+  tipInset: 32
+  minLength: 60
 --- !u!1 &7961211958913032042
 GameObject:
   m_ObjectHideFlags: 0
