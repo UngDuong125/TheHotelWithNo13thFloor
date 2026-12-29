@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/UI.unity
     guid: 4e2e9acba4eb7b845a3345b2e0d9b5dd
   - enabled: 1
+    path: Assets/_Project/Scenes/L01.unity
+    guid: b8b6c0ebd370701499a1ba45c0ff2111
+  - enabled: 1
     path: Assets/_Project/Scenes/L02.unity
     guid: 81e832071082e2a40bdabd3ec7f0effd
   - enabled: 1
