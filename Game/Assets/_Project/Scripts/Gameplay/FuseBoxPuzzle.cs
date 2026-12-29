@@ -11,10 +11,12 @@ using UnityEngine.UI;
 // layout sends the wrong wires back (the box sparks); the right layout lights the corridor and plays
 // the second half of HT05, which holds EV05 (the raincoat figure) and finishes Q1-2.
 // Driven by dialogue events like KeyBoardPuzzle: "Mở P02 ... ht05_vN_b" opens the box after HT05's first half.
-// Variables written: p02_started, p02_done, p02_fails, p02_hints (0-3), p02_hint3_used.
+// Hints, the skip button, p02_done, p02_fails and the solve minutes belong to the PuzzleFrame on the panel.
+// Variables written here: p02_started, p02_variant.
 public class FuseBoxPuzzle : MonoBehaviour
 {
     [SerializeField] GameObject panel;
+    [SerializeField] PuzzleFrame frame;
     [SerializeField] List<FuseWire> wires = new List<FuseWire>();
     [SerializeField] List<RectTransform> sockets = new List<RectTransform>();
     [Tooltip("Thả đầu dây cách tâm ổ trong khoảng này thì dây cắm vào ổ.")]
@@ -25,18 +27,8 @@ public class FuseBoxPuzzle : MonoBehaviour
     [SerializeField] List<int> solution = new List<int> { 1, 3, 2 };
     [Tooltip("HT05_v1_b, HT05_v2_b...")]
     [SerializeField] List<DialogueScene> outcomes = new List<DialogueScene>();
-    [SerializeField] Button hintButton;
-    [SerializeField] TMP_Text hintLabel;
     [SerializeField] TMP_Text messageText;
     [SerializeField] Button leaveButton;
-    [Tooltip("Số phút của ca khi giải xong.")]
-    [SerializeField] int solveMinutes = 10;
-    [SerializeField] List<string> hints = new List<string>
-    {
-        "Xem mặt trong nắp hộp.",
-        "Mỗi dây có một màu, mỗi ổ có một số. Đối chiếu màu với số trên sơ đồ.",
-        "Kéo dây Đỏ vào ổ 1, dây Xanh vào ổ 3, dây Vàng vào ổ 2.",
-    };
 
     public const string Started = "p02_started";
     public const string Done = "p02_done";
@@ -58,7 +50,6 @@ public class FuseBoxPuzzle : MonoBehaviour
             placedOn[i] = -1;
             wires[i].Setup(this, i);
         }
-        hintButton.onClick.AddListener(ShowNextHint);
         leaveButton.onClick.AddListener(Close);
         panel.SetActive(false);
     }
@@ -104,7 +95,6 @@ public class FuseBoxPuzzle : MonoBehaviour
             return;
         ResetWires();
         messageText.text = "";
-        RefreshHintLabel();
         panel.SetActive(true);
     }
 
@@ -183,21 +173,21 @@ public class FuseBoxPuzzle : MonoBehaviour
 
         if (allRight)
         {
-            Solved();
+            frame.MarkSolved();
+            GiveReward();
             return;
         }
 
-        DialogueVariables.Apply(new DialogueEffect { variable = "p02_fails", op = "add", value = 1 });
+        frame.RegisterFail();
         messageText.text = "Tách! Có dây nối sai ổ. Các dây sai bật ra.";
         for (int i = 0; i < wires.Count; i++)
             if (placedOn[i] != solution[i] - 1)
                 SendHome(i);
     }
 
-    void Solved()
+    // On Skipped của PuzzleFrame cũng gọi hàm này: nửa sau của HT05 mới là chỗ xong Q1-2, nên bỏ qua vẫn phải nghe.
+    public void GiveReward()
     {
-        DialogueVariables.Set(Done, 1);
-        ShiftTime.Advance(solveMinutes, "P02");
         Close();
         int variant = Mathf.Max(1, DialogueVariables.Get(VariantVariable));
         string id = "HT05_v" + variant + "_b";
@@ -207,30 +197,6 @@ public class FuseBoxPuzzle : MonoBehaviour
                 runner.StartDialogue(scene);
                 return;
             }
-        Debug.LogWarning("P02 has no dialogue " + id);
-    }
-
-    // Three levels: where to look, what kind of clue, how to do it. Level 3 is flagged for the statistics.
-    void ShowNextHint()
-    {
-        int shown = DialogueVariables.Get("p02_hints");
-        if (shown < hints.Count)
-        {
-            DialogueVariables.Set("p02_hints", ++shown);
-            // Chỉ tính lần đầu: bấm lại khi đã hết gợi ý chỉ để đọc lại.
-            if (shown == hints.Count)
-            {
-                DialogueVariables.Set("p02_hint3_used", 1);
-                ShiftTime.Advance(ShiftTime.LastHint, "gợi ý cấp 3 của P02");
-            }
-        }
-        messageText.text = "Gợi ý " + shown + ": " + hints[shown - 1];
-        RefreshHintLabel();
-    }
-
-    void RefreshHintLabel()
-    {
-        int shown = Mathf.Min(DialogueVariables.Get("p02_hints"), hints.Count);
-        hintLabel.text = shown >= hints.Count ? "Gợi ý (hết)" : "Gợi ý (" + shown + "/" + hints.Count + ")";
+        Debug.LogWarning("P02 has no dialogue " + id, this);
     }
 }
