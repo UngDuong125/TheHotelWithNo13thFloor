@@ -10,6 +10,7 @@ using UnityEngine.UI;
 // Cảm ứng: không rê được nên chạm lần đầu hiện nhãn, chạm nhãn hoặc chạm lại vật thì làm.
 // Điểm bất thường (needsObserve) phải bấm nút Quan sát mới lộ ra, trước đó rê hay bấm đều không có gì,
 // để người chơi không thể rê chuột khắp phòng tìm hết mà không tốn phút nào.
+// Vật vẽ rõ trong ảnh thì đặt thêm Unseen Line: bấm được, nhưng chỉ nhắc phải Quan sát.
 // Trạng thái lưu ở biến hs_<id>: 0 chưa thấy, 1 đã thấy, 2 đã dùng.
 [RequireComponent(typeof(Image))]
 public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
@@ -25,6 +26,8 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     [Header("Điều kiện")]
     [Tooltip("Điểm bất thường: phải bấm Quan sát mới thấy và mới bấm được. Cần có id.")]
     [SerializeField] bool needsObserve;
+    [Tooltip("Không bắt buộc, chỉ dùng cùng Needs Observe. Đặt cho vật vẽ rõ trong ảnh: chưa Quan sát mà bấm thì hiện câu này, để người chơi không tưởng là bấm hỏng.")]
+    [TextArea] [SerializeField] string unseenLine;
     [Tooltip("Chưa đúng thì hotspot coi như không có trong phòng.")]
     [SerializeField] List<DialogueCondition> showWhen = new List<DialogueCondition>();
     [Tooltip("Chưa đúng thì chỉ hiện câu báo khóa.")]
@@ -132,7 +135,7 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         state = HasState ? DialogueVariables.Get(Variable) : 0;
 
         bool used = state == Used;
-        area.raycastTarget = shown && !CanReveal && (!used || canRepeat);
+        area.raycastTarget = shown && (!CanReveal || !string.IsNullOrEmpty(unseenLine)) && (!used || canRepeat);
         glow.enabled = shown && needsObserve && state >= Seen;
         doneMark.SetActive(shown && used);
         if (itemVisual != null)
@@ -182,6 +185,11 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     {
         if (IsBusy())
             return;
+        if (CanReveal)
+        {
+            NoticeUI.Show(unseenLine);
+            return;
+        }
         if (!DialogueVariables.AllTrue(useWhen))
         {
             NoticeUI.Show(LockedLine());

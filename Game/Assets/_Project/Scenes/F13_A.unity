@@ -2351,6 +2351,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 132158299}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: unseenLine
+      value: "C\xF3 v\u1EADt g\xEC n\u1EB1m trong h\u1ED1c. Ph\u1EA3i Quan s\xE1t
+        k\u1EF9 m\u1EDBi th\u1EA5y r\xF5."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: needsObserve
       value: 1
       objectReference: {fileID: 0}
