@@ -11,6 +11,9 @@ public class ElevatorPanel : MonoBehaviour
     [SerializeField] float shakeTime = 0.3f;
     [SerializeField] float shakeDistance = 4f;
     bool travelling;
+
+    public bool IsTravelling => travelling;
+
     bool shaking;
 
     public void Press(ElevatorButton button)
@@ -51,13 +54,20 @@ public class ElevatorPanel : MonoBehaviour
         // Tuấn có thể bắt chuyện khi thang đang chạy: nghe xong mới mở cửa, kẻo đổi scene cắt ngang hội thoại.
         while (DialogueRunner.instance != null && DialogueRunner.instance.isRunning)
             yield return null;
+        Arrive(button);
+    }
+
+    // Mở cửa ở tầng của nút này. HT11 gọi thẳng, vì lời thoại đã kể xong đoạn thang đi lên.
+    public void Arrive(ElevatorButton button)
+    {
+        travelling = true;
         // Bấm đúng tầng đang đứng thì chỉ là bước ra lại, không tốn phút.
         int minutes = button.Floor == RoomTravel.Floor ? 0 : ShiftTime.RoomChange;
         if (RoomTravel.Go(button.TargetScene, button.Floor, minutes))
         {
             if (button.Floor == Floor13.Number)
                 Floor13.MarkEntered();
-            yield break;
+            return;
         }
         button.SetLit(false);
         travelling = false;

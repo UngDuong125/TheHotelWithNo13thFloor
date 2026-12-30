@@ -3,6 +3,7 @@ using UnityEngine;
 // Luật nút 13: từ ca 2, nút hiện từ 00:13 đến 01:13, hoặc bất kỳ giờ nào nếu Châu giữ đồng hồ bỏ túi M02
 // (kim dừng ở 00:13). Mỗi ca chỉ vào một lần. Ca 1 nút chỉ nhấp nháy mờ trong khung giờ, không lên được.
 // Chọn biến thể theo số lần đã vào chứ không theo ca, nên bỏ qua một ca không mất nội dung. Ca 5 luôn là F13_D.
+// Riêng F13_A: chưa lấy được máy ảnh M04 thì lần sau vào lại F13_A, và lần vào lại không tính vào số lần.
 // Ca 5 bắt buộc lên tầng 13: đồng hồ đứng ở 00:13 (ShiftTime), sổ ca nhòe đi và thang máy chỉ còn nút 13.
 public static class Floor13
 {
@@ -15,6 +16,9 @@ public static class Floor13
     const string EnterCount = "f13_enter_count";
     const string EnteredTonight = "f13_entered_tonight";
     const string ExitMinute = "f13_exit_minute";
+    const string Choice = "ch03";
+    const string RefusedNight = "f13_refused_night";
+    const string FirstKeepsake = "M04";
     const int TripMinutes = 60;
 
     static readonly string[] Variants = { "F13_A", "F13_B", "F13_C" };
@@ -36,21 +40,33 @@ public static class Floor13
             // Đứng trước điều kiện "đã vào": ca 5 mà nút tắt thì thang máy không còn nút nào.
             if (IsOnlyWay)
                 return ButtonState.Ready;
-            if (DialogueVariables.Get(EnteredTonight) != 0)
+            if (DialogueVariables.Get(EnteredTonight) != 0 || DialogueVariables.Get(RefusedNight) == DialogueVariables.Get("night"))
                 return ButtonState.Hidden;
             return IsInWindow || Inventory.Has("M02") ? ButtonState.Ready : ButtonState.Hidden;
         }
     }
 
-    public static string Scene =>
-        IsLastNight
-            ? LastNightVariant
-            : Variants[Mathf.Clamp(DialogueVariables.Get(EnterCount), 0, Variants.Length - 1)];
+    // Đã vào F13_A mà bị đẩy ra khi chưa lấy máy ảnh.
+    static bool MustReturn => !IsLastNight && DialogueVariables.Get(EnterCount) > 0 && !Inventory.Has(FirstKeepsake);
+
+    public static string Scene
+    {
+        get
+        {
+            if (IsLastNight)
+                return LastNightVariant;
+            int index = MustReturn ? 0 : DialogueVariables.Get(EnterCount);
+            return Variants[Mathf.Clamp(index, 0, Variants.Length - 1)];
+        }
+    }
 
     public static void MarkEntered()
     {
-        DialogueVariables.Set(EnterCount, DialogueVariables.Get(EnterCount) + 1);
+        if (!MustReturn)
+            DialogueVariables.Set(EnterCount, DialogueVariables.Get(EnterCount) + 1);
         DialogueVariables.Set(EnteredTonight, 1);
+        if (DialogueVariables.Get(Choice) == 0)
+            DialogueVariables.Set(Choice, 1);
 
         // Lên trong khung giờ thì lúc ra là 01:13, khi tầng 13 đóng lại. Lên ngoài khung giờ nhờ M02 thì mất 60 phút.
         // Chuyến thang máy vừa cộng 2 phút, nên bấm đúng 01:13 thì lúc này đã là 01:15.
@@ -58,6 +74,9 @@ public static class Floor13
         bool cameInWindow = now >= WindowStart && now <= WindowEnd + ShiftTime.RoomChange;
         DialogueVariables.Set(ExitMinute, cameInWindow ? WindowEnd : now + TripMinutes);
     }
+
+    // Đã quyết không ấn thì ca này nút 13 không hiện nữa, ca sau lại hiện như thường.
+    public static void RefuseTonight() => DialogueVariables.Set(RefusedNight, DialogueVariables.Get("night"));
 
     // Số phút cần cộng khi rời tầng 13. Lối ra sau khi giải xong và lúc bị đẩy ra đều phải dùng số này.
     public static int MinutesToExit => Mathf.Max(0, DialogueVariables.Get(ExitMinute) - ShiftTime.Minutes);

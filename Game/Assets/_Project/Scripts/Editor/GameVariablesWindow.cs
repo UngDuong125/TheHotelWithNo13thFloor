@@ -15,7 +15,7 @@ public class GameVariablesWindow : EditorWindow
         ("Chìa kho đồ", "item_I04", 1), ("Chìa vạn năng", "item_I05", 1),
         ("Chìa tầng hầm", "item_I06", 1), ("Chìa sân thượng", "item_I07", 1),
         ("Tuấn tin 2", "trust_tuan", 2), ("Bảo tin 4", "trust_bao", 4),
-        ("Đồng hồ bỏ túi", "item_M02", 1), ("Đã lên tầng 13 một lần", "f13_enter_count", 1),
+        ("Đồng hồ bỏ túi", "item_M02", 1), ("Đã lên tầng 13 một lần (cần cả máy ảnh)", "f13_enter_count", 1),
         ("Nhạc hộp", "item_M01", 1), ("Đèn pin", "item_I03", 1),
         ("Đèn pin tốt hơn", "flashlight_upgraded", 1), ("Máy ảnh (di vật)", "item_M04", 1),
     };
