@@ -35,6 +35,24 @@ MonoBehaviour:
       text: "Em c\u0169ng t\u01B0\u1EDFng th\u1EBF."
     choices: []
     branches:
+    - variable: q2_1_done
+      op: ==
+      value: 0
+      next: n9
+    - variable: trust_tuan
+      op: <
+      value: 2
+      next: n8
+    next: n1
+  - id: n9
+    effects:
+    - variable: trust_tuan
+      op: add
+      value: 1
+    events: []
+    lines: []
+    choices: []
+    branches:
     - variable: trust_tuan
       op: <
       value: 2

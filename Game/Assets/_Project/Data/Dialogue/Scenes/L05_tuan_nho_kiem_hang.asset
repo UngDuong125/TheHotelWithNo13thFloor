@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: L05_tuan_nho_kiem_hang
+  m_EditorClassIdentifier: 
+  sceneId: L05_tuan_nho_kiem_hang
+  nodes:
+  - id: n0
+    effects:
+    - variable: q2_2_help
+      op: set
+      value: 1
+    events: []
+    lines:
+    - speaker: "Tu\u1EA5n"
+      text: "Ch\u1ECB r\u1EA3nh th\xEC ki\u1EC3m h\xE0ng gi\xFAp em v\u1EDBi. K\u1EC7
+        b\xE1t, n\u1ED3i d\u01B0\u1EDBi b\xE0n, v\u1EDBi b\u1EBFp ga."
+    - speaker: "Ch\xE2u"
+      text: "\u1EEA. Xem xong ch\u1ECB b\xE1o em."
+    choices: []
+    branches: []
+    next: 
