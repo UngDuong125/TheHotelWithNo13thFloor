@@ -11,11 +11,18 @@ public class ShiftManager : MonoBehaviour
 {
     public const int LastNight = 5;
 
+    // Giữ số của ca đã nhắc, nên sang ca mới không cần đặt lại.
+    const string EarlyEndWarned = "f13_end_warned";
+
     static ShiftManager instance;
 
     [Tooltip("shift_log.json, để biết nhiệm vụ bắt buộc và tên từng ca.")]
     [SerializeField] TextAsset shiftLogFile;
     [SerializeField] int lateHanhPenalty = 1;
+
+    [Header("Ký sổ khi còn dịp lên tầng 13: nhắc một lần mỗi ca, ký lần nữa thì hết ca")]
+    [TextArea] [SerializeField] string tooEarlyLine = "Châu vẫn nghĩ tới nút 13 trong thang máy. Hay nghỉ một lát rồi ra xem lại? Vẫn muốn về thì ký lần nữa.";
+    [TextArea] [SerializeField] string liftRunningLine = "Thang máy vẫn đang chạy. Châu chưa ra xem nút 13. Vẫn muốn về thì ký lần nữa.";
 
     [Header("Màn chuyển ca")]
     [SerializeField] GameObject card;
@@ -116,6 +123,12 @@ public class ShiftManager : MonoBehaviour
         if (current >= LastNight)
         {
             Debug.LogWarning("Ca 5 kết thúc bằng việc xét kết thúc, không ký sổ hết ca.", this);
+            return;
+        }
+        if (Floor13.IsStillAhead && DialogueVariables.Get(EarlyEndWarned) != current)
+        {
+            DialogueVariables.Set(EarlyEndWarned, current);
+            NoticeUI.Show(Floor13.State == Floor13.ButtonState.Ready ? liftRunningLine : tooEarlyLine);
             return;
         }
 

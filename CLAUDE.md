@@ -52,6 +52,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | | `f13_exit_minute` | Phút của ca khi rời tầng 13, tính lúc vừa vào |
 | | `f13_called` | Số của ca gần nhất đã báo "00:13, có tiếng thang máy" |
 | | `f13_refused_night` | Ca gần nhất mà Châu chọn không ấn nút 13, nút tắt tới hết ca đó |
+| | `f13_end_warned` | Số của ca gần nhất đã nhắc còn dịp lên tầng 13 khi Châu ký sổ sớm |
 | Tin tưởng | `trust_hanh`, `trust_bao`, `trust_tuan`, `trust_ngo` | 0 đến 10 |
 | Vật phẩm, di vật | `item_I01` đến `item_I18`, `item_M01` đến `item_M12` | 1 khi có |
 | Manh mối | `clue_C01` đến `clue_C22` | 1 khi có |

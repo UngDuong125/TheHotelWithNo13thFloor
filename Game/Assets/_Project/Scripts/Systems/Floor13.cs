@@ -46,6 +46,12 @@ public static class Floor13
         }
     }
 
+    // Ca này còn dịp lên tầng 13: nút đang sáng, hoặc chưa tới 00:13.
+    public static bool IsStillAhead => State == ButtonState.Ready
+        || (DialogueVariables.Get("night") >= 2 && ShiftTime.Minutes < WindowStart
+            && DialogueVariables.Get(EnteredTonight) == 0
+            && DialogueVariables.Get(RefusedNight) != DialogueVariables.Get("night"));
+
     // Đã vào F13_A mà bị đẩy ra khi chưa lấy máy ảnh.
     static bool MustReturn => !IsLastNight && DialogueVariables.Get(EnterCount) > 0 && !Inventory.Has(FirstKeepsake);
 
