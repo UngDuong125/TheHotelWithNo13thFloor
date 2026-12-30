@@ -27,6 +27,8 @@ public class NonPlayerCharacter : MonoBehaviour
         public List<Condition> conditions = new List<Condition>();
         [Tooltip("Played only once; afterwards the next matching conversation is used.")]
         public bool once = true;
+        [Tooltip("The NPC is not here for this one: no portrait or trust bar, and the one line is narration.")]
+        public bool npcAbsent;
     }
 
     [Tooltip("Speaker name for one-line conversations, as written in the dialogue data (Hạnh, Bảo...).")]
@@ -46,10 +48,10 @@ public class NonPlayerCharacter : MonoBehaviour
         if (conversation == null)
             return;
 
-        DialogueScene scene = conversation.scene != null ? conversation.scene : OneLine(conversation.line);
+        DialogueScene scene = conversation.scene != null ? conversation.scene : OneLine(conversation.line, conversation.npcAbsent ? "" : npcName);
         if (conversation.once && conversation.scene != null)
             DialogueVariables.Set(PlayedVariable(conversation.scene), 1);
-        runner.StartDialogue(scene, npcName);
+        runner.StartDialogue(scene, conversation.npcAbsent ? null : npcName);
     }
 
     Conversation Pick()
@@ -78,7 +80,7 @@ public class NonPlayerCharacter : MonoBehaviour
     DialogueScene oneLine;
 
     // A throwaway one-node scene, so a short line goes through the same dialogue box.
-    DialogueScene OneLine(string text)
+    DialogueScene OneLine(string text, string speaker)
     {
         if (oneLine == null)
         {
@@ -87,7 +89,7 @@ public class NonPlayerCharacter : MonoBehaviour
             oneLine.nodes.Add(new DialogueNode { id = "n0" });
         }
         oneLine.nodes[0].lines.Clear();
-        oneLine.nodes[0].lines.Add(new DialogueLine { speaker = npcName, text = text });
+        oneLine.nodes[0].lines.Add(new DialogueLine { speaker = speaker, text = text });
         return oneLine;
     }
 

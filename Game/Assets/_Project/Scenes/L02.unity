@@ -1067,6 +1067,7 @@ MonoBehaviour:
     line: 
     conditions: []
     once: 1
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "C\xF4 qua ph\xF2ng b\u1EA3o v\u1EC7 l\u1EA5y c\xE1i \u0111\xE8n pin ch\u1ED7
       ch\xFA B\u1EA3o \u0111i."
@@ -1075,10 +1076,12 @@ MonoBehaviour:
       op: ==
       value: 0
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: 1c35b506866aff143bcf9228d6ecc91c, type: 2}
     line: 
     conditions: []
     once: 1
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "Kh\xE1ch c\xF2n \u0111\u1EE3i \u0111\u1EA5y. C\xF4 xem l\u1EA1i ghi ch\xFA
       c\u1EE7a kh\xE1ch r\u1ED3i t\xECm tr\xEAn b\u1EA3ng ch\xECa \u0111i."
@@ -1087,6 +1090,7 @@ MonoBehaviour:
       op: ==
       value: 0
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "C\xF4 l\u1EA5y kh\u0103n \u1EDF kho \u0111\u1ED3 t\u1EA7ng 3 r\u1ED3i
       \u0111em l\xEAn ph\xF2ng 502 \u0111i."
@@ -1095,6 +1099,7 @@ MonoBehaviour:
       op: ==
       value: 0
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: bf3bdf72847e6a043b57a7dd4dc21d38, type: 2}
     line: 
     conditions:
@@ -1102,6 +1107,7 @@ MonoBehaviour:
       op: ==
       value: 1
     once: 1
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "V\u1EC1 ngh\u1EC9 \u0111i. Nh\u1EDB k\xFD s\u1ED5 ch\u1EA5m c\xF4ng."
     conditions:
@@ -1109,6 +1115,7 @@ MonoBehaviour:
       op: ==
       value: 1
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: 468d04c01901b7b41b26c21cb4c1564e, type: 2}
     line: 
     conditions:
@@ -1118,7 +1125,23 @@ MonoBehaviour:
     - variable: q2_3_done
       op: ==
       value: 0
+    - variable: q2_3_file
+      op: ==
+      value: 0
     once: 0
+    npcAbsent: 1
+  - scene: {fileID: 0}
+    line: "Ch\xE2u b\u1EA5m chu\xF4ng. Kh\xF4ng ai ra. H\u1EA1nh \u0111ang ch\u1EDD
+      h\u1ED3 s\u01A1 \u1EDF t\u1EA7ng 2."
+    conditions:
+    - variable: night
+      op: ==
+      value: 2
+    - variable: q2_3_done
+      op: ==
+      value: 0
+    once: 0
+    npcAbsent: 1
   - scene: {fileID: 11400000, guid: 526882881c63d4440bbbe18592d094a0, type: 2}
     line: 
     conditions:
@@ -1126,10 +1149,29 @@ MonoBehaviour:
       op: ==
       value: 1
     once: 1
+    npcAbsent: 0
+  - scene: {fileID: 0}
+    line: "V\u1EC1 ngh\u1EC9 \u0111i. Nh\u1EDB k\xFD s\u1ED5 ch\u1EA5m c\xF4ng."
+    conditions:
+    - variable: night
+      op: ==
+      value: 2
+    - variable: q2_1_done
+      op: '>='
+      value: 1
+    - variable: q2_2_done
+      op: '>='
+      value: 1
+    - variable: q2_3_done
+      op: '>='
+      value: 1
+    once: 0
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "C\xF4 c\u1EE9 l\xE0m vi\u1EC7c \u0111i. C\xF3 g\xEC t\xF4i g\u1ECDi."
     conditions: []
     once: 0
+    npcAbsent: 0
 --- !u!1 &424541569
 GameObject:
   m_ObjectHideFlags: 0
