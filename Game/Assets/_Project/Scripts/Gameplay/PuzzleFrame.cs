@@ -19,6 +19,8 @@ public class PuzzleFrame : MonoBehaviour
     [SerializeField] Button hintButton;
     [SerializeField] TMP_Text hintButtonLabel;
     [SerializeField] TMP_Text hintText;
+    [Tooltip("Không bắt buộc. Nền tối sau dòng gợi ý, chỉ hiện khi đã có gợi ý.")]
+    [SerializeField] GameObject hintBackground;
     [Tooltip("Số giây phải chờ trước khi xem gợi ý cấp tiếp theo.")]
     [SerializeField] float hintCooldown = 30f;
 
@@ -150,6 +152,8 @@ public class PuzzleFrame : MonoBehaviour
         hintsShown = DialogueVariables.Get(Var("hints"));
         done = IsDone;
 
+        if (hintBackground != null)
+            hintBackground.SetActive(hintsShown > 0);
         skipButton.gameObject.SetActive(SkipAvailable());
         hintButton.interactable = !done && hintsShown < hints.Count && cooldownLeft <= 0;
         if (hintsShown >= hints.Count)
