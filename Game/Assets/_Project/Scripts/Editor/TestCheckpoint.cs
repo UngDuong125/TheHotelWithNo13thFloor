@@ -18,7 +18,7 @@ public class TestCheckpoint
         new TestCheckpoint("Trước bếp, Tuấn chưa tin", "Corridor", 2, 20, Night1Done + "trust_tuan=0"),
         new TestCheckpoint("Trước chồng thùng", "L06", 2, 40, Night1Done + "ch02 clue_C18 item_I06 tut_observe"),
         new TestCheckpoint("Dưới hầm", "L15", -1, 50, Night2Done),
-        new TestCheckpoint("Xong việc, chưa tới 00:13", "L02", 1, 100, Night2Done),
+        new TestCheckpoint("Xong việc, chưa tới 00:13", "L02", 1, 100, Night2Done + "reported_2"),
         new TestCheckpoint("Nút 13 đang sáng", "Elevator", 1, 140, Night2Done),
         new TestCheckpoint("Vừa vào tầng 13", "F13_A", 13, 142,
             Night2Done + "ch03 f13_enter_count f13_entered_tonight f13_exit_minute=193"),

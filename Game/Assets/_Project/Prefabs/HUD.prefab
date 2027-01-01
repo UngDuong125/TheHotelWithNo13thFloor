@@ -8700,6 +8700,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   shiftLogFile: {fileID: 4900000, guid: 4868de4dba46ae1498fdbb75cd49605d, type: 3}
   lateHanhPenalty: 1
+  notReportedLine: "L\xE0m xong vi\u1EC7c th\xEC b\xE1o ch\u1ECB H\u1EA1nh tr\u01B0\u1EDBc
+    khi k\xFD s\u1ED5."
   endConfirm: {fileID: 2247626182349609474}
   tooEarlyLine: "Ch\xE2u v\u1EABn ngh\u0129 t\u1EDBi n\xFAt 13 trong thang m\xE1y.\nV\u1EC1
     b\xE2y gi\u1EDD l\xE0 b\u1ECF l\u1EE1 \u0111\xEAm nay."

@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Chuyển ca. Xong mọi nhiệm vụ có dấu sao thì người chơi ký sổ chấm công ở quầy để hết ca sớm (On Click gọi EndShift).
+// Chuyển ca. Xong mọi nhiệm vụ có dấu sao thì bấm chuông báo Hạnh (ReportToHanh), rồi ký sổ chấm công ở quầy
+// để hết ca sớm (EndShift). Ca 1 phải nói xong HT06 mới ký được, điều kiện đó nằm ở hotspot Timesheet_Ca1.
 // Đồng hồ chạm 06:00 thì ca tự hết. Còn việc có dấu sao thì Hạnh trừ thiện cảm một lần (late_<ca>),
 // việc đó dồn sang ca sau, không chặn ký sổ và không bị trừ thêm lần nữa.
 // Khi hết ca: tăng night, đưa đồng hồ về 22:00, hiện màn tên ca mới rồi tải scene đầu ca.
@@ -16,6 +17,8 @@ public class ShiftManager : MonoBehaviour
     [Tooltip("shift_log.json, để biết nhiệm vụ bắt buộc và tên từng ca.")]
     [SerializeField] TextAsset shiftLogFile;
     [SerializeField] int lateHanhPenalty = 1;
+
+    [TextArea] [SerializeField] string notReportedLine = "Làm xong việc thì báo chị Hạnh trước khi ký sổ.";
 
     [Header("Ký sổ khi còn dịp lên tầng 13: hỏi lại trước khi hết ca")]
     [SerializeField] ShiftEndConfirm endConfirm;
@@ -108,6 +111,15 @@ public class ShiftManager : MonoBehaviour
         return left;
     }
 
+    static string ReportedVariable(int night) => "reported_" + night;
+
+    // Hotspot chuông gọi trước khi Hạnh nói, để câu thoại của Hạnh đọc được biến này.
+    public void ReportToHanh()
+    {
+        if (RequiredLeft() == 0)
+            DialogueVariables.Set(ReportedVariable(DialogueVariables.Get("night")), 1);
+    }
+
     // Hotspot sổ chấm công.
     public void EndShift()
     {
@@ -123,6 +135,11 @@ public class ShiftManager : MonoBehaviour
         if (current >= LastNight)
         {
             Debug.LogWarning("Ca 5 kết thúc bằng việc xét kết thúc, không ký sổ hết ca.", this);
+            return;
+        }
+        if (current > 1 && DialogueVariables.Get(ReportedVariable(current)) == 0)
+        {
+            NoticeUI.Show(notReportedLine);
             return;
         }
         if (Floor13.IsStillAhead)
