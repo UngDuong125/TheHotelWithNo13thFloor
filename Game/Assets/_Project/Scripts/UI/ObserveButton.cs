@@ -14,6 +14,7 @@ public class ObserveButton : MonoBehaviour
     [SerializeField] Button button;
     [SerializeField] TMP_Text label;
     [SerializeField] float cooldown = 20;
+    [SerializeField] AudioClip sound;
 
     [Header("Đang có (chỉ để xem khi Play)")]
     [SerializeField] float secondsLeft;
@@ -75,6 +76,7 @@ public class ObserveButton : MonoBehaviour
             NoticeUI.Show("Không thấy gì lạ.");
             return;
         }
+        SoundPlayer.Play(sound);
         readyAt = Time.time + cooldown;
         DialogueVariables.Set(ObserveTutorial.Done, 1);
         ShiftTime.Advance(ShiftTime.Observe, "quan sát");

@@ -29,6 +29,10 @@ public class PuzzleFrame : MonoBehaviour
     [Tooltip("Trao phần thưởng khi bỏ qua, thường là cùng hàm script câu đố gọi khi giải đúng.")]
     [SerializeField] UnityEvent onSkipped;
 
+    [Header("Tiếng (không bắt buộc, câu đố có tiếng riêng thì để trống)")]
+    [SerializeField] AudioClip failSound;
+    [SerializeField] AudioClip solvedSound;
+
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] int fails;
     [SerializeField] int hintsShown;
@@ -106,6 +110,7 @@ public class PuzzleFrame : MonoBehaviour
     {
         if (IsDone)
             return;
+        SoundPlayer.Play(failSound);
         DialogueVariables.Set(Var("fails"), DialogueVariables.Get(Var("fails")) + 1);
         Refresh();
     }
@@ -114,6 +119,7 @@ public class PuzzleFrame : MonoBehaviour
     {
         if (IsDone)
             return;
+        SoundPlayer.Play(solvedSound);
         DialogueVariables.Set(Var("done"), 1);
         ShiftTime.Advance(solveMinutes, puzzleId);
         Refresh();

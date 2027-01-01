@@ -38,6 +38,10 @@ public class ClueBoardUI : MonoBehaviour
     [SerializeField] Color normalColor = Color.white;
     [SerializeField] Color selectedColor = new Color32(255, 214, 110, 255);
 
+    [Header("Âm thanh")]
+    [SerializeField] AudioClip clueSound;
+    [SerializeField] AudioClip truthSound;
+
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] List<string> selectedClues = new List<string>();
     [SerializeField] int foundCount;
@@ -138,6 +142,7 @@ public class ClueBoardUI : MonoBehaviour
                 Debug.LogWarning("Biến " + variable + " không có trong dữ liệu Bảng manh mối.", this);
                 return;
             }
+            SoundPlayer.Play(clueSound);
             NoticeUI.Show("Manh mối mới: " + clue.title);
             if (newBadge != null && !isOpen)
                 newBadge.SetActive(true);
@@ -145,6 +150,7 @@ public class ClueBoardUI : MonoBehaviour
         else if (variable.StartsWith("truth_"))
         {
             TruthEntry truth = data.truths.Find(t => t.Variable == variable);
+            SoundPlayer.Play(truthSound);
             NoticeUI.Show("Đã xác nhận sự thật: " + (truth != null ? truth.title : variable));
         }
         else

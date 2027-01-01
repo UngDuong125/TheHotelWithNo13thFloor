@@ -182,7 +182,7 @@ public class CratePuzzle : MonoBehaviour, IBeginDragHandler, IDragHandler
         Vector2 crateFrom = crate != null ? crate.anchoredPosition : Vector2.zero;
         Vector2 crateTo = crate != null ? CellPosition(grid.Crates[pushed]) : Vector2.zero;
         if (crate != null)
-            audioSource.PlayOneShot(pushSound);
+            SoundPlayer.Play(pushSound);
         for (float t = 0; t < stepTime; t += Time.deltaTime)
         {
             player.anchoredPosition = Vector2.Lerp(playerFrom, playerTo, t / stepTime);

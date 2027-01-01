@@ -66,7 +66,7 @@ public class LockerPuzzle : MonoBehaviour
         if (opening)
             return;
         digits[index] = (digits[index] + 1) % 10;
-        audioSource.PlayOneShot(turnSound);
+        SoundPlayer.Play(turnSound);
         Refresh();
     }
 
@@ -93,7 +93,7 @@ public class LockerPuzzle : MonoBehaviour
     IEnumerator OpenLocker()
     {
         opening = true;
-        audioSource.PlayOneShot(openSound);
+        SoundPlayer.Play(openSound);
         yield return new WaitForSeconds(openDelay);
         opening = false;
         frame.MarkSolved();

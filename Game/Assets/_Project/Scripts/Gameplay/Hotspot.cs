@@ -47,6 +47,12 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     [Tooltip("Ví dụ NonPlayerCharacter.Talk, SceneFader.FadeTo, bật bảng câu đố.")]
     [SerializeField] UnityEvent onUse;
 
+    [Header("Tiếng (không bắt buộc)")]
+    [Tooltip("Phát khi làm được. Cửa sang phòng khác thì đặt tiếng ở Scene Door.")]
+    [SerializeField] AudioClip useSound;
+    [Tooltip("Phát cùng câu báo khóa, ví dụ tiếng lắc tay nắm.")]
+    [SerializeField] AudioClip lockedSound;
+
     [Header("Đã dùng")]
     [Tooltip("Để trống: làm một lần là xong. Có điều kiện: chỉ xong khi điều kiện đúng, ví dụ p01_done.")]
     [SerializeField] List<DialogueCondition> doneWhen = new List<DialogueCondition>();
@@ -193,6 +199,7 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         }
         if (!DialogueVariables.AllTrue(useWhen))
         {
+            SoundPlayer.Play(lockedSound);
             NoticeUI.Show(LockedLine());
             return;
         }
@@ -202,6 +209,7 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
             return;
         }
 
+        SoundPlayer.Play(useSound);
         if (doneWhen.Count == 0)
             SetState(Used);
         foreach (DialogueEffect effect in effects)

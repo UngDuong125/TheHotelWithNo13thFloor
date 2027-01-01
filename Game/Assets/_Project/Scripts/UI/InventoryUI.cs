@@ -38,6 +38,7 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] Image flyingIcon;
     [SerializeField] float toastTime = 1.4f;
     [SerializeField] float flyTime = 0.5f;
+    [SerializeField] AudioClip pickupSound;
 
     const string EmptyHint = "Chọn một món để xem.";
 
@@ -198,6 +199,7 @@ public class InventoryUI : MonoBehaviour
         ItemData item = database.Find(id);
         if (item == null)
             return;
+        SoundPlayer.Play(pickupSound);
         arrivals.Enqueue(item);
         if (showingArrivals == null)
             showingArrivals = StartCoroutine(ShowArrivals());
