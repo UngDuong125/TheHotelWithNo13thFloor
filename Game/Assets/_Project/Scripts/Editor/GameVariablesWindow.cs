@@ -2,7 +2,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-// Bảng gỡ lỗi khi đang Play: nhảy ca, chỉnh giờ, đưa vật phẩm, đặt biến bất kỳ, lưu, tải, mở kết thúc. Mở ở menu Khách sạn > Bảng gỡ lỗi.
+// Bảng gỡ lỗi khi đang Play: nhảy ca, chỉnh giờ, đưa vật phẩm, đặt biến bất kỳ, lưu, tải, mở kết thúc,
+// nhảy tới các chỗ rẽ của ca 2 và lưu vào ô thử riêng. Mở ở menu Khách sạn > Bảng gỡ lỗi.
 public class GameVariablesWindow : EditorWindow
 {
     static readonly (string name, int minutes)[] Times =
@@ -20,6 +21,8 @@ public class GameVariablesWindow : EditorWindow
         ("Đèn pin tốt hơn", "flashlight_upgraded", 1), ("Máy ảnh (di vật)", "item_M04", 1),
     };
 
+    const int TestSlots = 4;
+
     string variable = "item_I04";
     int value = 1;
     string filter = "";
@@ -36,6 +39,40 @@ public class GameVariablesWindow : EditorWindow
         var sanity = new SerializedObject(Sanity.instance);
         sanity.FindProperty("currentSanity").floatValue = amount;
         sanity.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // Nằm cạnh bản lưu của người chơi nhưng là file khác, nên lưu thử không đè mất bản lưu thật.
+    static string SlotPath(int slot) =>
+        System.IO.Path.Combine(Application.persistentDataPath, "save_test_" + slot + ".dat");
+
+    static void DrawTestSlots()
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Ô lưu thử, không đụng bản lưu thật");
+        for (int slot = 1; slot <= TestSlots; slot++)
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                string path = SlotPath(slot);
+                bool used = System.IO.File.Exists(path);
+                EditorGUILayout.LabelField("Ô " + slot + ": " + (used
+                    ? "Lưu lúc " + System.IO.File.GetLastWriteTime(path).ToString("dd/MM HH:mm") : "trống"));
+                if (GUILayout.Button("Lưu vào", GUILayout.Width(70)))
+                    SaveSystem.SaveTo(path, null);
+                using (new EditorGUI.DisabledScope(!used))
+                    if (GUILayout.Button("Tải", GUILayout.Width(50)))
+                        SaveSystem.LoadFrom(path);
+            }
+    }
+
+    static void DrawCheckpoints()
+    {
+        EditorGUILayout.Space();
+        EditorGUILayout.LabelField("Nhảy tới (ca 2, bỏ hết trạng thái đang chơi)");
+        for (int i = 0; i < TestCheckpoint.All.Length; i += 2)
+            using (new EditorGUILayout.HorizontalScope())
+                foreach (TestCheckpoint point in TestCheckpoint.All.Skip(i).Take(2))
+                    if (GUILayout.Button(point.name))
+                        point.Go();
     }
 
     void OnGUI()
@@ -72,6 +109,9 @@ public class GameVariablesWindow : EditorWindow
             foreach (string ending in new[] { "E1", "E2", "E3", "E4", "E5" })
                 if (GUILayout.Button("Mở " + ending))
                     EndingRecord.Unlock(ending);
+
+        DrawCheckpoints();
+        DrawTestSlots();
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Đưa nhanh");
