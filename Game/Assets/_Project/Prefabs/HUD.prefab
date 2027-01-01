@@ -1170,6 +1170,9 @@ MonoBehaviour:
   todoMark: "\u25CB"
   noNotesText: "Ch\u01B0a c\xF3 ghi ch\xFA."
   carriedTitle: "Vi\u1EC7c c\xF2n l\u1EA1i t\u1EEB ca tr\u01B0\u1EDBc"
+  newColor: {r: 0.7019608, g: 0.21176471, b: 0.12156863, a: 1}
+  highlightTime: 4
+  pulsesPerSecond: 1.2
   onlyWayNote: "Ch\u1EEF trong s\u1ED5 nh\xF2e h\u1EBFt, kh\xF4ng \u0111\u1ECDc \u0111\u01B0\u1EE3c
     n\u1EEFa. Ch\u1EC9 c\xF2n ti\u1EBFng thang m\xE1y \u0111ang ch\u1EDD."
   blurSoftness: 1
@@ -1177,6 +1180,7 @@ MonoBehaviour:
   shownNight: 0
   doneQuests: []
   shownNotes: 0
+  newLines: []
 --- !u!1 &1253097246695867757
 GameObject:
   m_ObjectHideFlags: 0
