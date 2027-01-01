@@ -2,16 +2,24 @@
 Art/Backgrounds/bg_F13A_corridor_loop.png,asset_v01/Hotel_Assets_v01/backgrounds/BG36_F13A_loop_base_v01.png,copy,1672,940,2523872,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_F13B_ballroom.png,asset_v01/Hotel_Assets_v01/backgrounds/BG38_F13B_ballroom_v01.png,copy,1672,941,2514146,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_F13D_altar.png,asset_v01/Hotel_Assets_v01/backgrounds/BG45_F13D_altar_v01.png,copy,1672,941,2553282,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L00_exterior_night.png,asset_v05/Art/Backgrounds/bg_L00_exterior_night.png,copy,1920,1080,4528478,
 Art/Backgrounds/bg_L01_lobby.png,asset_v01/Hotel_Assets_v01/backgrounds/BG02_L01_lobby_v01.png,copy,1672,941,2590147,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_L02_reception.png,asset_v01/Hotel_Assets_v01/backgrounds/BG04_L02_reception_v01.png,copy,1672,941,2455263,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_L03_security_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG06_L03_security_v01.png,copy,1671,941,2417771,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_L04_elevator_cabin.png,asset_v01/Hotel_Assets_v01/backgrounds/BG09_L04_elevator_v01.png,copy,1672,941,2846358,Nền cảnh bấm chọn và nền hội thoại
-Art/Backgrounds/bg_L05_kitchen.png,asset_v01/Hotel_Assets_v01/backgrounds/BG11_L05_kitchen_v01.png,copy,1672,941,2445637,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L05_kitchen.png,asset_v05/Art/Backgrounds/bg_L05_kitchen.png,copy,1672,941,3786854,
+Art/Backgrounds/bg_L06_cold_room.png,asset_v05/Chinh_trong_game/Art/Backgrounds/bg_L06_cold_room.png,copy,1672,940,1735389,Bản đã chỉnh khi gắn vào game
 Art/Backgrounds/bg_L08_storage_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG15_L08_storage_v01.png,copy,1672,941,2437781,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L10_room505.png,asset_v05/Art/Backgrounds/bg_L10_room505.png,copy,1672,941,3879291,
+Art/Backgrounds/bg_L11_room807.png,asset_v05/Art/Backgrounds/bg_L11_room807.png,copy,1672,941,3819328,
+Art/Backgrounds/bg_L12_room1104.png,asset_v05/Art/Backgrounds/bg_L12_room1104.png,copy,1672,941,3129760,
 Art/Backgrounds/bg_L13_manager_office.png,asset_v01/Hotel_Assets_v01/backgrounds/BG26_L13_office_v01.png,copy,1672,941,2322806,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_L14_rooftop.png,asset_v01/Hotel_Assets_v01/backgrounds/BG29_L14_rooftop_v01.png,copy,1672,941,2649427,Nền cảnh bấm chọn và nền hội thoại
 Art/Backgrounds/bg_L15_boiler_room.png,asset_v01/Hotel_Assets_v01/backgrounds/BG31_L15_boiler_v01.png,copy,1672,941,2767924,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_L15_old_corridor.png,asset_v05/Chinh_trong_game/Art/Backgrounds/bg_L15_old_corridor.png,copy,1672,940,1922694,Bản đã chỉnh khi gắn vào game
+Art/Backgrounds/bg_L15_sealed_stairs.png,asset_v05/Chinh_trong_game/Art/Backgrounds/bg_L15_sealed_stairs.png,copy,1672,940,1601981,Bản đã chỉnh khi gắn vào game
 Art/Backgrounds/bg_corridor_base.png,asset_v01/Hotel_Assets_v01/backgrounds/BG16_corridor_base_v01.png,copy,1672,941,2566322,Nền cảnh bấm chọn và nền hội thoại
+Art/Backgrounds/bg_night_card.png,asset_v05/Art/Backgrounds/bg_night_card.png,copy,1920,1080,2356873,
 Art/Characters/Portraits/portrait_NPC00B_chau_child_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC00B_chau_child_v01.png,copy,1024,1536,1741881,
 Art/Characters/Portraits/portrait_NPC00_chau_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC00_chau_neutral_v01.png,copy,1145,1374,1834640,
 Art/Characters/Portraits/portrait_NPC01_hanh_neutral.png,asset_v01/Hotel_Assets_v01/characters/NPC01_hanh_neutral_v01.png,copy,1024,1536,2412267,
@@ -32,6 +40,18 @@ Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_02.png,asset_v02/Actors
 Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_03.png,asset_v02/Actors/burned_patrol/03.png,dời xuống 31px,256,256,67607,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 5"
 Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_04.png,asset_v02/Actors/burned_patrol/04.png,dời xuống 31px,256,256,83889,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 6"
 Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_05.png,asset_v02/Actors/burned_patrol/05.png,dời xuống 31px,256,256,66596,"Chân về cách đáy 16 px như Châu, dùng chung pivot (0.5, 0.0625). Cắt khói mờ alpha <= 4"
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_00.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_00.png,copy,256,256,29254,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_01.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_01.png,copy,256,256,30043,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_02.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_02.png,copy,256,256,30173,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_03.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_03.png,copy,256,256,29668,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_04.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_04.png,copy,256,256,28620,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_05.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_down_05.png,copy,256,256,30776,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_00.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_00.png,copy,256,256,27761,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_01.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_01.png,copy,256,256,28208,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_02.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_02.png,copy,256,256,28628,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_03.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_03.png,copy,256,256,28775,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_04.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_04.png,copy,256,256,28488,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_05.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/BurnedShadow/burned_shadow_patrol_up_05.png,copy,256,256,28825,Bản đã chỉnh khi gắn vào game
 Art/Characters/Sprites/Chau/chau_push_down_00.png,asset_v02/Actors/chau_push_down/00.png,copy,256,256,38047,
 Art/Characters/Sprites/Chau/chau_push_down_01.png,asset_v02/Actors/chau_push_down/01.png,copy,256,256,40907,
 Art/Characters/Sprites/Chau/chau_push_down_02.png,asset_v02/Actors/chau_push_down/02.png,copy,256,256,44464,
@@ -76,16 +96,29 @@ Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_00.png,asset_v02/Actors/ghost
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_01.png,asset_v02/Actors/ghost_3/01.png,copy,256,256,27307,
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_02.png,asset_v02/Actors/ghost_3/02.png,copy,256,256,39950,
 Art/Characters/Sprites/Ghosts2004/ghost2004_c_walk_03.png,asset_v02/Actors/ghost_3/03.png,copy,256,256,28181,
-Art/Clues/clue_C01_calendar_torn.png,asset_v04/Clues/cl_C01_calendar_torn.png,copy,1024,1024,1182899,"Vùng chữ để trống, chèn chữ trong game"
-Art/Clues/clue_C02_blueprint.png,asset_v04/Clues/cl_C02_blueprint.png,copy,1024,1024,1232310,"Vùng chữ để trống, chèn chữ trong game"
-Art/Clues/clue_C03_newspaper.png,asset_v04/Clues/cl_C03_newspaper.png,copy,1024,1024,1841736,"Vùng chữ để trống, chèn chữ trong game"
-Art/Clues/clue_C05_missing_list.png,asset_v01/Hotel_Assets_v01/documents/C05_missinglist.svg,svg->png x1,1024,1024,69669,"Chrome headless, font Arial của Windows"
-Art/Clues/clue_C06_khoa_diary.png,asset_v04/Clues/cl_C06_khoa_diary.png,copy,1024,1024,1412882,"Vùng chữ để trống, chèn chữ trong game"
-Art/Clues/clue_C07_ledger_page.png,asset_v04/Clues/cl_C07_ledger_page.png,copy,1024,1024,1593975,"Vùng chữ để trống, chèn chữ trong game"
+Art/Characters/Sprites/char_NPC01_hanh_standing.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/char_NPC01_hanh_standing.png,copy,431,1561,1016393,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/char_NPC02_bao_seated.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/char_NPC02_bao_seated.png,copy,507,671,628841,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/char_NPC02_bao_standing.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/char_NPC02_bao_standing.png,copy,536,1552,1122555,Bản đã chỉnh khi gắn vào game
+Art/Characters/Sprites/char_NPC04_ngo_standing.png,asset_v05/Chinh_trong_game/Art/Characters/Sprites/char_NPC04_ngo_standing.png,copy,451,1560,1059453,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C01_calendar_torn.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C01_calendar_torn.png,copy,1024,1024,1362431,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C02_blueprint.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C02_blueprint.png,copy,1024,1024,1390562,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C03_newspaper.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C03_newspaper.png,copy,1024,1024,2040650,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C04_invoice.png,asset_v05/Art/Clues/clue_C04_invoice.png,copy,1024,1024,2504109,
+Art/Clues/clue_C05_missing_list.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C05_missing_list.png,copy,1024,1024,2104182,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C06_khoa_diary.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C06_khoa_diary.png,copy,1024,1024,1609548,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C07_ledger_page.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C07_ledger_page.png,copy,1024,1024,1812038,Bản đã chỉnh khi gắn vào game
 Art/Clues/clue_C08_letter_thu_ha.png,asset_v01/Hotel_Assets_v01/documents/C08_letter_thuha.svg,svg->png x1,1024,1024,62381,"Chrome headless, font Arial của Windows"
 Art/Clues/clue_C12_staff_photo_2004.png,asset_v03/Clues/C12_staff_2004.png,copy,1125,750,1643844,
-Art/Clues/clue_C13_locket_match.png,asset_v03/Clues/C12_staff_2004.png + asset_v01/Hotel_Assets_v01/items/I02_locket_closed_v01.png,ghép,1024,1024,434176,Trái: cắt từ C12. Phải: I02
+Art/Clues/clue_C13_locket_match.png,asset_v05/Chinh_trong_game/Art/Clues/clue_C13_locket_match.png,copy,1024,1024,443471,Bản đã chỉnh khi gắn vào game
+Art/Clues/clue_C14_hr_file.png,asset_v05/Art/Clues/clue_C14_hr_file.png,copy,1024,1024,2527219,
+Art/Clues/clue_C15_fire_report.png,asset_v05/Art/Clues/clue_C15_fire_report.png,copy,1024,1024,2388920,
+Art/Clues/clue_C16_firedoor_scene.png,asset_v05/Art/Clues/clue_C16_firedoor_scene.png,copy,1024,1024,2484521,
+Art/Clues/clue_C17_ngo_photo.png,asset_v05/Art/Clues/clue_C17_ngo_photo.png,copy,1024,1024,2700272,
 Art/Clues/clue_C18_tuan_note.png,asset_v01/Hotel_Assets_v01/documents/C18_tuan_note.svg,svg->png x1,1024,1024,39110,"Chrome headless, font Arial của Windows"
+Art/Clues/clue_C19_film_photos.png,asset_v05/Art/Clues/clue_C19_film_photos.png,copy,1024,1024,2624079,
+Art/Clues/clue_C20_bao_confession.png,asset_v05/Art/Clues/clue_C20_bao_confession.png,copy,1024,1024,2663645,
+Art/Clues/clue_C21_elevator_diagram.png,asset_v05/Art/Clues/clue_C21_elevator_diagram.png,copy,1024,1024,2603100,
+Art/Clues/clue_C22_contract.png,asset_v05/Art/Clues/clue_C22_contract.png,copy,1024,1024,2437193,
 Art/Clues/clue_M08_morse_note.png,asset_v01/Hotel_Assets_v01/documents/M08_morse_note.svg,svg->png x1,1024,1024,32368,"Chrome headless, font Arial của Windows"
 Art/Endings/E1/ending_E1_01.png,asset_v03/Endings/E1/CS_E1_01.png,copy,1920,1080,2886821,
 Art/Endings/E1/ending_E1_02.png,asset_v03/Endings/E1/CS_E1_02.png,copy,1920,1080,2813191,
@@ -99,6 +132,13 @@ Art/Endings/E4/ending_E4_03.png,asset_v03/Endings/E4/CS_E4_03.png,copy,1920,1080
 Art/Endings/E5/ending_E5_01.png,asset_v03/Endings/E5/CS_E5_01.png,copy,1920,1080,2788231,
 Art/Endings/E5/ending_E5_02.png,asset_v03/Endings/E5/CS_E5_02.png,copy,1920,1080,2724558,
 Art/Endings/E5/ending_E5_03.png,asset_v03/Endings/E5/CS_E5_03.png,copy,1920,1080,2801613,
+Art/Endings/cs_flashback_2004_1.png,asset_v05/Art/Endings/cs_flashback_2004_1.png,copy,1920,1080,5075351,
+Art/Endings/cs_flashback_2004_2.png,asset_v05/Art/Endings/cs_flashback_2004_2.png,copy,1920,1080,3844095,
+Art/Endings/cs_flashback_2004_3.png,asset_v05/Art/Endings/cs_flashback_2004_3.png,copy,1920,1080,4485081,
+Art/Endings/cs_flashback_2004_4.png,asset_v05/Art/Endings/cs_flashback_2004_4.png,copy,1920,1080,4902200,
+Art/Endings/cs_intro_1.png,asset_v05/Art/Endings/cs_intro_1.png,copy,1920,1080,4256786,
+Art/Endings/cs_intro_2.png,asset_v05/Art/Endings/cs_intro_2.png,copy,1920,1080,4626818,
+Art/Endings/cs_intro_3.png,asset_v05/Art/Endings/cs_intro_3.png,copy,1920,1080,4350533,
 Art/FX/fx_ash.png,asset_v02/FX/ash.png,copy,128,128,768,
 Art/FX/fx_cold_mist.png,asset_v02/FX/cold_mist.png,copy,128,128,2587,
 Art/FX/fx_fire_00.png,asset_v02/FX/fire_00.png,copy,128,128,6602,
@@ -178,24 +218,35 @@ Art/Maps/map_L10_floor5_corridor.png,asset_v02/Maps/L10_F5.png,copy,539,358,3559
 Art/Maps/map_L15_boiler_room.png,asset_v02/Maps/L15_boiler.png,copy,539,358,347182,Nền map đi 4 hướng
 Art/Maps/map_L15_old_corridor.png,asset_v02/Maps/L15_old_corridor.png,copy,626,619,725711,Nền map đi 4 hướng
 Art/Maps/map_L15_sealed_stairs.png,asset_v02/Maps/L15_stairs.png,copy,539,358,338311,Nền map đi 4 hướng
+Art/Props/prop_basement_ladder.png,asset_v05/Chinh_trong_game/Art/Props/prop_basement_ladder.png,copy,168,1448,80187,Bản đã chỉnh khi gắn vào game
 Art/Props/prop_boiler_valve.png,asset_v02/Props/valve.png,copy,303,299,122995,
+Art/Props/prop_calendar_torn.png,asset_v05/Chinh_trong_game/Art/Props/prop_calendar_torn.png,copy,297,400,208339,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_calendar_torn_L01.png,asset_v05/Chinh_trong_game/Art/Props/prop_calendar_torn_L01.png,copy,285,516,112650,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_calendar_torn_L03.png,asset_v05/Chinh_trong_game/Art/Props/prop_calendar_torn_L03.png,copy,507,756,319950,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_calendar_torn_L11.png,asset_v05/Chinh_trong_game/Art/Props/prop_calendar_torn_L11.png,copy,294,585,126162,Bản đã chỉnh khi gắn vào game
 Art/Props/prop_candle_off.png,asset_v02/Props/candle_off.png,copy,304,300,89176,
 Art/Props/prop_candle_on.png,asset_v02/Props/candle_on.png,copy,303,300,100880,
 Art/Props/prop_cassette_tape.png,asset_v02/Props/tape.png,copy,304,299,116345,
 Art/Props/prop_crate.png,asset_v02/Props/crate.png,copy,304,300,137064,
 Art/Props/prop_crate_target_marker.png,asset_v02/Props/target.png,copy,303,300,49701,
 Art/Props/prop_crowbar.png,asset_v02/Props/crowbar.png,copy,303,300,51878,
+Art/Props/prop_duty_log.png,asset_v05/Chinh_trong_game/Art/Props/prop_duty_log.png,copy,160,106,35799,Bản đã chỉnh khi gắn vào game
 Art/Props/prop_floor_hatch_closed.png,asset_v02/Props/hatch_closed.png,copy,303,300,146452,
 Art/Props/prop_floor_hatch_open.png,asset_v02/Props/hatch_open.png,copy,304,300,162791,
 Art/Props/prop_fuse_box_closed.png,asset_v02/Props/fuse_closed.png,copy,303,299,117570,
 Art/Props/prop_fuse_box_open.png,asset_v02/Props/fuse_open.png,copy,304,299,141763,
+Art/Props/prop_handover_file.png,asset_v05/Chinh_trong_game/Art/Props/prop_handover_file.png,copy,161,128,40588,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_note_small.png,asset_v05/Chinh_trong_game/Art/Props/prop_note_small.png,copy,74,78,11681,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_sign_do_not_disturb.png,asset_v05/Chinh_trong_game/Art/Props/prop_sign_do_not_disturb.png,copy,112,264,65356,Bản đã chỉnh khi gắn vào game
 Art/Props/prop_stair_gate_open.png,asset_v02/Props/gate_open.png,copy,304,299,142145,
-Art/Props/prop_stair_gate_welded.png,asset_v02/Props/gate_welded.png,copy,303,299,168603,
+Art/Props/prop_stair_gate_welded.png,asset_v05/Art/Props/prop_stair_gate_welded.png,copy,303,299,176467,
+Art/Props/prop_timesheet.png,asset_v05/Chinh_trong_game/Art/Props/prop_timesheet.png,copy,528,120,38227,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_tray_porridge.png,asset_v05/Chinh_trong_game/Art/Props/prop_tray_porridge.png,copy,360,190,20697,Bản đã chỉnh khi gắn vào game
 Art/Props/prop_wall_clock.png,asset_v02/Props/clock.png,copy,304,300,158836,
-Art/Props/prop_wardrobe_closed.png,asset_v02/Props/closet_closed.png,copy,304,299,143233,
-Art/Props/prop_wardrobe_closed_scorched.png,asset_v02/Props/closet_closed_scorched.png,copy,304,299,108366,
-Art/Props/prop_wardrobe_open.png,asset_v02/Props/closet_open.png,copy,303,299,160789,
-Art/Props/prop_wardrobe_open_scorched.png,asset_v02/Props/closet_open_scorched.png,copy,303,299,121584,
+Art/Props/prop_wardrobe_closed.png,asset_v05/Chinh_trong_game/Art/Props/prop_wardrobe_closed.png,copy,304,299,139648,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_wardrobe_closed_scorched.png,asset_v05/Chinh_trong_game/Art/Props/prop_wardrobe_closed_scorched.png,copy,304,299,102729,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_wardrobe_open.png,asset_v05/Chinh_trong_game/Art/Props/prop_wardrobe_open.png,copy,303,299,156341,Bản đã chỉnh khi gắn vào game
+Art/Props/prop_wardrobe_open_scorched.png,asset_v05/Chinh_trong_game/Art/Props/prop_wardrobe_open_scorched.png,copy,303,299,115634,Bản đã chỉnh khi gắn vào game
 Art/Puzzles/P01_KeyBoard/puzzle_P01_background.png,asset_v03/Puzzle/P01/background.png,copy,1920,1080,32856,
 Art/Puzzles/P01_KeyBoard/puzzle_P01_key_1004.png,asset_v03/Puzzle/P01/key_1004.png,copy,164,174,2023,
 Art/Puzzles/P01_KeyBoard/puzzle_P01_key_1102.png,asset_v03/Puzzle/P01/key_1102.png,copy,164,174,2010,
@@ -234,6 +285,7 @@ Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_1.png,asset_v03/Puzzle/P03/wheel_1.p
 Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_2.png,asset_v03/Puzzle/P03/wheel_2.png,copy,156,200,2956,
 Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_3.png,asset_v03/Puzzle/P03/wheel_3.png,copy,156,200,2956,
 Art/Puzzles/P03_LockerCode/puzzle_P03_wheel_4.png,asset_v03/Puzzle/P03/wheel_4.png,copy,156,200,2956,
+Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_arrow.png,asset_v05/Chinh_trong_game/Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_arrow.png,copy,200,200,4772,Bản đã chỉnh khi gắn vào game
 Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_floor_5x4.png,asset_v02/Puzzle/P04_floor_5x4.png,copy,640,512,21129,
 Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_layouts.json,asset_v02/Puzzle/P04_layouts.json,copy,,,1478,"Ba màn đẩy thùng, tọa độ (cột, hàng)"
 Art/Puzzles/P04_ColdRoomCrates/puzzle_P04_target_1.png,asset_v02/Puzzle/P04_target_1.png,copy,128,128,334,
@@ -273,6 +325,14 @@ Art/Puzzles/P08_CassetteTapes/puzzle_P08_speed_knob.png,asset_v03/Puzzle/P08/spe
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_1.png,asset_v03/Puzzle/P08/tape_1.png,copy,310,191,16287,
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_2.png,asset_v03/Puzzle/P08/tape_2.png,copy,310,191,15672,
 Art/Puzzles/P08_CassetteTapes/puzzle_P08_tape_3.png,asset_v03/Puzzle/P08/tape_3.png,copy,310,191,16752,
+Art/Puzzles/P09_Corridor/puzzle_P09_corridor_end.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_corridor_end.png,copy,318,386,186888,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_elevator.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_elevator.png,copy,223,428,154698,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_niche.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_niche.png,copy,134,396,1426,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_photo.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_photo.png,copy,268,792,268289,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_sign_left_12_3.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_sign_left_12_3.png,copy,192,170,5860,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_sign_left_13_3.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_sign_left_13_3.png,copy,192,170,6199,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_sign_right_12_5.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_sign_right_12_5.png,copy,192,170,5920,Bản đã chỉnh khi gắn vào game
+Art/Puzzles/P09_Corridor/puzzle_P09_sign_right_13_5.png,asset_v05/Chinh_trong_game/Art/Puzzles/P09_Corridor/puzzle_P09_sign_right_13_5.png,copy,192,170,6225,Bản đã chỉnh khi gắn vào game
 Art/Puzzles/P11_Clock2004/puzzle_P11_hand_hour.png,asset_v02/Puzzle/P11_hand_hour.png,copy,128,128,331,
 Art/Puzzles/P11_Clock2004/puzzle_P11_hand_minute.png,asset_v02/Puzzle/P11_hand_minute.png,copy,128,128,366,
 Art/Puzzles/P12_RooftopSignal/puzzle_P12_background.png,asset_v03/Puzzle/P12/background.png,copy,1920,1080,34667,
@@ -301,6 +361,12 @@ Art/Signs/sign_door_13_5.png,asset_v02/Signs/door_13-5.png,copy,174,74,2110,
 Art/Signs/sign_door_13_7.png,asset_v02/Signs/door_13-7.png,copy,174,74,1941,
 Art/Signs/sign_door_502.png,asset_v02/Signs/door_502.png,copy,174,74,2302,
 Art/Signs/sign_door_505.png,asset_v02/Signs/door_505.png,copy,174,74,1837,
+Art/UI/ui_bag_open.png,asset_v05/Chinh_trong_game/Art/UI/ui_bag_open.png,copy,1600,1000,2870717,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_bag_slot.png,asset_v05/Chinh_trong_game/Art/UI/ui_bag_slot.png,copy,256,256,95769,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_bag_slot_selected.png,asset_v05/Chinh_trong_game/Art/UI/ui_bag_slot_selected.png,copy,256,256,115883,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_board_cork.png,asset_v05/Art/UI/ui_board_cork.png,copy,1600,900,3688213,
+Art/UI/ui_board_note.png,asset_v05/Chinh_trong_game/Art/UI/ui_board_note.png,copy,225,159,74988,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_board_pin.png,asset_v05/Chinh_trong_game/Art/UI/ui_board_pin.png,copy,25,41,1982,Bản đã chỉnh khi gắn vào game
 Art/UI/ui_button_disabled.png,asset_v01/Hotel_Assets_v01/ui/ui_button_disabled.svg,svg->png x2,720,160,1694,"Chrome headless, font Arial của Windows"
 Art/UI/ui_button_normal.png,asset_v01/Hotel_Assets_v01/ui/ui_button_normal.svg,svg->png x2,720,160,1647,"Chrome headless, font Arial của Windows"
 Art/UI/ui_button_pressed.png,asset_v01/Hotel_Assets_v01/ui/ui_button_pressed.svg,svg->png x2,720,160,1672,"Chrome headless, font Arial của Windows"
@@ -333,6 +399,11 @@ Art/UI/ui_elevator_btn_9_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_9_off
 Art/UI/ui_elevator_btn_9_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_9_on.svg,svg->png x2,224,224,15305,"Chrome headless, font Arial của Windows"
 Art/UI/ui_elevator_btn_B1_off.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_B1_off.svg,svg->png x2,224,224,15179,"Chrome headless, font Arial của Windows"
 Art/UI/ui_elevator_btn_B1_on.png,asset_v01/Hotel_Assets_v01/ui/ui_elevator_B1_on.svg,svg->png x2,224,224,14941,"Chrome headless, font Arial của Windows"
+Art/UI/ui_elevator_btn_blank_13_on.png,asset_v05/Chinh_trong_game/Art/UI/ui_elevator_btn_blank_13_on.png,copy,224,224,11684,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_elevator_btn_blank_off.png,asset_v05/Chinh_trong_game/Art/UI/ui_elevator_btn_blank_off.png,copy,224,224,12553,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_elevator_btn_blank_on.png,asset_v05/Chinh_trong_game/Art/UI/ui_elevator_btn_blank_on.png,copy,224,224,12331,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_elevator_panel_plate.png,asset_v05/Chinh_trong_game/Art/UI/ui_elevator_panel_plate.png,copy,67,254,28238,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_hotspot_glow.png,asset_v05/Chinh_trong_game/Art/UI/ui_hotspot_glow.png,copy,96,96,3411,Bản đã chỉnh khi gắn vào game
 Art/UI/ui_icon_back.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_back.svg,svg->png x2,192,192,1447,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_check.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_check.svg,svg->png x2,192,192,3209,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_close.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_close.svg,svg->png x2,192,192,1746,"Chrome headless, font Arial của Windows"
@@ -341,30 +412,80 @@ Art/UI/ui_icon_door.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_door.svg,svg->png 
 Art/UI/ui_icon_hint.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_hint.svg,svg->png x2,192,192,4187,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_inventory.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_inventory.svg,svg->png x2,192,192,1827,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_menu.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_menu.svg,svg->png x2,192,192,835,"Chrome headless, font Arial của Windows"
-Art/UI/ui_icon_observe.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_observe.svg,svg->png x2,192,192,5391,"Chrome headless, font Arial của Windows"
+Art/UI/ui_icon_musicbox.png,asset_v05/Chinh_trong_game/Art/UI/ui_icon_musicbox.png,copy,192,192,5079,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_icon_observe.png,asset_v05/Chinh_trong_game/Art/UI/ui_icon_observe.png,copy,192,192,13641,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_icon_pause.png,asset_v05/Chinh_trong_game/Art/UI/ui_icon_pause.png,copy,192,192,1489,Bản đã chỉnh khi gắn vào game
 Art/UI/ui_icon_shiftlog.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_shiftlog.svg,svg->png x2,192,192,1750,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_take.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_take.svg,svg->png x2,192,192,4148,"Chrome headless, font Arial của Windows"
 Art/UI/ui_icon_talk.png,asset_v01/Hotel_Assets_v01/ui/ui_icon_talk.svg,svg->png x2,192,192,1749,"Chrome headless, font Arial của Windows"
 Art/UI/ui_inventory_slot_empty.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_empty.svg,svg->png x2,288,288,2448,"Chrome headless, font Arial của Windows"
 Art/UI/ui_inventory_slot_locked.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_locked.svg,svg->png x2,288,288,2366,"Chrome headless, font Arial của Windows"
 Art/UI/ui_inventory_slot_selected.png,asset_v01/Hotel_Assets_v01/ui/ui_inventory_selected.svg,svg->png x2,288,288,2404,"Chrome headless, font Arial của Windows"
-Art/UI/ui_logo_title.png,asset_v01/Hotel_Assets_v01/ui/ui_logo_title.svg,svg->png x1,1100,350,22615,"Chrome headless, thay Georgia bằng Cambria để đủ dấu tiếng Việt"
+Art/UI/ui_logo_title.png,asset_v05/Chinh_trong_game/Art/UI/ui_logo_title.png,copy,1760,720,483487,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_paper_page.png,asset_v05/Chinh_trong_game/Art/UI/ui_paper_page.png,copy,1360,860,1221529,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_shiftlog_marks.png,asset_v05/Chinh_trong_game/Art/UI/ui_shiftlog_marks.png,copy,192,96,11196,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_shiftlog_paper.png,asset_v05/Art/UI/ui_shiftlog_paper.png,copy,1600,1000,2773302,
+Art/UI/ui_spotlight_hole.png,asset_v05/Chinh_trong_game/Art/UI/ui_spotlight_hole.png,copy,520,520,8858,Bản đã chỉnh khi gắn vào game
+Art/UI/ui_spotlight_ring.png,asset_v05/Chinh_trong_game/Art/UI/ui_spotlight_ring.png,copy,520,520,36887,Bản đã chỉnh khi gắn vào game
 Audio/Ambience/am_F13_drone_loop.wav,asset_v01/Hotel_Assets_v01/audio/am_f13_drone_loop_12s.wav,copy,,,1058444,
+Audio/Ambience/am_boiler_pipes.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_boiler_pipes.ogg,copy,,,352879,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_cold_room.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_cold_room.ogg,copy,,,367214,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_corridor_hum.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_corridor_hum.ogg,copy,,,554376,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_elevator_hum.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_elevator_hum.ogg,copy,,,338988,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_f13_memory.ogg,asset_v05/Audio/Ambience/am_f13_memory.ogg,copy,,,700941,
+Audio/Ambience/am_kitchen_fridge.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_kitchen_fridge.ogg,copy,,,377466,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_lobby_night.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_lobby_night.ogg,copy,,,373733,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_office_clock.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_office_clock.ogg,copy,,,362171,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_rooftop_wind.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_rooftop_wind.ogg,copy,,,404968,Bản đã chỉnh khi gắn vào game
+Audio/Ambience/am_room_quiet.ogg,asset_v05/Chinh_trong_game/Audio/Ambience/am_room_quiet.ogg,copy,,,387690,Bản đã chỉnh khi gắn vào game
 Audio/Music/mu_MU01_menu.ogg,asset_v03/Music/mu_MU01_menu.ogg,copy,,,153690,
 Audio/Music/mu_MU02_lobby.ogg,asset_v03/Music/mu_MU02_lobby.ogg,copy,,,192126,
 Audio/Music/mu_MU03_music_box_motif.wav,asset_v01/Hotel_Assets_v01/audio/mu_MU03_musicbox_motif_31425.wav,copy,,,476324,
 Audio/Music/mu_MU04_floor13.ogg,asset_v03/Music/mu_MU04_floor13_ab.ogg,copy,,,236810,
+Audio/Music/mu_MU05_floor13_memory.ogg,asset_v05/Audio/Music/mu_MU05_floor13_memory.ogg,copy,,,662012,
+Audio/Music/mu_MU06_confrontation.ogg,asset_v05/Audio/Music/mu_MU06_confrontation.ogg,copy,,,746749,
 Audio/Music/mu_MU07_ending_E1.ogg,asset_v03/Music/mu_MU07_E1.ogg,copy,,,192688,
 Audio/Music/mu_MU07_ending_E2.ogg,asset_v03/Music/mu_MU07_E2.ogg,copy,,,225349,
 Audio/Music/mu_MU07_ending_E3.ogg,asset_v03/Music/mu_MU07_E3.ogg,copy,,,183296,
 Audio/Music/mu_MU07_ending_E4.ogg,asset_v03/Music/mu_MU07_E4.ogg,copy,,,209689,
 Audio/Music/mu_MU07_ending_E5.ogg,asset_v03/Music/mu_MU07_E5.ogg,copy,,,211008,
-Audio/Music/nguon_nhac.txt,asset_v03/Music/Nguon_nhac.txt,copy,,,398,"Ghi nguồn nhạc, đưa vào báo cáo"
+Audio/Music/mu_MU08_shift_end.ogg,asset_v05/Audio/Music/mu_MU08_shift_end.ogg,copy,,,78764,
+Audio/Music/mu_MU08_stinger_clue.ogg,asset_v05/Audio/Music/mu_MU08_stinger_clue.ogg,copy,,,27862,
+Audio/Music/mu_MU08_stinger_floor13.ogg,asset_v05/Audio/Music/mu_MU08_stinger_floor13.ogg,copy,,,50425,
+Audio/Music/mu_MU08_stinger_truth.ogg,asset_v05/Audio/Music/mu_MU08_stinger_truth.ogg,copy,,,43009,
+Audio/Music/nguon_nhac.txt,asset_v05/Chinh_trong_game/Audio/Music/nguon_nhac.txt,copy,,,968,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_alarm_fire_short.wav,asset_v05/Audio/SFX/sfx_alarm_fire_short.wav,copy,,,70604,
 Audio/SFX/sfx_burned_shadow_step.wav,asset_v02/Audio/burned_step.wav,copy,,,67958,
 Audio/SFX/sfx_button_press.wav,asset_v01/Hotel_Assets_v01/audio/sfx_button_press.wav,copy,,,5776,
-Audio/SFX/sfx_crate_slide.wav,asset_v02/Audio/crate_slide.wav,copy,,,74132,
+Audio/SFX/sfx_candle_out.wav,asset_v05/Audio/SFX/sfx_candle_out.wav,copy,,,35324,
+Audio/SFX/sfx_cassette_insert.wav,asset_v05/Audio/SFX/sfx_cassette_insert.wav,copy,,,52964,
+Audio/SFX/sfx_cassette_play.wav,asset_v05/Audio/SFX/sfx_cassette_play.wav,copy,,,44144,
+Audio/SFX/sfx_cassette_rewind.wav,asset_v05/Audio/SFX/sfx_cassette_rewind.wav,copy,,,132344,
+Audio/SFX/sfx_cassette_stop.wav,asset_v05/Audio/SFX/sfx_cassette_stop.wav,copy,,,26504,
+Audio/SFX/sfx_clock_adjust.wav,asset_v05/Audio/SFX/sfx_clock_adjust.wav,copy,,,26504,
+Audio/SFX/sfx_crate_push.wav,asset_v05/Audio/SFX/sfx_crate_push.wav,copy,,,26504,
+Audio/SFX/sfx_crate_slide.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_crate_slide.wav,copy,,,30032,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_crowbar_gate.wav,asset_v05/Audio/SFX/sfx_crowbar_gate.wav,copy,,,132344,
+Audio/SFX/sfx_door_close.wav,asset_v05/Audio/SFX/sfx_door_close.wav,copy,,,70604,
+Audio/SFX/sfx_door_knock.wav,asset_v05/Audio/SFX/sfx_door_knock.wav,copy,,,70604,
+Audio/SFX/sfx_door_locked.wav,asset_v05/Audio/SFX/sfx_door_locked.wav,copy,,,44144,
+Audio/SFX/sfx_door_open.wav,asset_v05/Audio/SFX/sfx_door_open.wav,copy,,,70604,
+Audio/SFX/sfx_elevator_buzz.wav,asset_v05/Audio/SFX/sfx_elevator_buzz.wav,copy,,,35324,
 Audio/SFX/sfx_elevator_chime.wav,asset_v01/Hotel_Assets_v01/audio/sfx_elevator_chime.wav,copy,,,176444,
+Audio/SFX/sfx_elevator_close.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_elevator_close.wav,copy,,,105884,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_elevator_move.wav,asset_v05/Audio/SFX/sfx_elevator_move.wav,copy,,,176444,
+Audio/SFX/sfx_elevator_open.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_elevator_open.wav,copy,,,105884,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_fire_large.wav,asset_v05/Audio/SFX/sfx_fire_large.wav,copy,,,264644,
+Audio/SFX/sfx_fire_small.wav,asset_v05/Audio/SFX/sfx_fire_small.wav,copy,,,264644,
+Audio/SFX/sfx_fusebox.wav,asset_v05/Audio/SFX/sfx_fusebox.wav,copy,,,35324,
 Audio/SFX/sfx_hatch_latch.wav,asset_v02/Audio/hatch_latch.wav,copy,,,64430,
+Audio/SFX/sfx_heartbeat.wav,asset_v05/Audio/SFX/sfx_heartbeat.wav,copy,,,88244,
+Audio/SFX/sfx_item_pickup.wav,asset_v05/Audio/SFX/sfx_item_pickup.wav,copy,,,26504,
+Audio/SFX/sfx_light_flicker.wav,asset_v05/Audio/SFX/sfx_light_flicker.wav,copy,,,88244,
+Audio/SFX/sfx_lock_dial.wav,asset_v05/Audio/SFX/sfx_lock_dial.wav,copy,,,8864,
+Audio/SFX/sfx_lock_unlock.wav,asset_v05/Audio/SFX/sfx_lock_unlock.wav,copy,,,70604,
+Audio/SFX/sfx_match_strike.wav,asset_v05/Audio/SFX/sfx_match_strike.wav,copy,,,70604,
+Audio/SFX/sfx_metal_thud_far.wav,asset_v05/Audio/SFX/sfx_metal_thud_far.wav,copy,,,176444,
 Audio/SFX/sfx_morse_long.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_long.wav,copy,,,39734,
 Audio/SFX/sfx_morse_short.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_short.wav,copy,,,13274,
 Audio/SFX/sfx_morse_sos.wav,asset_v01/Hotel_Assets_v01/audio/sfx_morse_SOS.wav,copy,,,396944,
@@ -373,16 +494,37 @@ Audio/SFX/sfx_music_box_note_2.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox
 Audio/SFX/sfx_music_box_note_3.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note3.wav,copy,,,132344,
 Audio/SFX/sfx_music_box_note_4.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note4.wav,copy,,,132344,
 Audio/SFX/sfx_music_box_note_5.wav,asset_v01/Hotel_Assets_v01/audio/sfx_musicbox_note5.wav,copy,,,132344,
+Audio/SFX/sfx_observe.wav,asset_v05/Audio/SFX/sfx_observe.wav,copy,,,70604,
+Audio/SFX/sfx_paper_flip.wav,asset_v05/Audio/SFX/sfx_paper_flip.wav,copy,,,35324,
+Audio/SFX/sfx_phone_pickup.wav,asset_v05/Audio/SFX/sfx_phone_pickup.wav,copy,,,35324,
+Audio/SFX/sfx_phone_ring.wav,asset_v05/Audio/SFX/sfx_phone_ring.wav,copy,,,176444,
+Audio/SFX/sfx_photo_snap.wav,asset_v05/Audio/SFX/sfx_photo_snap.wav,copy,,,26504,
 Audio/SFX/sfx_radio_static.wav,asset_v01/Hotel_Assets_v01/audio/sfx_radio_static.wav,copy,,,176444,
+Audio/SFX/sfx_reception_bell.wav,asset_v05/Audio/SFX/sfx_reception_bell.wav,copy,,,88244,
+Audio/SFX/sfx_relic_place.wav,asset_v05/Audio/SFX/sfx_relic_place.wav,copy,,,44144,
+Audio/SFX/sfx_safe_alarm.wav,asset_v05/Audio/SFX/sfx_safe_alarm.wav,copy,,,132344,
 Audio/SFX/sfx_safe_beep.wav,asset_v01/Hotel_Assets_v01/audio/sfx_safe_beep.wav,copy,,,7982,
+Audio/SFX/sfx_safe_open.wav,asset_v05/Audio/SFX/sfx_safe_open.wav,copy,,,88244,
 Audio/SFX/sfx_safe_return.wav,asset_v02/Audio/safe_return.wav,copy,,,74132,
 Audio/SFX/sfx_sanity_loss.wav,asset_v02/Audio/sanity_loss.wav,copy,,,70604,
-Audio/SFX/sfx_step_tile_a.wav,asset_v02/Audio/shoe_tile_a.wav,copy,,,63106,
-Audio/SFX/sfx_step_tile_b.wav,asset_v02/Audio/shoe_tile_b.wav,copy,,,64694,
+Audio/SFX/sfx_signal_switch.wav,asset_v05/Audio/SFX/sfx_signal_switch.wav,copy,,,26504,
+Audio/SFX/sfx_spark.wav,asset_v05/Audio/SFX/sfx_spark.wav,copy,,,35324,
+Audio/SFX/sfx_steam.wav,asset_v05/Audio/SFX/sfx_steam.wav,copy,,,105884,
+Audio/SFX/sfx_step_tile_a.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_step_tile_a.wav,copy,,,28734,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_step_tile_b.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_step_tile_b.wav,copy,,,30670,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_step_tile_c.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_step_tile_c.wav,copy,,,31318,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_step_tile_d.wav,asset_v05/Chinh_trong_game/Audio/SFX/sfx_step_tile_d.wav,copy,,,29380,Bản đã chỉnh khi gắn vào game
+Audio/SFX/sfx_ui_close.wav,asset_v05/Audio/SFX/sfx_ui_close.wav,copy,,,17684,
 Audio/SFX/sfx_ui_confirm.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_confirm.wav,copy,,,14156,
 Audio/SFX/sfx_ui_error.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_error.wav,copy,,,16802,
+Audio/SFX/sfx_ui_open.wav,asset_v05/Audio/SFX/sfx_ui_open.wav,copy,,,17684,
 Audio/SFX/sfx_ui_tap.wav,asset_v01/Hotel_Assets_v01/audio/sfx_ui_tap.wav,copy,,,4894,
+Audio/SFX/sfx_valve.wav,asset_v05/Audio/SFX/sfx_valve.wav,copy,,,70604,
 Audio/SFX/sfx_wardrobe_knock.wav,asset_v02/Audio/wardrobe_knock.wav,copy,,,103238,
+Audio/SFX/sfx_wardrobe_open.wav,asset_v05/Audio/SFX/sfx_wardrobe_open.wav,copy,,,52964,
+Audio/SFX/sfx_water_drip.wav,asset_v05/Audio/SFX/sfx_water_drip.wav,copy,,,26504,
+Audio/SFX/sfx_water_flow.wav,asset_v05/Audio/SFX/sfx_water_flow.wav,copy,,,176444,
+Audio/SFX/sfx_whisper.wav,asset_v05/Audio/SFX/sfx_whisper.wav,copy,,,176444,
 Audio/Voice/vo_tape_C09.ogg,asset_v04/Audio/P08/vo_tape_C09.ogg,copy,,,129626,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
 Audio/Voice/vo_tape_C10.ogg,asset_v04/Audio/P08/vo_tape_C10.ogg,copy,,,133304,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
 Audio/Voice/vo_tape_C11.ogg,asset_v04/Audio/P08/vo_tape_C11.ogg,copy,,,176673,"Đoạn băng cho P08, phụ đề trong Data/puzzle_P08_tape_transcript.json"
