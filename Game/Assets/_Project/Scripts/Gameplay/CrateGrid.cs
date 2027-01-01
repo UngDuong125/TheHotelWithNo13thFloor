@@ -17,6 +17,7 @@ public class CrateGrid
     readonly Layout layout;
     readonly List<Vector2Int> crates;
 
+    public Vector2Int Size => size;
     public Vector2Int Player { get; private set; }
     public IReadOnlyList<Vector2Int> Crates => crates;
     public IReadOnlyList<Vector2Int> Targets => layout.targets;
@@ -53,5 +54,5 @@ public class CrateGrid
         return true;
     }
 
-    bool IsInside(Vector2Int cell) => cell.x >= 0 && cell.y >= 0 && cell.x < size.x && cell.y < size.y;
+    public bool IsInside(Vector2Int cell) => cell.x >= 0 && cell.y >= 0 && cell.x < size.x && cell.y < size.y;
 }

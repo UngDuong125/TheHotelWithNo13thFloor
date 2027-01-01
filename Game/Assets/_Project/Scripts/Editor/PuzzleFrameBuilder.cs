@@ -10,6 +10,7 @@ using UnityEngine.UI;
 public static class PuzzleFrameBuilder
 {
     const string HintsPath = "Assets/_Project/Data/Puzzles/puzzle_hints.json";
+    const string CloseIconPath = "Assets/_Project/Art/UI/ui_icon_close.png";
 
     public static PuzzleFrame Add(GameObject panel, string puzzleId, Button hintButton, TMP_Text hintLabel,
         TMP_Text hintText, Button skipButton, UnityAction giveReward)
@@ -28,5 +29,27 @@ public static class PuzzleFrameBuilder
         var field = typeof(PuzzleFrame).GetField("onSkipped", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         UnityEventTools.AddPersistentListener((UnityEvent)field.GetValue(frame), giveReward);
         return frame;
+    }
+
+    // Dấu X đóng bảng ở góc trên phải, trong khung. Vùng bấm rộng hơn hình để chạm bằng ngón tay vẫn trúng.
+    public static Button AddCloseButton(Transform board, Vector2 topLeft)
+    {
+        var go = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(board, false);
+        var area = (RectTransform)go.transform;
+        area.anchorMin = area.anchorMax = area.pivot = new Vector2(0, 1);
+        area.anchoredPosition = new Vector2(topLeft.x, -topLeft.y);
+        area.sizeDelta = new Vector2(84, 84);
+        go.GetComponent<Image>().color = Color.clear;
+
+        var icon = new GameObject("Icon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        icon.transform.SetParent(go.transform, false);
+        icon.rectTransform.sizeDelta = new Vector2(60, 60);
+        icon.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(CloseIconPath);
+        icon.color = new Color32(230, 194, 128, 255);
+        icon.raycastTarget = false;
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = icon;
+        return button;
     }
 }

@@ -18,6 +18,7 @@ public class CratePuzzle : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     [SerializeField] GameObject panel;
     [SerializeField] PuzzleFrame frame;
+    [SerializeField] CrateHintArrow hintArrow;
     [SerializeField] Vector2Int size = new Vector2Int(5, 4);
     [Tooltip("Lấy từ puzzle_P04_layouts.json. Bố cục nào cũng phải có lời giải.")]
     [SerializeField] List<CrateGrid.Layout> layouts = new List<CrateGrid.Layout>();
@@ -92,6 +93,9 @@ public class CratePuzzle : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     void Update()
     {
+        if (panel.activeSelf)
+            hintArrow.Follow(grid, busy);
+
         Keyboard keyboard = Keyboard.current;
         // Đang mở sổ ca, túi đồ hay tạm dừng thì phím mũi tên không được đẩy thùng phía sau.
         if (!panel.activeSelf || keyboard == null || Floor13Pause.IsWindowOpen)

@@ -49,7 +49,7 @@ Quy ước gợi ý: **G1** nhắc nơi cần tìm, **G2** nhắc loại manh m�
 - **Mục tiêu:** Đẩy 3 thùng hàng lên 3 ô đánh dấu để lộ cửa ngầm xuống hầm.
 - **Cách chơi:** lưới 5×4 kiểu Sokoban nhẹ; người chơi vuốt để đẩy thùng; Reset không giới hạn.
 - **Lời giải (mẫu):** thùng A lên ô ngoài cùng trái, thùng B ô giữa, thùng C ô phải; tổng 14 bước tối thiểu. Có sẵn 3 bố cục để chọn ngẫu nhiên.
-- **Gợi ý:** G1 "Các ô vạch trắng" · G2 "Đẩy thùng cạnh tường trước" · G3 chỉ bước đầu.
+- **Gợi ý:** G1 "Đừng đẩy thùng vào góc không có vạch trắng" · G2 "Đứng đối diện hướng muốn đẩy" · G3 mũi tên trên sàn chỉ từng bước từ chỗ đang đứng; thế bí thì nhắc bấm Làm lại.
 - **Thưởng:** I06 (Chìa hầm) nếu chưa nhận từ Tuấn; M07 sau kệ.
 
 ## P05 — Ghép ảnh xé (Ca 3)

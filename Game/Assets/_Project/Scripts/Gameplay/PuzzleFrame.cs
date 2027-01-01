@@ -40,6 +40,8 @@ public class PuzzleFrame : MonoBehaviour
 
     public bool IsDone => DialogueVariables.Get(Var("done")) != 0;
 
+    public bool IsLastHintUsed => DialogueVariables.Get(Var("hint3_used")) != 0;
+
     string Var(string suffix) => puzzleId.ToLowerInvariant() + "_" + suffix;
 
     [Serializable]

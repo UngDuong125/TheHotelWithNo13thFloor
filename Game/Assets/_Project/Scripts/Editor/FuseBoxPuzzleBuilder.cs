@@ -74,10 +74,10 @@ public static class FuseBoxPuzzleBuilder
         hintText.color = new Color32(232, 196, 122, 255);
         PlaceTopLeft(hintText.rectTransform, new Vector2(160, 305), new Vector2(1600, 60));
 
-        // Ba nút dồn về bên trái: góc dưới phải là chỗ của Sổ Ca, Manh mối, Túi đồ, HUD nằm trên bảng nên sẽ che nút.
+        // Hai nút dồn về bên trái: góc dưới phải là chỗ của Sổ Ca, Manh mối, Túi đồ, HUD nằm trên bảng nên sẽ che nút.
         Button hintButton = NewButton("HintButton", board.transform, "Gợi ý 1/3", new Vector2(140, 895), new Vector2(380, 70), out TMP_Text hintLabel);
-        Button leaveButton = NewButton("LeaveButton", board.transform, "Rời đi", new Vector2(560, 895), new Vector2(380, 70), out _);
-        Button skipButton = NewButton("SkipButton", board.transform, "Bỏ qua tạm", new Vector2(980, 895), new Vector2(380, 70), out _);
+        Button leaveButton = PuzzleFrameBuilder.AddCloseButton(board.transform, new Vector2(1726, 190));
+        Button skipButton = NewButton("SkipButton", board.transform, "Bỏ qua tạm", new Vector2(560, 895), new Vector2(380, 70), out _);
 
         var puzzle = canvasObject.AddComponent<FuseBoxPuzzle>();
         PuzzleFrame frame = PuzzleFrameBuilder.Add(panel, "P02", hintButton, hintLabel, hintText, skipButton, puzzle.GiveReward);

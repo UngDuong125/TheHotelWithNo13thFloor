@@ -20,9 +20,9 @@
     ] },
   { "id": "P04", "solveMinutes": 15, "canSkip": true,
     "hints": [
-      "Để ý các ô vạch trắng trên sàn.",
-      "Đẩy thùng cạnh tường trước.",
-      "Thùng chỉ đẩy được, không kéo được. Vòng ra phía đối diện ô vạch trắng rồi hẵng đẩy."
+      "Đừng đẩy thùng vào góc không có vạch trắng, sẽ không lấy ra được.",
+      "Muốn đẩy thùng sang trái thì đứng bên phải nó. Đi vòng ra sau rồi hẵng đẩy.",
+      "Đi theo mũi tên vàng trên sàn."
     ] },
   { "id": "P05", "solveMinutes": 15, "canSkip": true,
     "hints": [
