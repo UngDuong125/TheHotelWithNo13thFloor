@@ -1,4 +1,4 @@
-"""Gom asset_v01 đến asset_v04 vào asset_final/ với tên file thống nhất.
+"""Gom asset_v01 đến asset_v05 vào asset_final/ với tên file thống nhất.
 
 Khi một đợt sau giao lại file đã có ở đợt trước (cùng đường dẫn), bản mới thay bản cũ.
 
@@ -24,6 +24,8 @@ V1 = ROOT / "asset_v01" / "Hotel_Assets_v01"
 V2 = ROOT / "asset_v02"
 V3 = ROOT / "asset_v03"
 V4 = ROOT / "asset_v04"
+V5 = ROOT / "asset_v05"
+V5_ADJUSTED = V5 / "Chinh_trong_game"
 OUT = ROOT / "asset_final"
 SVG2PNG = Path(__file__).with_name("svg2png.mjs")
 
@@ -196,6 +198,15 @@ EXCLUDED = {
     "asset_v02/manifest.csv": "Manifest v02",
     "asset_v03/README.md": "Ghi chú đợt v03, nội dung cần thiết chép vào asset_final/README.md",
     "asset_v03/manifest.csv": "Manifest v03",
+    "asset_v04/Actors/SP02_burned_patrol_down.png": "Dải khung gốc, đã cắt thành burned_shadow_patrol_down_00 đến 05",
+    "asset_v04/Actors/SP02_burned_patrol_up.png": "Dải khung gốc, đã cắt thành burned_shadow_patrol_up_00 đến 05",
+    "asset_v05/README.md": "Ghi chú đợt v05",
+    "asset_v05/manifest.csv": "Manifest v05",
+    "asset_v05/Art/Backgrounds/bg_F13A_corridor_end.png": "Ảnh gốc, đã cắt thành puzzle_P09_corridor_end",
+    "asset_v05/Art/Backgrounds/bg_L03_security_room_bao.png": "Ảnh gốc, đã cắt thành char_NPC02_bao_seated",
+    "asset_v05/Art/Clues/clue_C05_paper_blank.png": "Giấy trống, đã ghép chữ thành clue_C05_missing_list",
+    "asset_v05/Art/UI/ui_shiftlog_check.png": "Đã ghép vào ui_shiftlog_marks",
+    "asset_v05/Art/UI/ui_shiftlog_star.png": "Đã ghép vào ui_shiftlog_marks",
 }
 EXCLUDED_SUFFIX = {"preview.jpg": "Ảnh xem trước câu đố, chỉ để tham khảo",
                    "preview.png": "Ảnh xem trước câu đố, chỉ để tham khảo"}
@@ -419,12 +430,30 @@ def build_c13():
                     "ghép", "Trái: cắt từ C12. Phải: I02"))
 
 
+def replace(src, path, note):
+    """Như copy, nhưng được thay file đã có từ bước trước."""
+    for old in [x for x in records if x[0] == path]:
+        records.remove(old)
+        if old[1] in used_sources:
+            superseded[old[1]] = rel(src)
+    copy(src, path, note)
+
+
+def build_v5():
+    """v05 xếp thư mục và đặt tên sẵn như asset_final. Bản trong Chinh_trong_game thay bản gốc cùng đường dẫn."""
+    for f in sorted(p for p in V5.rglob("*") if p.is_file()):
+        if V5_ADJUSTED not in f.parents and rel(f) not in EXCLUDED:
+            replace(f, f.relative_to(V5).as_posix(), "")
+    for f in sorted(p for p in V5_ADJUSTED.rglob("*") if p.is_file()):
+        replace(f, f.relative_to(V5_ADJUSTED).as_posix(), "Bản đã chỉnh khi gắn vào game")
+
+
 # ---------- Kiểm tra ----------
 
 def verify():
     problems = []
     sources = set()
-    for base in (V1, V2, V3, V4):
+    for base in (V1, V2, V3, V4, V5):
         for p in base.rglob("*"):
             if p.is_file():
                 sources.add(rel(p))
@@ -489,6 +518,7 @@ def main():
     build_v3_rest()
     build_v4()
     build_c13()
+    build_v5()
     shutil.copyfile(Path(__file__).with_name("asset_final_README.md"), OUT / "README.md")
     write_manifest()
     problems = verify()

@@ -1,6 +1,6 @@
 # asset_final
 
-Bộ asset dùng cho Unity, gom từ asset_v01 đến asset_v04 với tên file thống nhất. Khi một đợt sau giao lại file đã có ở đợt trước (cùng đường dẫn), bản mới thay bản cũ, và script in ra danh sách các file bị thay. Folder này do script sinh ra. Đừng sửa tay trong đây, vì lần chạy sau sẽ ghi đè.
+Bộ asset dùng cho Unity, gom từ asset_v01 đến asset_v05 với tên file thống nhất. Khi một đợt sau giao lại file đã có ở đợt trước (cùng đường dẫn), bản mới thay bản cũ, và script in ra danh sách các file bị thay. Folder này do script sinh ra. Đừng sửa tay trong đây, vì lần chạy sau sẽ ghi đè.
 
 Tạo lại (chạy ở gốc repo, cần Python có Pillow, Node 18 trở lên và Chrome):
 
@@ -8,7 +8,7 @@ Tạo lại (chạy ở gốc repo, cần Python có Pillow, Node 18 trở lên 
 python tools/asset_build/build_asset_final.py
 ```
 
-Khi có đợt asset mới (v05), thêm bảng đổi tên vào script rồi chạy lại. Script dừng nếu còn file nguồn chưa được đổi tên hoặc loại trừ, nếu hai file trùng tên đích, hoặc nếu một bước kiểm tra không qua.
+Khi có đợt asset mới (v06), thêm bảng đổi tên vào script rồi chạy lại. Script dừng nếu còn file nguồn chưa được đổi tên hoặc loại trừ, nếu hai file trùng tên đích, hoặc nếu một bước kiểm tra không qua.
 
 `manifest.csv` ghi từng file: Đường dẫn mới, file nguồn, cách xử lý, kích thước.
 
@@ -16,16 +16,16 @@ Khi có đợt asset mới (v05), thêm bảng đổi tên vào script rồi ch�
 
 | Folder | Nội dung |
 |---|---|
-| Art/Backgrounds | Nền tranh v01 (1672 x 941) cho cảnh bấm chọn và nền hội thoại |
+| Art/Backgrounds | Nền tranh cho cảnh bấm chọn và nền hội thoại, phần lớn 1672 x 941 |
 | Art/Maps | Nền map đi 4 hướng v02 |
 | Art/Characters/Portraits | Chân dung hội thoại v01 |
-| Art/Characters/Sprites | Khung hoạt họa: Chau, BurnedShadow, Ghosts2004 |
+| Art/Characters/Sprites | Khung hoạt họa: Chau, BurnedShadow, Ghosts2004. Hình đứng, ngồi của Hạnh, Bảo, bà Ngô |
 | Art/Props | Đồ vật đặt trong map, có bản hai trạng thái |
 | Art/Items/Icons | Icon túi đồ 128 x 128, I01 đến I18 và M01 đến M12 |
 | Art/Items/Large | Ảnh lớn để xem cận cảnh: I02, M01 đến M12 |
-| Art/Clues | Manh mối: C01, C02, C03, C05, C06, C07, C08, C12, C13, C18, giấy Morse của M08 |
+| Art/Clues | Manh mối: C01 đến C08, C12 đến C22, giấy Morse của M08 |
 | Art/Puzzles/Pxx_Ten | Hình và `puzzle_Pxx_layout.json` của từng câu đố |
-| Art/Endings/E1..E5 | Ảnh kết thúc 1920 x 1080, đánh số theo thứ tự chiếu |
+| Art/Endings | E1 đến E5: Ảnh kết thúc 1920 x 1080, đánh số theo thứ tự chiếu. `cs_intro_*`, `cs_flashback_2004_*`: Ảnh mở đầu và hồi tưởng |
 | Art/UI | Nút, khung thoại, nút thang máy, icon, ô túi đồ, logo |
 | Art/HUD | Nút điều khiển cảm ứng, thanh Tỉnh táo |
 | Art/FX | Texture cho Particle System, 8 khung lửa |
@@ -50,6 +50,7 @@ Khi có đợt asset mới (v05), thêm bảng đổi tên vào script rồi ch�
 - Icon M01 đến M12 được thu nhỏ từ ảnh lớn v01, cắt viền trong suốt, chừa lề 8 px.
 - C13 được ghép từ C12 (vùng mặt dây chuyền của bé Châu) và I02. Chữ chú thích chèn trong game.
 - File hình câu đố được thêm tiền tố `puzzle_Pxx_`, và layout.json đã sửa theo tên mới. Phím két P06 đặt tên theo đúng ký tự trên phím: `key_0` đến `key_9`, `key_backspace`, `key_confirm`. Bản v03 đặt `key_0.png` cho phím số 1.
+- File của v05 đã chỉnh khi gắn vào game (cắt nền, lọc tiếng ù, thu nhỏ) lấy từ `asset_v05/Chinh_trong_game`.
 
 ## Ghi chú khi nhập vào Unity
 
@@ -94,3 +95,4 @@ Câu đố:
 - README, manifest, prompts.json, index.html của từng đợt giao.
 - Ảnh `preview.jpg` và `preview.png` của câu đố, chỉ dùng để tham khảo.
 - Bản v03 của P07 và E3_02, đã được v04 thay.
+- Các ảnh gốc đã cắt hoặc ghép thành ảnh khác, danh sách và lý do nằm trong `EXCLUDED` của script.
