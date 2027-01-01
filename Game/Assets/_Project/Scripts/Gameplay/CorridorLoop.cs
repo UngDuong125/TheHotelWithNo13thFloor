@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 // P09, hành lang vô tận F13-A. Lượt đầu là hành lang nguyên vẹn để người chơi nhớ mặt.
 // Mỗi vòng sau đổi thêm đúng một chi tiết so với vòng trước, thứ đã đổi thì giữ nguyên,
@@ -25,11 +27,16 @@ public class CorridorLoop : MonoBehaviour
     [Tooltip("Chỉ bật khi đang tìm: lúc nó bật thì game coi là đang giải đố và không tự lưu.")]
     [SerializeField] GameObject hintPanel;
     [SerializeField] PuzzleFrame frame;
+    [Tooltip("Biểu tượng Gợi ý cạnh nút Quan sát, cũng là Hint Button của Puzzle Frame. Hiện suốt lúc hành lang còn lặp.")]
+    [SerializeField] Button hintIcon;
+    [SerializeField] TMP_Text hintIconLabel;
     [SerializeField] RaincoatStare figure;
     [Tooltip("Những điểm bấm được khi hành lang còn lặp.")]
     [SerializeField] GameObject loopHotspots;
     [Tooltip("Những điểm bấm được khi hành lang đã dừng: tấm ảnh, hốc tường, thang máy, và tiếng đàn.")]
     [SerializeField] GameObject endHotspots;
+    [Tooltip("Hình cuối hành lang có thang máy, chỉ hiện khi hành lang đã dừng. Phải nằm dưới các chi tiết, kẻo che bảng chỉ dẫn.")]
+    [SerializeField] GameObject endView;
     [Tooltip("Chi tiết còn giữ hình đã đổi khi hành lang dừng: tấm ảnh che hốc tường.")]
     [SerializeField] CorridorDetail lastPhoto;
     [Tooltip("Hốc tường sau tấm ảnh.")]
@@ -48,6 +55,8 @@ public class CorridorLoop : MonoBehaviour
 
     [Header("Lời")]
     [TextArea] [SerializeField] string sameLine = "Giống hệt tầng mười hai.";
+    [Tooltip("Bấm Gợi ý ở lượt đầu, lúc chưa có gì thay đổi.")]
+    [TextArea] [SerializeField] string nothingYetLine = "Chưa có gì khác. Nhớ kỹ hành lang này rồi đi tiếp.";
     [TextArea] [SerializeField] string lookLine = "Hình như có gì đó vừa đổi.";
     [TextArea] [SerializeField] string wrongLine = "Không phải. Hành lang lại dài ra từ đầu.";
     [TextArea] [SerializeField] string solvedLine = "Bóng áo mưa không còn ở đó. Có tiếng đàn vọng ra từ sau bức tường.";
@@ -60,6 +69,7 @@ public class CorridorLoop : MonoBehaviour
     void Start()
     {
         darkness.alpha = 0;
+        hintIcon.onClick.AddListener(OnHintIcon);
         if (frame.IsDone)
             ShowEnd();
         else
@@ -86,9 +96,21 @@ public class CorridorLoop : MonoBehaviour
             detail.Show(false);
         loopHotspots.SetActive(true);
         endHotspots.SetActive(false);
+        endView.SetActive(false);
         niche.SetActive(false);
         hintPanel.SetActive(false);
+        // Bảng gợi ý đang tắt nên nút có thể còn kẹt ở số giây chờ cũ.
+        hintIcon.gameObject.SetActive(true);
+        hintIcon.interactable = true;
+        hintIconLabel.text = "Gợi ý";
         figure.SetStep(0);
+    }
+
+    // Các vòng sau thì Puzzle Frame tự nghe nút này và đưa gợi ý.
+    void OnHintIcon()
+    {
+        if (round == 0 && !isWalking)
+            NoticeUI.Show(nothingYetLine);
     }
 
     void ShowNextRound()
@@ -110,7 +132,9 @@ public class CorridorLoop : MonoBehaviour
             detail.Show(detail == lastPhoto);
         loopHotspots.SetActive(false);
         endHotspots.SetActive(true);
+        endView.SetActive(true);
         hintPanel.SetActive(false);
+        hintIcon.gameObject.SetActive(false);
         figure.gameObject.SetActive(false);
     }
 

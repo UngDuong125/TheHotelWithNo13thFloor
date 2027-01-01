@@ -136,6 +136,9 @@ public class PuzzleFrame : MonoBehaviour
 
     void ShowNextHint()
     {
+        // P09 để nút Gợi ý ngoài bảng câu đố, nên nút còn bấm được khi bảng đang tắt.
+        if (!isActiveAndEnabled)
+            return;
         int shown = DialogueVariables.Get(Var("hints"));
         if (cooldownLeft > 0 || shown >= hints.Count)
             return;
