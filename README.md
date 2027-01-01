@@ -36,7 +36,7 @@ Lần mở đầu Unity tải gói Ink từ GitHub và import toàn bộ asset, 
 │   └── Assets/_Project/     Art, Audio, Data, Scenes, Scripts, Prefabs
 ├── docs/                    Tài liệu thiết kế (GDD, cốt truyện, giải đố, kỹ thuật, kế hoạch...)
 ├── asset_final/             Asset đã đổi tên, do tools/asset_build sinh ra
-├── asset_v01/ .. asset_v04/ Các đợt asset gốc
+├── asset_v01/ .. asset_v05/ Các đợt asset gốc
 ├── tools/asset_build/       Script gom asset vào asset_final
 ├── plan/                    Phân công và lịch làm việc
 ├── 23120061.pdf             Ý tưởng ban đầu của dự án
