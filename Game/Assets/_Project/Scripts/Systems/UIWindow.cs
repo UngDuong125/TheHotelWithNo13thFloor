@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Bảng đang mở trên màn hình: sổ ca, bảng manh mối hoặc túi đồ. Mỗi lúc chỉ một bảng.
+// Bảng đang mở trên màn hình: sổ ca, bảng manh mối, túi đồ, ảnh manh mối, hộp hỏi ký sổ. Mỗi lúc chỉ một bảng.
 // Mở bảng này thì bảng kia tự đóng. DialogueRunner cũng đóng bảng khi hội thoại bắt đầu.
 // Việc dừng tầng 13 khi mở bảng do Floor13Pause lo, ở đây không đụng tới timeScale.
 public static class UIWindow

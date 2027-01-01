@@ -30,6 +30,7 @@ public class ShiftLogUI : MonoBehaviour
     [SerializeField] GameObject window;
     [SerializeField] Button closeButton;
     [SerializeField] TMP_Text titleText;
+    [SerializeField] TMP_Text dateText;
     [SerializeField] TMP_Text questText;
     [SerializeField] TMP_Text noteText;
 
@@ -166,7 +167,9 @@ public class ShiftLogUI : MonoBehaviour
     void Refresh()
     {
         shownNight = CurrentNight;
-        titleText.text = "Sổ ca · " + data.TitleOf(shownNight);
+        ShiftNight entry = data.NightOf(shownNight);
+        titleText.text = "Ca " + shownNight + ": " + entry.name;
+        dateText.text = entry.date;
 
         doneQuests.Clear();
         var quests = new StringBuilder();
@@ -182,20 +185,19 @@ public class ShiftLogUI : MonoBehaviour
             // Việc dồn từ ca trước không chặn ký sổ nên không còn dấu sao.
             // Ký hiệu ○ và ✓ rộng khác nhau, nên dấu sao và tên đặt ở vị trí cố định cho thẳng cột.
             string star = "<pos=1.4em>" + (quest.required && !carried ? requiredMark : "") + "<indent=2.8em>";
-            string label = quest.id + " " + quest.title;
             if (quest.IsDone)
             {
                 doneQuests.Add(quest.id);
-                quests.AppendLine(doneMark + star + "<s>" + label + "</s></indent>");
+                quests.AppendLine(doneMark + star + "<s>" + quest.title + "</s></indent>");
             }
             else if (quest.IsLocked)
             {
-                quests.AppendLine("<color=#888888>" + todoMark + star + "<s>" + label + "</s>  " +
+                quests.AppendLine("<color=#7A6A58>" + todoMark + star + "<s>" + quest.title + "</s>  " +
                                   quest.lockedText + "</indent></color>");
             }
             else
             {
-                quests.AppendLine(todoMark + star + label + "</indent>");
+                quests.AppendLine(todoMark + star + quest.title + "</indent>");
             }
         }
         bool onlyWay = Floor13.IsOnlyWay;

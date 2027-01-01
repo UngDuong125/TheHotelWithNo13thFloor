@@ -12,6 +12,7 @@ public class ConfirmBox : MonoBehaviour
     [SerializeField] Button yesButton;
     [SerializeField] TMP_Text yesLabel;
     [SerializeField] Button noButton;
+    [SerializeField] TMP_Text noLabel;
 
     Action onYes;
 
@@ -24,10 +25,11 @@ public class ConfirmBox : MonoBehaviour
         window.SetActive(false);
     }
 
-    public void Show(string question, string yes, Action action)
+    public void Show(string question, string yes, Action action, string no = "Quay lại")
     {
         message.text = question;
         yesLabel.text = yes;
+        noLabel.text = no;
         onYes = action;
         window.SetActive(true);
     }

@@ -204,7 +204,12 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         if (doneWhen.Count == 0)
             SetState(Used);
         foreach (DialogueEffect effect in effects)
+        {
             DialogueVariables.Apply(effect);
+            // Bấm lại vật đã có manh mối thì vẫn mở ảnh, để đọc kỹ thêm.
+            if (ClueBoardUI.instance != null)
+                ClueBoardUI.instance.ShowPictureOf(effect.variable);
+        }
         if (!string.IsNullOrEmpty(line))
             NoticeUI.Show(line);
         onUse.Invoke();

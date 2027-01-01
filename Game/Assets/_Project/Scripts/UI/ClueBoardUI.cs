@@ -27,6 +27,10 @@ public class ClueBoardUI : MonoBehaviour
     [Tooltip("Một Button có TMP_Text con. Mỗi manh mối đã có sinh một bản.")]
     [SerializeField] Button clueButtonPrefab;
     [SerializeField] TMP_Text detailText;
+    [Tooltip("Ảnh nhỏ của manh mối vừa chọn, bấm vào để xem ảnh lớn. Ẩn khi manh mối không có ảnh.")]
+    [SerializeField] Button pictureButton;
+    [SerializeField] Image pictureThumbnail;
+    [SerializeField] ClueImageUI clueImage;
     [Tooltip("Năm dòng theo thứ tự T1 đến T5.")]
     [SerializeField] List<TMP_Text> truthTexts = new List<TMP_Text>();
     [SerializeField] Button linkButton;
@@ -39,6 +43,7 @@ public class ClueBoardUI : MonoBehaviour
     [SerializeField] int foundCount;
 
     ClueBoardData data;
+    ClueEntry shownClue;
     readonly Dictionary<string, Button> buttons = new Dictionary<string, Button>();
 
     public bool isOpen => window.activeSelf;
@@ -52,6 +57,8 @@ public class ClueBoardUI : MonoBehaviour
         openButton.onClick.AddListener(Toggle);
         closeButton.onClick.AddListener(Close);
         linkButton.onClick.AddListener(Link);
+        pictureButton.onClick.AddListener(() => clueImage.Show(shownClue, true));
+        pictureButton.gameObject.SetActive(false);
         window.SetActive(false);
         if (newBadge != null)
             newBadge.SetActive(false);
@@ -75,7 +82,12 @@ public class ClueBoardUI : MonoBehaviour
         if (keyboard.mKey.wasPressedThisFrame)
             Toggle();
         else if (keyboard.escapeKey.wasPressedThisFrame)
-            Close();
+        {
+            if (clueImage.isOpen)
+                clueImage.Close();
+            else
+                Close();
+        }
     }
 
     public void Toggle()
@@ -100,8 +112,18 @@ public class ClueBoardUI : MonoBehaviour
 
     public void Close()
     {
+        if (isOpen)
+            clueImage.Close();
         window.SetActive(false);
         UIWindow.Closed(this);
+    }
+
+    // Hotspot gọi với biến vừa đặt. Không phải biến manh mối hoặc manh mối chưa có ảnh thì thôi.
+    public void ShowPictureOf(string variable)
+    {
+        ClueEntry clue = data.clues.Find(c => c.Variable == variable);
+        if (clue != null && clueImage.Find(clue.id) != null)
+            clueImage.Show(clue, false);
     }
 
     void OnVariableChanged(string variable, int from, int to)
@@ -171,6 +193,10 @@ public class ClueBoardUI : MonoBehaviour
         if (!selectedClues.Remove(clue.id))
             selectedClues.Add(clue.id);
         Paint(clue.id);
+        shownClue = clue;
+        Sprite picture = clueImage.Find(clue.id);
+        pictureButton.gameObject.SetActive(picture != null);
+        pictureThumbnail.sprite = picture;
         detailText.text = clue.title + "\n<size=35%> \n</size><size=80%>Tìm thấy ở: " + clue.source + "</size>";
         linkResultText.text = "";
     }
