@@ -23,6 +23,8 @@ public class TutorialHints : MonoBehaviour
         public List<DialogueCondition> doneWhen = new List<DialogueCondition>();
         [Tooltip("Mở bảng này thì bước xong, kể cả khi chưa tới lượt nhắc. None nếu không dùng.")]
         public Window doneWindow = Window.None;
+        [Tooltip("Hiện đủ bấy nhiêu giây thì thôi, kể cả khi người chơi chưa làm theo. 0 là hiện tới khi xong.")]
+        public float showSeconds;
     }
 
     [SerializeField] GameObject panel;
@@ -31,6 +33,18 @@ public class TutorialHints : MonoBehaviour
 
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] string currentStep;
+    [SerializeField] float shownFor;
+
+    // Static để sang phòng khác không đếm lại từ đầu.
+    static string timedStep;
+    static float timedSeconds;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay()
+    {
+        timedStep = null;
+        timedSeconds = 0;
+    }
 
     void Awake()
     {
@@ -58,6 +72,24 @@ public class TutorialHints : MonoBehaviour
             return;
 
         text.text = step.text;
+        if (panel.activeSelf)
+            CountDown(step);
+    }
+
+    void CountDown(Step step)
+    {
+        if (timedStep != step.id)
+        {
+            timedStep = step.id;
+            timedSeconds = 0;
+        }
+        timedSeconds += Time.deltaTime;
+        shownFor = timedSeconds;
+        if (step.showSeconds > 0 && timedSeconds >= step.showSeconds)
+        {
+            timedStep = null;
+            DialogueVariables.Set(DoneVariable(step), 1);
+        }
     }
 
     Step Current()

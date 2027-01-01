@@ -6,7 +6,7 @@ using UnityEngine;
 public class TestCheckpoint
 {
     const string Night1Done = "q1_1_done q1_2_done q1_3_done p01_done p02_done ch01 item_I01 item_I02 item_I03 item_I04 "
-        + "played_HT01_v1 played_HT02_v1 played_HT03_v1 tut_talk tut_open_bag tut_shift_log tut_hint tut_rest tut_end_shift "
+        + "played_HT01_v1 played_HT02_v1 played_HT03_v1 tut_talk tut_open_bag tut_shift_log tut_clue_board tut_hint tut_rest tut_end_shift "
         + "night=2 log_shown_night=2 trust_hanh=3 trust_tuan=2 trust_bao=2 ";
     const string Night2Done = Night1Done + "q2_1_tray q2_1_done q2_2_done q2_3_file q2_3_done p04_done ch02 clue_C18 "
         + "item_I05 item_I06 open_L06_hatch tut_observe ";

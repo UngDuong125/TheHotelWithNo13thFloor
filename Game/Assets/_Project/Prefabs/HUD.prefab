@@ -10264,6 +10264,7 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneWindow: 0
+    showSeconds: 0
   - id: open_bag
     text: "Nh\u1EA5n I \u0111\u1EC3 m\u1EDF t\xFAi \u0111\u1ED3"
     showWhen:
@@ -10272,6 +10273,7 @@ MonoBehaviour:
       value: 1
     doneWhen: []
     doneWindow: 1
+    showSeconds: 10
   - id: shift_log
     text: "Nh\u1EA5n J \u0111\u1EC3 xem S\u1ED5 ca"
     showWhen:
@@ -10280,6 +10282,7 @@ MonoBehaviour:
       value: 1
     doneWhen: []
     doneWindow: 2
+    showSeconds: 10
   - id: get_flashlight
     text: "Sang ph\xF2ng b\u1EA3o v\u1EC7 g\u1EB7p ch\xFA B\u1EA3o l\u1EA5y \u0111\xE8n
       pin"
@@ -10347,6 +10350,7 @@ MonoBehaviour:
       value: 1
     doneWhen: []
     doneWindow: 3
+    showSeconds: 10
   - id: hint
     text: "B\xED th\xEC b\u1EA5m G\u1EE3i \xFD tr\xEAn b\u1EA3ng c\xE2u \u0111\u1ED1"
     showWhen:
@@ -10361,6 +10365,7 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneWindow: 0
+    showSeconds: 10
   - id: rest
     text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y
       \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t."
@@ -10385,6 +10390,7 @@ MonoBehaviour:
       op: '>='
       value: 133
     doneWindow: 0
+    showSeconds: 0
   - id: end_shift
     text: "Xong vi\u1EC7c th\xEC k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u1EDF qu\u1EA7y"
     showWhen:
@@ -10402,7 +10408,9 @@ MonoBehaviour:
       op: '>='
       value: 2
     doneWindow: 0
+    showSeconds: 0
   currentStep: 
+  shownFor: 0
 --- !u!1 &9214978816125063113
 GameObject:
   m_ObjectHideFlags: 0
