@@ -35,7 +35,7 @@ public class ShiftLogUI : MonoBehaviour
     [SerializeField] TMP_Text noteText;
 
     [Header("Ký hiệu")]
-    [Tooltip("Font phải có ký tự này, nếu không TMP hiện ô vuông.")]
+    [Tooltip("Ký tự có trong font, hoặc hình trong Sprite Asset của dòng chữ.")]
     [SerializeField] string requiredMark = "★";
     [SerializeField] string doneMark = "✓";
     [SerializeField] string todoMark = "○";
@@ -180,11 +180,11 @@ public class ShiftLogUI : MonoBehaviour
             if (carried && !carriedTitleShown)
             {
                 carriedTitleShown = true;
-                quests.AppendLine().AppendLine(carriedTitle);
+                quests.AppendLine().AppendLine("<indent=3.4em>" + carriedTitle + "</indent>");
             }
             // Việc dồn từ ca trước không chặn ký sổ nên không còn dấu sao.
             // Ký hiệu ○ và ✓ rộng khác nhau, nên dấu sao và tên đặt ở vị trí cố định cho thẳng cột.
-            string star = "<pos=1.4em>" + (quest.required && !carried ? requiredMark : "") + "<indent=2.8em>";
+            string star = "<pos=1.5em>" + (quest.required && !carried ? requiredMark : "") + "<indent=3.4em>";
             if (quest.IsDone)
             {
                 doneQuests.Add(quest.id);

@@ -709,9 +709,9 @@ MonoBehaviour:
   leaveButton: {fileID: 5044858615735445165}
   openedScene: {fileID: 11400000, guid: 32fdf2fa0d97d8c4ca05ef16518e4960, type: 2}
   audioSource: {fileID: 3674759212245109055}
-  turnSound: {fileID: 8300000, guid: da8ac7fb62ca33845b09453b787d72c1, type: 3}
+  turnSound: {fileID: 8300000, guid: dd0df82887dbeea47bd2f3dd320477de, type: 3}
   wrongSound: {fileID: 8300000, guid: 5d8e08bb7e2691548a155e976cdaed27, type: 3}
-  openSound: {fileID: 8300000, guid: e43a51c2524916a4ab56e2730cf7e5f1, type: 3}
+  openSound: {fileID: 8300000, guid: 21bb96343b9bd7e4d97faaf574707e67, type: 3}
   openDelay: 0.6
   current: 
 --- !u!82 &3674759212245109055
@@ -923,6 +923,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  failSound: {fileID: 0}
+  solvedSound: {fileID: 0}
   fails: 0
   hintsShown: 0
   done: 0

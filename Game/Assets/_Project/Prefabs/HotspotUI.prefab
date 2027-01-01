@@ -482,6 +482,7 @@ MonoBehaviour:
   button: {fileID: 1396766669043043736}
   label: {fileID: 8927789718129204059}
   cooldown: 20
+  sound: {fileID: 8300000, guid: d29fa4605092ec94b988a1fd878e282c, type: 3}
   secondsLeft: 0
 --- !u!1 &4112511091562258978
 GameObject:

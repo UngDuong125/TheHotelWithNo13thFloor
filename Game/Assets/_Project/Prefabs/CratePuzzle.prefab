@@ -1854,7 +1854,7 @@ MonoBehaviour:
   resetButton: {fileID: 711305818092560095}
   leaveButton: {fileID: 7301173402802454322}
   audioSource: {fileID: 4164678900071434635}
-  pushSound: {fileID: 8300000, guid: 549fa35fe23452c43a5c603c005d68ff, type: 3}
+  pushSound: {fileID: 8300000, guid: f2192fff547df5848808388e36f36c19, type: 3}
   hatchSound: {fileID: 8300000, guid: e43a51c2524916a4ab56e2730cf7e5f1, type: 3}
   solvedDelay: 0.8
   solvedLine: "D\u01B0\u1EDBi ch\u1ED7 k\xEA th\xF9ng c\xF3 m\u1ED9t c\u1EEDa s\u1EADp."
@@ -2733,6 +2733,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  failSound: {fileID: 0}
+  solvedSound: {fileID: 0}
   fails: 0
   hintsShown: 0
   done: 0
