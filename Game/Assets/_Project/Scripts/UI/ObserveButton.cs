@@ -76,6 +76,7 @@ public class ObserveButton : MonoBehaviour
             return;
         }
         readyAt = Time.time + cooldown;
+        DialogueVariables.Set(ObserveTutorial.Done, 1);
         ShiftTime.Advance(ShiftTime.Observe, "quan sát");
     }
 }

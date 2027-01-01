@@ -70,6 +70,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | | `flashlight_upgraded` | 1 khi ông Bảo đã đưa đèn pin tốt hơn |
 | | `ev01_done` | 1 khi thang máy đã tự chạy ở sảnh trong ca 1 |
 | | `ev03_night` | Ca gần nhất đã nghe trọn tiếng nhạc hộp văng vẳng |
+| | `tut_<id>`, ví dụ `tut_observe` | 1 khi người chơi đã làm theo bước hướng dẫn đó |
 | | `ht31_night` | Ca gần nhất đã nói đoạn tỉnh dậy ở sảnh |
 | | `gave_M08_bao`, `gave_C06_bao` | 1 khi đã kể với ông Bảo về chiếc còi, cuốn nhật ký |
 | | `altar_score` | Số di vật đặt đúng ở P13 |

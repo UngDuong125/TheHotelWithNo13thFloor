@@ -187,7 +187,8 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
             return;
         if (CanReveal)
         {
-            NoticeUI.Show(unseenLine);
+            if (!ObserveTutorial.TryShow())
+                NoticeUI.Show(unseenLine);
             return;
         }
         if (!DialogueVariables.AllTrue(useWhen))
