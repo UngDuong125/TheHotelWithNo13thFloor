@@ -423,7 +423,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -540}
+  m_AnchoredPosition: {x: 40, y: -490}
   m_SizeDelta: {x: 1280, y: 2}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5767318821292109984
@@ -4256,8 +4256,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 60, y: -575}
-  m_SizeDelta: {x: 1240, y: 165}
+  m_AnchoredPosition: {x: 60, y: -525}
+  m_SizeDelta: {x: 1240, y: 215}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3187407766074846941
 CanvasRenderer:
@@ -4317,9 +4317,9 @@ MonoBehaviour:
   m_fontSize: 30
   m_fontSizeBase: 30
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
@@ -4756,8 +4756,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -560}
-  m_SizeDelta: {x: 1280, y: 195}
+  m_AnchoredPosition: {x: 40, y: -510}
+  m_SizeDelta: {x: 1280, y: 245}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8336946473112571913
 CanvasRenderer:
@@ -6195,7 +6195,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -110}
-  m_SizeDelta: {x: 1280, y: 430}
+  m_SizeDelta: {x: 1280, y: 380}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6614211499619020340
 CanvasRenderer:
@@ -6764,7 +6764,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 60, y: -130}
-  m_SizeDelta: {x: 1240, y: 390}
+  m_SizeDelta: {x: 1240, y: 340}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &472460936072777121
 CanvasRenderer:
@@ -6825,7 +6825,7 @@ MonoBehaviour:
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 14
   m_fontSizeMax: 32
   m_fontStyle: 0
   m_HorizontalAlignment: 1

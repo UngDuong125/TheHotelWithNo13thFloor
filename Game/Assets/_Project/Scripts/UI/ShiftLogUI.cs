@@ -199,7 +199,7 @@ public class ShiftLogUI : MonoBehaviour
             }
         }
         bool onlyWay = Floor13.IsOnlyWay;
-        questText.text = onlyWay ? SmudgedQuests() : quests.ToString();
+        questText.text = onlyWay ? SmudgedQuests() : quests.ToString().TrimEnd();
         BlurQuests(onlyWay);
 
         List<ShiftNote> notes = data.NotesOf(shownNight);
@@ -207,7 +207,7 @@ public class ShiftLogUI : MonoBehaviour
         var noteLines = new StringBuilder();
         foreach (ShiftNote note in notes)
             noteLines.AppendLine("- " + note.text);
-        noteText.text = notes.Count > 0 ? noteLines.ToString() : noNotesText;
+        noteText.text = notes.Count > 0 ? noteLines.ToString().TrimEnd() : noNotesText;
         if (onlyWay)
             noteText.text = onlyWayNote;
     }
