@@ -14,6 +14,11 @@ public class RoomExitButton : MonoBehaviour
     [SerializeField] CanvasGroup group;
     [SerializeField] Button button;
 
+    [Header("Chỉ dùng ở hầm")]
+    [Tooltip("Lối thang lên kho lạnh. Xuống hầm bằng cửa sập thì nút này đi lối đó. Phòng khác để trống.")]
+    [SerializeField] SceneDoor hatchDoor;
+    [SerializeField] string hatchLabel = "Kho lạnh";
+
     SceneDoor door;
 
     void Awake()
@@ -21,7 +26,13 @@ public class RoomExitButton : MonoBehaviour
         instance = this;
         door = GetComponent<SceneDoor>();
         button.onClick.AddListener(Leave);
-        GetComponentInChildren<TMP_Text>(true).text += " (F)";
+        var label = GetComponentInChildren<TMP_Text>(true);
+        if (hatchDoor != null && DialogueVariables.Get(RoomTravel.ByHatch) != 0)
+        {
+            door = hatchDoor;
+            label.text = hatchLabel;
+        }
+        label.text += " (F)";
     }
 
     void Update()

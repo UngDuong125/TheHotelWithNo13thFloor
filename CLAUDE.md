@@ -47,6 +47,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | Tiến trình | `night` | Ca 1 đến 5 |
 | | `shift_minutes` | 0 là 22:00, 480 là 06:00 |
 | | `floor` | Tầng đang đứng, 1 đến 13. Tầng hầm là -1 |
+| | `basement_by_hatch` | 1 khi xuống hầm bằng cửa sập kho lạnh, 0 khi đi thang máy |
 | | `f13_enter_count` | Số lần đã vào tầng 13. Vào lại F13-A vì chưa lấy máy ảnh M04 thì không cộng |
 | | `f13_entered_tonight` | 1 nếu ca này đã vào |
 | | `f13_exit_minute` | Phút của ca khi rời tầng 13, tính lúc vừa vào |
