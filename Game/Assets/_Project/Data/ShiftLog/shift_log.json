@@ -63,6 +63,7 @@
                   { "variable": "q2_3_done", "op": "==", "value": 0 } ] },
   { "night": 2, "text": "Hạnh không đưa chìa vạn năng. Kho đồ có một chìa dự phòng.",
     "showWhen": [ { "variable": "asked_hanh_early", "op": "==", "value": 1 },
+                  { "variable": "q2_3_done", "op": "==", "value": 1 },
                   { "variable": "item_I05", "op": "==", "value": 0 } ] },
   { "night": 3, "text": "Hạnh muốn chuyển mình sang ca ngày từ tuần sau.",
     "showWhen": [ { "variable": "bribed", "op": "==", "value": 1 } ] }
