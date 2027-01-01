@@ -153,16 +153,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.62, g: 0.57, b: 0.5, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: abf6b7faca12f7a4a9d711c610f12d46, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b48742343ad41c44d904e9063a6137dc, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -192,8 +192,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1580862945}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.255, y: 0.6}
-  m_AnchorMax: {x: 0.3, y: 0.74}
+  m_AnchorMin: {x: 0.255, y: 0.5905}
+  m_AnchorMax: {x: 0.2979, y: 0.7421}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -215,11 +215,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.3
+      value: 0.2979
       objectReference: {fileID: 0}
     - target: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.74
+      value: 0.7421
       objectReference: {fileID: 0}
     - target: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_AnchorMin.x
@@ -227,7 +227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.6
+      value: 0.5905
       objectReference: {fileID: 0}
     - target: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1600,6 +1600,7 @@ MonoBehaviour:
       op: <
       value: 2
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "C\u1EEDa \u0111\xE3 \u0111\xF3ng. Ti\u1EBFng tivi v\u1ECDng ra khe kh\u1EBD."
     conditions:
@@ -1607,6 +1608,7 @@ MonoBehaviour:
       op: '>='
       value: 1
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "Ch\u01B0a c\xF3 \u0111\u1ED3 \u0103n \u0111\u1EC3 giao."
     conditions:
@@ -1614,6 +1616,7 @@ MonoBehaviour:
       op: ==
       value: 0
     once: 0
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: e5bef3d37a088134a875fbaa9030bf8a, type: 2}
     line: 
     conditions:
@@ -1621,10 +1624,12 @@ MonoBehaviour:
       op: '>='
       value: 1
     once: 1
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: df3138428ff87014bb13859724c0ad31, type: 2}
     line: 
     conditions: []
     once: 1
+    npcAbsent: 0
 --- !u!1 &1886892280
 GameObject:
   m_ObjectHideFlags: 0

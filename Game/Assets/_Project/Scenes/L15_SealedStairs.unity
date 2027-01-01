@@ -964,7 +964,8 @@ PrefabInstance:
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: line
       value: "C\u1EEDa s\u1EAFt ch\u1EB7n ngang c\u1EA7u thang, b\u1EA3n l\u1EC1
-        b\u1ECB h\xE0n k\xEDn. Tay kh\xF4ng th\xEC kh\xF4ng m\u1EDF \u0111\u01B0\u1EE3c."
+        b\u1ECB h\xE0n k\xEDn.\n\u0110\xEAm nay kh\xF4ng qua \u0111\u01B0\u1EE3c.
+        Quay l\u1EA1i th\xF4i."
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: label
