@@ -1100,7 +1100,7 @@ MonoBehaviour:
   audioSource: {fileID: 372962967}
   pressSound: {fileID: 8300000, guid: da8ac7fb62ca33845b09453b787d72c1, type: 3}
   chimeSound: {fileID: 8300000, guid: fd316fe922566fc4aa4f7a23abffb174, type: 3}
-  moveSound: {fileID: 8300000, guid: dada3c94edaca5c489e489144c04cc74, type: 3}
+  moveSound: {fileID: 8300000, guid: 82fb9aac67c3d6240a8e176169f11e57, type: 3}
   doorSound: {fileID: 8300000, guid: 40a4a7cb49695854cb0ac9f24aa152f6, type: 3}
   lockedSound: {fileID: 8300000, guid: 43ac5df0b05b79d4fae1ce07be3da7ab, type: 3}
   travelTime: 2

@@ -6,7 +6,7 @@ public class ElevatorPanel : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip pressSound;
     [SerializeField] AudioClip chimeSound;
-    [Tooltip("Tiếng thang chạy, dài bằng Travel Time.")]
+    [Tooltip("Tiếng lúc thang bắt đầu đi, không dài quá Travel Time.")]
     [SerializeField] AudioClip moveSound;
     [SerializeField] AudioClip doorSound;
     [Tooltip("Bấm nút chưa đi được.")]
