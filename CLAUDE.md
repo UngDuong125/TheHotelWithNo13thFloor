@@ -59,6 +59,7 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | Sự thật | `truth_T1` đến `truth_T5` | 1 khi đã xác nhận |
 | Nhiệm vụ | `q<ca>_<số>_done`, ví dụ `q2_1_done` | 1 khi xong |
 | | `carry_q<ca>_<số>`, ví dụ `carry_q1_2` | Ca gần nhất mà việc chưa xong này được dồn sang |
+| | `log_shown_night` | Ca gần nhất mà Sổ ca đã tự mở lúc đầu ca |
 | | `late_<ca>` | 1 nếu ca đó hết giờ mà còn việc có dấu sao |
 | | `q2_1_tray`, `q2_3_file` | 1 khi đã cầm khay cháo, tập hồ sơ |
 | | `q2_2_help` | 1 khi Tuấn đã nhờ kiểm hàng, 2 khi kiểm xong |

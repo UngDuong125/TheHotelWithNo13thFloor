@@ -1,16 +1,22 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Sổ ca trên màn hình: nút trên HUD (hoặc phím J) mở bảng liệt kê nhiệm vụ của ca hiện tại và các ghi chú.
 // Người chơi tự chọn thứ tự làm, nên sổ chỉ liệt kê, không dẫn đường.
 // Khi có nhiệm vụ vừa xong hoặc ghi chú mới lúc sổ đang đóng, nút hiện dấu báo mới.
+// Từ ca 2, đầu mỗi ca sổ tự mở một lần để báo việc mới. Ca 1 thì Hạnh giao việc nên không tự mở.
 // Ca 5 tới 00:13 thì chữ nhiệm vụ nhòe đi, chỉ còn ghi chú trỏ về thang máy.
 public class ShiftLogUI : MonoBehaviour
 {
+    const string ShownNight = "log_shown_night";
+    const int FirstAutoNight = 2;
+
     public static ShiftLogUI instance { get; private set; }
 
     [SerializeField] TextAsset dataFile;
@@ -64,6 +70,22 @@ public class ShiftLogUI : MonoBehaviour
             newBadge.SetActive(false);
         lastSignature = Signature();
         DialogueVariables.Changed += OnVariableChanged;
+    }
+
+    IEnumerator Start()
+    {
+        int night = DialogueVariables.Get("night");
+        // Ca mới luôn bắt đầu ở sảnh lúc 22:00.
+        if (SceneManager.GetActiveScene().name != RoomTravel.Lobby || ShiftTime.Minutes > 0)
+            yield break;
+        if (night < FirstAutoNight || DialogueVariables.Get(ShownNight) == night)
+            yield break;
+        // Chờ qua khung hình đầu để SceneFader kịp phủ màn đen, rồi chờ màn hình sáng hẳn.
+        yield return null;
+        while ((SceneFader.instance != null && SceneFader.instance.IsCovering) || PauseMenu.IsOpen || Hotspot.IsBusy())
+            yield return null;
+        DialogueVariables.Set(ShownNight, night);
+        Open();
     }
 
     void OnDestroy()
