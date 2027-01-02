@@ -71,7 +71,7 @@ public class Altar : MonoBehaviour
 
     void PlaceSelected(AltarSlot slot)
     {
-        if (tray.IsEmpty)
+        if (tray.IsEmpty || ending.IsEnding)
             return;
         if (tray.SelectedId == null)
             NoticeUI.Show(nothingSelectedLine);
