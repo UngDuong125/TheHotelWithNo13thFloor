@@ -69,10 +69,14 @@ public class ShiftLogUI : MonoBehaviour
     void OnDestroy()
     {
         DialogueVariables.Changed -= OnVariableChanged;
+        UIWindow.Closed(this);
     }
 
     void Update()
     {
+        // Hộp thoại nằm đè lên nút, nên đang nói thì ẩn nút.
+        openButton.gameObject.SetActive(DialogueRunner.instance == null || !DialogueRunner.instance.isRunning);
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
@@ -95,6 +99,7 @@ public class ShiftLogUI : MonoBehaviour
         // Đang nói chuyện thì hộp thoại giữ màn hình, giống túi đồ.
         if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
+        UIWindow.Opened(this, Close);
         window.SetActive(true);
         if (newBadge != null)
             newBadge.SetActive(false);
@@ -104,6 +109,7 @@ public class ShiftLogUI : MonoBehaviour
     public void Close()
     {
         window.SetActive(false);
+        UIWindow.Closed(this);
     }
 
     void OnVariableChanged(string variable, int from, int to)
@@ -152,20 +158,22 @@ public class ShiftLogUI : MonoBehaviour
                 quests.AppendLine().AppendLine(carriedTitle);
             }
             // Việc dồn từ ca trước không chặn ký sổ nên không còn dấu sao.
-            string star = quest.required && !carried ? requiredMark + " " : "";
+            // Ký hiệu ○ và ✓ rộng khác nhau, nên dấu sao và tên đặt ở vị trí cố định cho thẳng cột.
+            string star = "<pos=1.4em>" + (quest.required && !carried ? requiredMark : "") + "<indent=2.8em>";
+            string label = quest.id + " " + quest.title;
             if (quest.IsDone)
             {
                 doneQuests.Add(quest.id);
-                quests.AppendLine(doneMark + " <s>" + star + quest.id + " " + quest.title + "</s>");
+                quests.AppendLine(doneMark + star + "<s>" + label + "</s></indent>");
             }
             else if (quest.IsLocked)
             {
-                quests.AppendLine("<color=#888888>" + todoMark + " <s>" + star + quest.id + " " + quest.title +
-                                  "</s>  " + quest.lockedText + "</color>");
+                quests.AppendLine("<color=#888888>" + todoMark + star + "<s>" + label + "</s>  " +
+                                  quest.lockedText + "</indent></color>");
             }
             else
             {
-                quests.AppendLine(todoMark + " " + star + quest.id + " " + quest.title);
+                quests.AppendLine(todoMark + star + label + "</indent>");
             }
         }
         bool onlyWay = Floor13.IsOnlyWay;

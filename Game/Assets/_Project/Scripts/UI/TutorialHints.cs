@@ -47,7 +47,9 @@ public class TutorialHints : MonoBehaviour
     {
         // Đang hội thoại thì nhường màn hình cho hộp thoại.
         bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
-        Step step = talking || GameSettings.HideTutorial ? null : Current();
+        // Các bước đều dạy việc ở khách sạn. Chỉ scene tầng 13 mới có thanh Tỉnh táo.
+        bool onFloor13 = SanityBar.instance != null;
+        Step step = talking || onFloor13 || GameSettings.HideTutorial ? null : Current();
         currentStep = step != null ? step.id : "";
         panel.SetActive(step != null);
         if (step == null)

@@ -63,7 +63,7 @@ Nhận ca (22:00) -> Chọn thứ tự làm việc -> Di chuyển & khám phá
 |-----------------------|----------|------------|
 | Q2-2 (Kho lạnh với Tuấn) | Q2-1 (Phòng 807) | Tuấn tin tưởng sớm (+1), nhưng bà Ngô cảnh giác hơn (khó mở lời) |
 | Q2-1 (Phòng 807) | Q2-2 | Bà Ngô kể về con trai sớm, Tuấn thấy Châu "đã biết gì đó" và ít cởi mở |
-| Q3-3 (Van nồi hơi) | Q3-1 (Đồ thất lạc) | Gặp bóng người ở tầng hầm; mất 10 Tỉnh táo nhưng nhặt được M09 sớm |
+| Q3-3 (Van nồi hơi) | Q3-1 (Đồ thất lạc) | Gặp bóng người ở tầng hầm, nhặt được M09 sớm |
 | Q4-3 (Phát băng) | Q4-1 (Sân thượng) | Ông Bảo bị bất ngờ, mất tin tưởng nếu Châu chưa có M08 |
 
 ### 4.3 Thu thập vật phẩm và manh mối
@@ -74,7 +74,7 @@ Nhận ca (22:00) -> Chọn thứ tự làm việc -> Di chuyển & khám phá
 
 ### 4.4 Giải đố
 - 13 câu đố (P01–P13), phân loại: ghép/nối, mật mã, sắp xếp, nhịp/âm thanh, quan sát, thoát hiểm (xem tài liệu 04).
-- Mỗi câu đố có **hệ thống gợi ý 3 cấp**: (1) nhắc nơi cần xem, (2) nhắc loại manh mối, (3) chỉ cách làm. Dùng gợi ý cấp 3 không phạt nhưng đánh dấu để thống kê.
+- Mỗi câu đố có **hệ thống gợi ý 3 cấp**: (1) nhắc nơi cần xem, (2) nhắc loại manh mối, (3) chỉ cách làm. Dùng gợi ý cấp 3 tốn 10 phút trong ca, chỉ tính lần đầu, và được đánh dấu để thống kê.
 - Câu đố dùng dữ liệu người chơi đã thu thập (mật khẩu, ký hiệu, ảnh), không đòi hỏi kiến thức ngoài.
 - Không có câu đố nào chặn hoàn toàn: sau 3 lần thất bại liên tiếp xuất hiện nút "Bỏ qua tạm" (trừ P13 và P09–P11 ở tầng 13).
 

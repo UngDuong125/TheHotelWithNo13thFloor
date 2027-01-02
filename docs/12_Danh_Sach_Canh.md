@@ -97,7 +97,7 @@
 - **Phòng nồi hơi:** Q3-3 sửa van nồi hơi, giải **P07** (van 2→4→1→5→3). Nhận xà beng I17 và M09.
 - **Hành lang cũ:** băng cassette đoạn 2 (I11), tường ẩm. Bảng thông báo mất tích **C05** (danh sách 13 người).
 - **Cầu thang thoát hiểm bị hàn:** cần I17 để mở. Đây là lối Bảo bế Châu ra năm 2004.
-- EV08 (ca 3): gặp bóng người ở hầm, −10 Tỉnh táo.
+- EV08 (ca 3): gặp bóng người ở hầm.
 
 ## 7. Tầng 13 (bốn biến thể)
 

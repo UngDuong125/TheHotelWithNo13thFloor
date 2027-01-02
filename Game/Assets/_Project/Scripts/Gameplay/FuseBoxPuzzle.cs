@@ -25,6 +25,8 @@ public class FuseBoxPuzzle : MonoBehaviour
     [SerializeField] TMP_Text hintLabel;
     [SerializeField] TMP_Text messageText;
     [SerializeField] Button leaveButton;
+    [Tooltip("Số phút của ca khi giải xong.")]
+    [SerializeField] int solveMinutes = 10;
     [SerializeField] List<string> hints = new List<string>
     {
         "Xem mặt trong nắp hộp.",
@@ -210,6 +212,7 @@ public class FuseBoxPuzzle : MonoBehaviour
     void Solved()
     {
         DialogueVariables.Set(Done, 1);
+        ShiftTime.Advance(solveMinutes, "P02");
         Close();
         int variant = Mathf.Max(1, DialogueVariables.Get(VariantVariable));
         string id = "HT05_v" + variant + "_b";
@@ -227,9 +230,15 @@ public class FuseBoxPuzzle : MonoBehaviour
     {
         int shown = DialogueVariables.Get("p02_hints");
         if (shown < hints.Count)
+        {
             DialogueVariables.Set("p02_hints", ++shown);
-        if (shown >= hints.Count)
-            DialogueVariables.Set("p02_hint3_used", 1);
+            // Chỉ tính lần đầu: bấm lại khi đã hết gợi ý chỉ để đọc lại.
+            if (shown == hints.Count)
+            {
+                DialogueVariables.Set("p02_hint3_used", 1);
+                ShiftTime.Advance(ShiftTime.LastHint, "gợi ý cấp 3 của P02");
+            }
+        }
         messageText.text = "Gợi ý " + shown + ": " + hints[shown - 1];
         RefreshHintLabel();
     }

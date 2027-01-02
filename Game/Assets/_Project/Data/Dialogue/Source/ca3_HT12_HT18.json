@@ -1642,7 +1642,6 @@
       }
      ],
      "events": [
-      "sanity_loss_10",
       "puzzle_P07"
      ],
      "choices": [],
@@ -1922,7 +1921,6 @@
       }
      ],
      "events": [
-      "sanity_loss_10",
       "puzzle_P07"
      ],
      "choices": [],
