@@ -116,7 +116,14 @@
                   { "variable": "f13_entered_tonight", "op": "==", "value": 1 },
                   { "variable": "floor", "op": "!=", "value": 13 },
                   { "variable": "f13_enter_count", "op": "==", "value": 2 },
-                  { "variable": "p10_done", "op": "==", "value": 0 } ] },
+                  { "variable": "item_M01", "op": "==", "value": 0 } ] },
+  { "night": 0, "text": "Phòng tiệc cháy trên tầng 13 còn giấu thứ gì đó. Đêm nay không lên được nữa, đêm mai nút 13 sáng thì lên lại.",
+    "showWhen": [ { "variable": "night", "op": "<", "value": 4 },
+                  { "variable": "f13_entered_tonight", "op": "==", "value": 1 },
+                  { "variable": "floor", "op": "!=", "value": 13 },
+                  { "variable": "f13_enter_count", "op": "==", "value": 2 },
+                  { "variable": "item_M01", "op": "==", "value": 1 },
+                  { "variable": "item_I10", "op": "==", "value": 0 } ] },
   { "night": 0, "text": "Chìa lấy trong két là chìa tủ hồ sơ ở văn phòng.",
     "showWhen": [ { "variable": "item_I16", "op": "==", "value": 1 } ] },
   { "night": 0, "text": "Bản vẽ có tầng thứ mười ba. Bấm chuông hỏi Hạnh.",
@@ -132,6 +139,12 @@
     "showWhen": [ { "variable": "night", "op": "<", "value": 5 },
                   { "variable": "f13_entered_tonight", "op": "==", "value": 0 },
                   { "variable": "f13_enter_count", "op": "==", "value": 2 },
-                  { "variable": "p10_done", "op": "==", "value": 0 } ] }
+                  { "variable": "item_M01", "op": "==", "value": 0 } ] },
+  { "night": 0, "text": "Phòng tiệc cháy trên tầng 13 còn giấu thứ gì đó. Đêm nay nút 13 sáng thì lên lại.",
+    "showWhen": [ { "variable": "night", "op": "<", "value": 5 },
+                  { "variable": "f13_entered_tonight", "op": "==", "value": 0 },
+                  { "variable": "f13_enter_count", "op": "==", "value": 2 },
+                  { "variable": "item_M01", "op": "==", "value": 1 },
+                  { "variable": "item_I10", "op": "==", "value": 0 } ] }
  ]
 }
