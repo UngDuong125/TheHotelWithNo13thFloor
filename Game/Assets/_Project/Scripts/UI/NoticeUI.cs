@@ -49,6 +49,9 @@ public class NoticeUI : MonoBehaviour
             Debug.Log("Thông báo (chưa có NoticeUI trong scene): " + message);
             return;
         }
+        // Làm sai liền tay thì cùng một câu không xếp hàng chờ nhau.
+        if (instance.current == message || instance.queue.Contains(message))
+            return;
         instance.queue.Enqueue(message);
     }
 
