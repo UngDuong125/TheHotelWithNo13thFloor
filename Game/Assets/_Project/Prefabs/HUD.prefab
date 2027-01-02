@@ -7597,7 +7597,7 @@ MonoBehaviour:
     - variable: q1_1_done
       op: '>='
       value: 1
-    doneKey: 0
+    doneWindow: 0
   - id: open_bag
     text: "Nh\u1EA5n I \u0111\u1EC3 m\u1EDF t\xFAi \u0111\u1ED3"
     showWhen:
@@ -7605,7 +7605,7 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneWhen: []
-    doneKey: 23
+    doneWindow: 1
   - id: shift_log
     text: "Nh\u1EA5n J \u0111\u1EC3 xem S\u1ED5 ca"
     showWhen:
@@ -7613,7 +7613,66 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneWhen: []
-    doneKey: 24
+    doneWindow: 2
+  - id: get_flashlight
+    text: "Sang ph\xF2ng b\u1EA3o v\u1EC7 g\u1EB7p ch\xFA B\u1EA3o l\u1EA5y \u0111\xE8n
+      pin"
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: q1_1_done
+      op: '>='
+      value: 1
+    doneWhen:
+    - variable: item_I03
+      op: '>='
+      value: 1
+    doneWindow: 0
+  - id: back_to_desk
+    text: "V\u1EC1 qu\u1EA7y, b\u1EA5m chu\xF4ng \u0111\u1EC3 nh\u1EADn vi\u1EC7c
+      ti\u1EBFp theo"
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: item_I03
+      op: '>='
+      value: 1
+    doneWhen:
+    - variable: played_HT03_v1
+      op: '>='
+      value: 1
+    doneWindow: 0
+  - id: get_towels
+    text: "L\xEAn t\u1EA7ng 3, k\xE9o ch\xECa v\xE0o c\u1EEDa Kho \u0111\u1ED3 \u0111\u1EC3
+      l\u1EA5y kh\u0103n"
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: p01_done
+      op: '>='
+      value: 1
+    doneWhen:
+    - variable: hs_L08_towels
+      op: ==
+      value: 2
+    doneWindow: 0
+  - id: deliver_towels
+    text: "Mang kh\u0103n l\xEAn ph\xF2ng 502 \u1EDF t\u1EA7ng 5"
+    showWhen:
+    - variable: night
+      op: ==
+      value: 1
+    - variable: hs_L08_towels
+      op: ==
+      value: 2
+    doneWhen:
+    - variable: p02_started
+      op: '>='
+      value: 1
+    doneWindow: 0
   - id: clue_board
     text: "Nh\u1EA5n M \u0111\u1EC3 m\u1EDF B\u1EA3ng manh m\u1ED1i"
     showWhen:
@@ -7621,7 +7680,7 @@ MonoBehaviour:
       op: '>='
       value: 1
     doneWhen: []
-    doneKey: 27
+    doneWindow: 3
   - id: hint
     text: "B\xED th\xEC b\u1EA5m G\u1EE3i \xFD tr\xEAn b\u1EA3ng c\xE2u \u0111\u1ED1"
     showWhen:
@@ -7635,7 +7694,7 @@ MonoBehaviour:
     - variable: p01_hints
       op: '>='
       value: 1
-    doneKey: 0
+    doneWindow: 0
   - id: rest
     text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y
       \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t."
@@ -7659,7 +7718,7 @@ MonoBehaviour:
     - variable: shift_minutes
       op: '>='
       value: 133
-    doneKey: 0
+    doneWindow: 0
   - id: end_shift
     text: "Xong vi\u1EC7c th\xEC k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u1EDF qu\u1EA7y"
     showWhen:
@@ -7676,7 +7735,7 @@ MonoBehaviour:
     - variable: night
       op: '>='
       value: 2
-    doneKey: 0
+    doneWindow: 0
   currentStep: 
 --- !u!1 &9214978816125063113
 GameObject:
