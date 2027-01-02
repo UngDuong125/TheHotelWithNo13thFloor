@@ -212,16 +212,21 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         SoundPlayer.Play(useSound);
         if (doneWhen.Count == 0)
             SetState(Used);
-        foreach (DialogueEffect effect in effects)
-        {
-            DialogueVariables.Apply(effect);
-            // Bấm lại vật đã có manh mối thì vẫn mở ảnh, để đọc kỹ thêm.
-            if (ClueBoardUI.instance != null)
-                ClueBoardUI.instance.ShowPictureOf(effect.variable);
-        }
+        Apply(effects);
         if (!string.IsNullOrEmpty(line))
             NoticeUI.Show(line);
         onUse.Invoke();
+    }
+
+    // HotspotItemUse cũng gọi. Vật đã có manh mối mà bấm lại thì vẫn mở ảnh, để đọc kỹ thêm.
+    public static void Apply(List<DialogueEffect> effects)
+    {
+        foreach (DialogueEffect effect in effects)
+        {
+            DialogueVariables.Apply(effect);
+            if (ClueBoardUI.instance != null)
+                ClueBoardUI.instance.ShowPictureOf(effect.variable);
+        }
     }
 
     // Người chơi kéo một món từ túi thả vào đây. Trả về false khi món đó không dùng được ở chỗ này.

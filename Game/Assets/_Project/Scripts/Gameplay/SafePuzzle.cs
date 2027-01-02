@@ -169,18 +169,10 @@ public class SafePuzzle : MonoBehaviour
     // Hotspot két đã mở cũng gọi, để đọc lại.
     public void ShowPictures()
     {
-        if (ClueBoardUI.instance != null)
-            StartCoroutine(ShowOneByOne());
-    }
-
-    IEnumerator ShowOneByOne()
-    {
+        if (ClueBoardUI.instance == null)
+            return;
         foreach (string picture in picturesToShow)
-        {
             ClueBoardUI.instance.ShowPictureOf(picture);
-            while (ClueImageUI.IsShowing)
-                yield return null;
-        }
     }
 
     void OnGameEvent(string gameEvent)
