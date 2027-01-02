@@ -1077,7 +1077,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   npcName: "B\xE0 Ng\xF4"
   conversations:
-  - scene: {fileID: 11400000, guid: eda4fc4716e7e3545bd983ed5e6dc5db, type: 2}
+  - scene: {fileID: 11400000, guid: c70649a91c05bc747949e96577b930a5, type: 2}
     line: 
     conditions:
     - variable: item_M04

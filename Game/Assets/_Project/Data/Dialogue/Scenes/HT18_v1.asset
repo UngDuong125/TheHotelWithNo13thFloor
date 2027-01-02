@@ -38,14 +38,15 @@ MonoBehaviour:
     - speaker: "H\u1EA1nh"
       text: "C\xE1i chu\xF4ng \u0111\u1EA5y g\u1ECDi t\xF4i."
     - speaker: 
-      text: "Ch\xE2u \u0111\u1EE9ng d\u1EADy. \u0110\u1EA7u g\u1ED1i va v\xE0o c\u1EA1nh
-        b\xE0n. B\xECnh hoa gi\u1EA3 chao \u0111i."
+      text: "Ch\xE2u l\xF9i l\u1EA1i. H\xF4ng va v\xE0o c\u1EA1nh b\xE0n. Chi\u1EBFc
+        \u0111\xE8n b\xE0n chao \u0111i."
     - speaker: "Ch\xE2u"
       text: "Em xin l\u1ED7i. Em t\u01B0\u1EDFng..."
     - speaker: "H\u1EA1nh"
       text: "C\xF4 \u0111\u1EE9ng y\xEAn."
     - speaker: 
-      text: "H\u1EA1nh \u0111\u01B0a tay qua vai Ch\xE2u, gi\u1EEF b\xECnh hoa l\u1EA1i."
+      text: "H\u1EA1nh \u0111\u01B0a tay qua vai Ch\xE2u, gi\u1EEF chi\u1EBFc \u0111\xE8n
+        l\u1EA1i."
     - speaker: "H\u1EA1nh"
       text: "\u0110au kh\xF4ng?"
     - speaker: "Ch\xE2u"
@@ -63,8 +64,8 @@ MonoBehaviour:
       text: "L\u1EA7n sau mu\u1ED1n g\u1EB7p t\xF4i th\xEC nh\u1EA5c \u0111i\u1EC7n
         tho\u1EA1i."
     - speaker: 
-      text: "C\u1EEDa \u0111\xF3ng l\u1EA1i tr\u01B0\u1EDBc khi Ch\xE2u k\u1ECBp
-        \u0111\xE1p."
+      text: "H\u1EA1nh kh\xE9p c\u1EEDa m\xE0 qu\xEAn kh\xF3a, r\u1ED3i \u0111i th\u1EB3ng
+        v\u1EC1 ph\xEDa thang m\xE1y."
     choices: []
     branches: []
     next: 

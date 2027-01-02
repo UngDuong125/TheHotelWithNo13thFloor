@@ -2272,6 +2272,14 @@ MonoBehaviour:
   npcName: 
   conversations:
   - scene: {fileID: 0}
+    line: "Trong ph\xF2ng 502 im \u1EAFng. Ch\u1EAFc kh\xE1ch ng\u1EE7 r\u1ED3i."
+    conditions:
+    - variable: night
+      op: '>='
+      value: 2
+    once: 0
+    npcAbsent: 0
+  - scene: {fileID: 0}
     line: "Kh\xE1ch ph\xF2ng 502 \u0111\xE3 nh\u1EADn kh\u0103n."
     conditions:
     - variable: q1_2_done

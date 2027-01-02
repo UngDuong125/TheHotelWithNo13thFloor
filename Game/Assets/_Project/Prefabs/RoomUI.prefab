@@ -476,7 +476,6 @@ MonoBehaviour:
   - itemId: M11
     when: []
     scenes:
-    - {fileID: 11400000, guid: f78319d8c959429428a213e897266344, type: 2}
     - {fileID: 11400000, guid: 2e1e5591214dd2a42b3abb4bff988ec3, type: 2}
   - itemId: M12
     when: []

@@ -75,15 +75,14 @@ MonoBehaviour:
     - puzzle_P07
     lines:
     - speaker: 
-      text: "Ch\xE2u gh\xE9 b\u1EBFp t\xECm Tu\u1EA5n. M\u1ED9t chi\u1EBFc x\xF4
+      text: "Ch\xE2u xu\u1ED1ng h\u1EA7m m\u1ED9t m\xECnh. M\u1ED9t chi\u1EBFc x\xF4
         \u0111\u1EE9ng gi\u1EEFa l\u1ED1i \u0111i. Chi\u1EBFc kh\u0103n \u01B0\u1EDBt
         v\u1EAFt tr\xEAn quai x\xF4 \xE1m m\xF9i kh\xF3i."
     - speaker: "Ch\xE2u"
-      text: "Tu\u1EA5n \u01A1i, ch\u1ECB xu\u1ED1ng xem c\xE1i van \u0111\xE2y. Em
-        c\xF3 xu\u1ED1ng kh\xF4ng?"
+      text: "Tu\u1EA5n \u01A1i, em xu\u1ED1ng t\u1EDBi ch\u01B0a?"
     - speaker: 
       text: "Ch\u1EC9 c\xF3 ti\u1EBFng n\u01B0\u1EDBc nh\u1ECF v\xE0o x\xF4. Ch\xE2u
-        mang x\xF4 xu\u1ED1ng h\u1EA7m m\u1ED9t m\xECnh."
+        x\xE1ch x\xF4 t\u1EDBi d\u01B0\u1EDBi d\xE3y van."
     - speaker: 
       text: "M\u1ED9t b\xF3ng ng\u01B0\u1EDDi l\u01B0\u1EDBt qua khe gi\u1EEFa hai
         \u0111\u01B0\u1EDDng \u1ED1ng. Ch\xE2u nh\u1EA5c \u0111\xE8n pin l\xEAn."

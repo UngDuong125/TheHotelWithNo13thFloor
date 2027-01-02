@@ -693,7 +693,7 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Bà Ngô hé cửa. Thấy chiếc máy trong tay Châu, bà mở hết dây xích."
+       "text": "Bà Ngô quay lại. Thấy chiếc máy trong tay Châu, bà bước tới gần."
       },
       {
        "speaker": "Bà Ngô",
@@ -1335,6 +1335,10 @@
       {
        "speaker": "Châu",
        "text": "Dạ. Cháu xin phép."
+      },
+      {
+       "speaker": "",
+       "text": "Bà đứng chắn trước ngăn kéo. Xem ra bà chưa tin Châu."
       }
      ],
      "effects": [],
@@ -1353,7 +1357,7 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Nước dưới cửa 505 thấm vào mũi giày Châu. Cô gõ cửa rồi ghé tai nghe."
+       "text": "Nước trên sàn thấm vào mũi giày Châu. Cô gọi với vào phòng tắm."
       },
       {
        "speaker": "Châu",
@@ -1361,7 +1365,7 @@
       },
       {
        "speaker": "",
-       "text": "Không ai đáp. Cô mở cửa. Vòi bồn rửa đang chảy, khăn mặt bịt kín miệng thoát nước."
+       "text": "Không ai đáp. Vòi bồn rửa đang chảy, khăn mặt bịt kín miệng thoát nước."
       },
       {
        "speaker": "Châu",
@@ -1373,7 +1377,7 @@
       },
       {
        "speaker": "",
-       "text": "Một tiếng lách cách dưới gót giày. Châu nhấc chân. Tấm ván sát cửa phòng tắm bật lên một đầu."
+       "text": "Châu quay ra phòng ngủ. Một tiếng lách cách dưới gót giày. Cạnh giường, một tấm ván bật lên một đầu."
       },
       {
        "speaker": "Châu",
@@ -1607,15 +1611,15 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Châu ghé bếp tìm Tuấn. Một chiếc xô đứng giữa lối đi. Chiếc khăn ướt vắt trên quai xô ám mùi khói."
+       "text": "Châu xuống hầm một mình. Một chiếc xô đứng giữa lối đi. Chiếc khăn ướt vắt trên quai xô ám mùi khói."
       },
       {
        "speaker": "Châu",
-       "text": "Tuấn ơi, chị xuống xem cái van đây. Em có xuống không?"
+       "text": "Tuấn ơi, em xuống tới chưa?"
       },
       {
        "speaker": "",
-       "text": "Chỉ có tiếng nước nhỏ vào xô. Châu mang xô xuống hầm một mình."
+       "text": "Chỉ có tiếng nước nhỏ vào xô. Châu xách xô tới dưới dãy van."
       },
       {
        "speaker": "",
@@ -3159,7 +3163,7 @@
       },
       {
        "speaker": "",
-       "text": "Châu đứng dậy. Đầu gối va vào cạnh bàn. Bình hoa giả chao đi."
+       "text": "Châu lùi lại. Hông va vào cạnh bàn. Chiếc đèn bàn chao đi."
       },
       {
        "speaker": "Châu",
@@ -3171,7 +3175,7 @@
       },
       {
        "speaker": "",
-       "text": "Hạnh đưa tay qua vai Châu, giữ bình hoa lại."
+       "text": "Hạnh đưa tay qua vai Châu, giữ chiếc đèn lại."
       },
       {
        "speaker": "Hạnh",
@@ -3203,7 +3207,7 @@
       },
       {
        "speaker": "",
-       "text": "Cửa đóng lại trước khi Châu kịp đáp."
+       "text": "Hạnh khép cửa mà quên khóa, rồi đi thẳng về phía thang máy."
       }
      ],
      "effects": [

@@ -55,6 +55,9 @@ MonoBehaviour:
       text: "C\xF4 c\u1EE9 \u0111\u1EC3 nguy\xEAn \u0111\u1EA5y cho t\xF4i."
     - speaker: "Ch\xE2u"
       text: "D\u1EA1. Ch\xE1u xin ph\xE9p."
+    - speaker: 
+      text: "B\xE0 \u0111\u1EE9ng ch\u1EAFn tr\u01B0\u1EDBc ng\u0103n k\xE9o. Xem
+        ra b\xE0 ch\u01B0a tin Ch\xE2u."
     choices: []
     branches: []
     next: 
