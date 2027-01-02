@@ -903,7 +903,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: line
-      value: "\u0110\xE8n trong ph\xF2ng c\xF2n s\xE1ng. B\xE0 H\u1EA1nh ch\u01B0a
+      value: "\u0110\xE8n trong ph\xF2ng c\xF2n s\xE1ng. H\u1EA1nh ch\u01B0a
         v\u1EC1."
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
