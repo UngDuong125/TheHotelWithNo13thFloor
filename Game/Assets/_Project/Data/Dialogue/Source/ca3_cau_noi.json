@@ -108,7 +108,9 @@
       }
      ],
      "effects": [],
-     "events": [],
+     "events": [
+      "f13b_shadow_pass"
+     ],
      "choices": [],
      "branches": [],
      "next": ""

@@ -16,7 +16,8 @@ MonoBehaviour:
   nodes:
   - id: n0
     effects: []
-    events: []
+    events:
+    - f13b_shadow_pass
     lines:
     - speaker: 
       text: "Ti\u1EBFng ch\xE2n l\xEA tr\xEAn tro. M\u1ED9t b\xF3ng ng\u01B0\u1EDDi
