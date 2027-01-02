@@ -46,6 +46,7 @@ public class InventoryUI : MonoBehaviour
     InventorySlot selected;
 
     public bool isOpen => window.activeSelf;
+    public ItemData SelectedItem => selected != null ? selected.item : null;
 
     void Awake()
     {
