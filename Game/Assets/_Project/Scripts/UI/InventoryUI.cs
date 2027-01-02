@@ -88,13 +88,9 @@ public class InventoryUI : MonoBehaviour
         if (keyboard == null)
             return;
         // Đang kéo một món thì Esc chỉ bỏ kéo, chưa đóng túi.
-        if (itemDrag.IsDragging)
-        {
-            if (keyboard.escapeKey.wasPressedThisFrame)
-                itemDrag.Cancel();
-            return;
-        }
-        if (keyboard.iKey.wasPressedThisFrame)
+        if (itemDrag.IsDragging && keyboard.escapeKey.wasPressedThisFrame)
+            itemDrag.Cancel();
+        else if (keyboard.iKey.wasPressedThisFrame)
             Toggle();
         else if (keyboard.escapeKey.wasPressedThisFrame)
             Close();
