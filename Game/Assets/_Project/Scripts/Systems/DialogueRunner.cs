@@ -40,7 +40,8 @@ public class DialogueRunner : MonoBehaviour
             return;
         UIWindow.CloseCurrent();
         scene = dialogueScene;
-        partner = partnerName;
+        // Người không nói câu nào trong đoạn này thì không hiện ảnh và thanh Thiện cảm.
+        partner = HasLineBy(dialogueScene, partnerName) ? partnerName : null;
         startedFrame = Time.frameCount;
         Started?.Invoke();
         EnterNode(scene.nodes[0]);
@@ -89,6 +90,15 @@ public class DialogueRunner : MonoBehaviour
         shownChoices = null;
         GoTo(next);
         Advance();
+    }
+
+    static bool HasLineBy(DialogueScene dialogueScene, string speaker)
+    {
+        foreach (DialogueNode each in dialogueScene.nodes)
+            foreach (DialogueLine line in each.lines)
+                if (line.speaker == speaker)
+                    return true;
+        return false;
     }
 
     static List<DialogueChoice> VisibleChoices(DialogueNode current)
