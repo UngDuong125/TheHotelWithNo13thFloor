@@ -9,7 +9,7 @@ using UnityEngine.UI;
 // Bottom-of-screen box: typewriter text, speaker name, and a column of choice buttons.
 // Portraits stand on top of the box: the NPC on the left, Chau on the right. The one speaking is lit,
 // the other dimmed; narration dims both. The NPC side shows the conversation partner from the start.
-// Click, Space, Enter or E finishes the typing first, then moves to the next line.
+// Click, tap, Space, Enter or E finishes the typing first, then moves to the next line.
 // Choices can be clicked or picked with the number keys 1-9.
 // While a dialogue runs, a clear full-screen blocker stops clicks from reaching the scene's hotspots.
 public class DialogueBox : MonoBehaviour
@@ -100,10 +100,13 @@ public class DialogueBox : MonoBehaviour
     {
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
+        // Trên điện thoại không có Mouse, chạm chỉ tới qua Touchscreen.
+        Touchscreen touch = Touchscreen.current;
         return (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame
                                      || keyboard.enterKey.wasPressedThisFrame
                                      || keyboard.eKey.wasPressedThisFrame))
-               || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+               || (mouse != null && mouse.leftButton.wasPressedThisFrame)
+               || (touch != null && touch.primaryTouch.press.wasPressedThisFrame);
     }
 
     // 0 for key 1, 1 for key 2... -1 when no number key was pressed.
