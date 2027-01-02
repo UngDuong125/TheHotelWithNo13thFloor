@@ -68,4 +68,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/F13_A.unity
     guid: 5ccfcf864b5be91428653840192dd56b
+  - enabled: 1
+    path: Assets/_Project/Scenes/P505.unity
+    guid: e83c7a0faea604a4fab8df83fb70d2d6
+  - enabled: 1
+    path: Assets/_Project/Scenes/P807.unity
+    guid: 2a9375bdc44af76468f2bb0f040773c6
   m_configObjects: {}

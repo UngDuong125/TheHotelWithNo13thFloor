@@ -395,6 +395,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   npcName: "B\u1EA3o"
   conversations:
+  - scene: {fileID: 11400000, guid: 2986a05f16112b644b5ce0b668a84074, type: 2}
+    line: 
+    conditions:
+    - variable: night
+      op: '>='
+      value: 3
+    - variable: bribed
+      op: ==
+      value: 1
+    once: 1
+    npcAbsent: 0
   - scene: {fileID: 0}
     line: "Nh\u1EADn ca ch\u01B0a? Ra qu\u1EA7y g\u1EB7p ch\u1ECB H\u1EA1nh tr\u01B0\u1EDBc
       \u0111\xE3."

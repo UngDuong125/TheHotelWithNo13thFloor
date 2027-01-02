@@ -1,0 +1,134 @@
+{
+ "scenes": [
+  {
+   "sceneId": "L02_hanh_nho_ho_so",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Hạnh",
+       "text": "Còn việc này nữa. Cô lên văn phòng tôi ở tầng 12, lấy tập hồ sơ trên bàn xuống đây."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Chị đưa em chìa ạ?"
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Cửa không khóa. Lấy đúng tập đó thôi, đồ khác đừng đụng vào."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "L02_giao_ho_so",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Hồ sơ của chị đây ạ."
+      },
+      {
+       "speaker": "",
+       "text": "Hạnh lật nhanh từng trang rồi gấp lại."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Đủ rồi. Cảm ơn cô."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "q3_4_done",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "trust_hanh",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "L02_bao_xong_ca_3",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Em xong việc hết rồi chị."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Về nghỉ đi. Nhớ ký sổ chấm công."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "F13B_nhac_hop",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Trong ngăn tủ chỉ có một chiếc nhạc hộp, không dính chút tro nào."
+      },
+      {
+       "speaker": "",
+       "text": "Châu nhấc lên. Đáy hộp bật ra một ngăn mỏng, bên trong có tờ giấy gấp tư."
+      },
+      {
+       "speaker": "",
+       "text": "Có tiếng chuông. Cuối phòng, cửa thang máy đã mở."
+      },
+      {
+       "speaker": "Châu",
+       "text": "\"Châu của mẹ\"..."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "item_M01",
+       "op": "set",
+       "value": 1
+      },
+      {
+       "variable": "clue_C08",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  }
+ ]
+}

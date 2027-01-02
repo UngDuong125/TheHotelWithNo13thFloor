@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: L02_hanh_nho_ho_so
+  m_EditorClassIdentifier: 
+  sceneId: L02_hanh_nho_ho_so
+  nodes:
+  - id: n0
+    effects: []
+    events: []
+    lines:
+    - speaker: "H\u1EA1nh"
+      text: "C\xF2n vi\u1EC7c n\xE0y n\u1EEFa. C\xF4 l\xEAn v\u0103n ph\xF2ng t\xF4i
+        \u1EDF t\u1EA7ng 12, l\u1EA5y t\u1EADp h\u1ED3 s\u01A1 tr\xEAn b\xE0n xu\u1ED1ng
+        \u0111\xE2y."
+    - speaker: "Ch\xE2u"
+      text: "Ch\u1ECB \u0111\u01B0a em ch\xECa \u1EA1?"
+    - speaker: "H\u1EA1nh"
+      text: "C\u1EEDa kh\xF4ng kh\xF3a. L\u1EA5y \u0111\xFAng t\u1EADp \u0111\xF3
+        th\xF4i, \u0111\u1ED3 kh\xE1c \u0111\u1EEBng \u0111\u1EE5ng v\xE0o."
+    choices: []
+    branches: []
+    next: 
