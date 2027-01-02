@@ -23,6 +23,8 @@ public class Altar : MonoBehaviour
     [SerializeField] PuzzleFrame frame;
     [Tooltip("Nút Gợi ý cạnh nút Quan sát, cũng là Hint Button của Puzzle Frame.")]
     [SerializeField] GameObject hintIcon;
+    [Tooltip("Nút Gợi ý và dòng gợi ý. Hết di vật thì ẩn, vì gợi ý nào cũng nói về việc đặt di vật.")]
+    [SerializeField] List<HideGroupWhileTalking> hintGroups = new List<HideGroupWhileTalking>();
     [SerializeField] TrueFloorEnding ending;
     [Tooltip("Hội thoại lúc vừa vào phòng. Nói xong mới bật phần gợi ý.")]
     [SerializeField] DialogueScene opening;
@@ -110,5 +112,10 @@ public class Altar : MonoBehaviour
         return count;
     }
 
-    void ShowNextStep() => thirteenthGlow.SetActive(tray.IsEmpty);
+    void ShowNextStep()
+    {
+        thirteenthGlow.SetActive(tray.IsEmpty);
+        foreach (HideGroupWhileTalking group in hintGroups)
+            group.KeepHidden = tray.IsEmpty;
+    }
 }
