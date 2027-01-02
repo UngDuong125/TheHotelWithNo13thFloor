@@ -181,8 +181,8 @@ public class ClueBoardUI : MonoBehaviour
         }
         if (found.Count == 0)
             detailText.text = "Chưa có manh mối nào.";
-        else if (selectedClues.Count == 0)
-            detailText.text = "Chọn một manh mối để xem chi tiết.";
+        else if (shownClue == null)
+            detailText.text = "Bấm vào một manh mối để xem nó tìm thấy ở đâu.";
 
         for (int i = 0; i < truthTexts.Count && i < data.truths.Count; i++)
         {
