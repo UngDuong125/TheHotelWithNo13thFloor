@@ -29,6 +29,7 @@ public class Hiding : MonoBehaviour
     [SerializeField] HidingPlace inside;
 
     GameControls controls;
+    bool isOver;
 
     public bool IsHidden => inside != null;
 
@@ -54,7 +55,7 @@ public class Hiding : MonoBehaviour
             Press();
     }
 
-    bool CanPress() => !BallroomRoom.IsFrozen && !room.IsTurning && (IsHidden || PlaceHere != null);
+    bool CanPress() => !isOver && !BallroomRoom.IsFrozen && !room.IsTurning && (IsHidden || PlaceHere != null);
 
     // Hotspot trên chiếc tủ cũng gọi hàm này.
     public void Press()
@@ -82,6 +83,13 @@ public class Hiding : MonoBehaviour
         SoundPlayer.Play(doorSound);
         Catch();
         return true;
+    }
+
+    // Không còn gì để trốn nữa.
+    public void StopForGood()
+    {
+        isOver = true;
+        ClearScorch();
     }
 
     public void ClearScorch()

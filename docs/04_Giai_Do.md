@@ -91,7 +91,7 @@ Quy ước gợi ý: **G1** nhắc nơi cần tìm, **G2** nhắc loại manh m�
 - **Luật:** 5 nến trên bàn tiệc, mỗi nến tương ứng một nốt; nhạc hộp (từ EV03) phát giai điệu 5 nốt. Người chơi bấm lại đúng thứ tự để mở tủ chứa M01 và để đuổi "Bóng Cháy".
 - **Lời giải:** giai điệu cố định (ví dụ nốt 3-1-4-2-5, đã nghe ở EV03 trước ca 3).
 - **Cần:** I18 (hộp diêm) để thắp nến.
-- **Gợi ý:** G1 "Nghe lại giai điệu" · G2 "Giai điệu đã xuất hiện trước đây" · G3 hiện thứ tự nốt 2 giây.
+- **Gợi ý:** G1 "Tìm hộp diêm trong phòng, thắp đủ năm cây nến rồi nghe giai điệu" · G2 "Giai điệu đã xuất hiện trước đây" · G3 hiện thứ tự nốt 2 giây.
 - **Trốn:** khi nghe tiếng gõ, phải ẩn vào tủ (không vào tủ đang có dấu cháy).
 
 ## P11 — Đồng hồ năm 2004 (F13-C, Ca 4)

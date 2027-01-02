@@ -89,6 +89,33 @@
    ]
   },
   {
+   "sceneId": "F13B_vao",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Tiếng chân lê trên tro. Một bóng người cháy đen đi ngang cuối phòng rồi khuất đi."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Đừng để nó tới gần mình."
+      },
+      {
+       "speaker": "",
+       "text": "Hai bên phòng có tủ, đủ rộng cho một người trốn."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
    "sceneId": "F13B_nhac_hop",
    "nodes": [
     {

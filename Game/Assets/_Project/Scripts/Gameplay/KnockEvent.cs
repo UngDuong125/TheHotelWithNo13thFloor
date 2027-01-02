@@ -94,7 +94,7 @@ public class KnockEvent : MonoBehaviour
     // P10 đã giải xong, từ giờ không còn tiếng gõ.
     public void StopForGood()
     {
-        hiding.ClearScorch();
+        hiding.StopForGood();
         if (state == State.Warning)
             SoundCaption.Show("", 0);
         gameObject.SetActive(false);
