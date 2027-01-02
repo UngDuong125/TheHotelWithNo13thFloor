@@ -54,6 +54,7 @@ MonoBehaviour:
   yesButton: {fileID: 6427068680072852360}
   yesLabel: {fileID: 6943246024399571759}
   noButton: {fileID: 4818363364688609840}
+  noLabel: {fileID: 3028816583080318128}
 --- !u!1 &2363267926486742907
 GameObject:
   m_ObjectHideFlags: 0

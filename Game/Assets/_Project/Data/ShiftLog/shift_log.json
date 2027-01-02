@@ -1,10 +1,10 @@
 {
  "nights": [
-  { "night": 1, "title": "Ca 1 · Nhận ca · Đêm 09/09/2024" },
-  { "night": 2, "title": "Ca 2 · Con số bị xóa · Đêm 10/09/2024" },
-  { "night": 3, "title": "Ca 3 · Những lời nói dối · Đêm 11/09/2024" },
-  { "night": 4, "title": "Ca 4 · Quá khứ · Đêm 12/09/2024" },
-  { "night": 5, "title": "Ca 5 · Đêm 13 · Đêm 13/09/2024" }
+  { "night": 1, "name": "Nhận ca", "date": "Đêm 09/09/2024" },
+  { "night": 2, "name": "Con số bị xóa", "date": "Đêm 10/09/2024" },
+  { "night": 3, "name": "Những lời nói dối", "date": "Đêm 11/09/2024" },
+  { "night": 4, "name": "Quá khứ", "date": "Đêm 12/09/2024" },
+  { "night": 5, "name": "Đêm 13", "date": "Đêm 13/09/2024" }
  ],
  "quests": [
   { "id": "Q1-1", "night": 1, "required": true, "title": "Nhận ca với Hạnh",
@@ -48,12 +48,22 @@
  ],
  "notes": [
   { "night": 0, "text": "Việc có dấu sao phải xong trước 06:00." },
-  { "night": 0, "text": "Hết việc sớm thì nghỉ một lát ở quầy lễ tân, chỗ đèn bàn.",
+  { "night": 0, "text": "Xong việc sớm thì bấm đèn bàn ở quầy lễ tân để nghỉ một lát.",
     "showWhen": [ { "variable": "shift_minutes", "op": "<", "value": 133 } ] },
   { "night": 0, "text": "Tuấn nói thang máy tự chạy lúc 00:13.",
     "showWhen": [ { "variable": "clue_C18", "op": "==", "value": 1 } ] },
+  { "night": 0, "text": "Cháo của phòng 807 để trên bàn bếp, tầng 2.",
+    "showWhen": [ { "variable": "night", "op": ">=", "value": 2 },
+                  { "variable": "q2_1_tray", "op": "==", "value": 0 } ] },
+  { "night": 0, "text": "Tuấn nghe tiếng động trong kho lạnh, cạnh bếp tầng 2.",
+    "showWhen": [ { "variable": "night", "op": ">=", "value": 2 },
+                  { "variable": "q2_2_done", "op": "==", "value": 0 } ] },
+  { "night": 0, "text": "Hồ sơ để trên quầy lễ tân. Hạnh đang ở hành lang tầng 2.",
+    "showWhen": [ { "variable": "night", "op": ">=", "value": 2 },
+                  { "variable": "q2_3_done", "op": "==", "value": 0 } ] },
   { "night": 2, "text": "Hạnh không đưa chìa vạn năng. Kho đồ có một chìa dự phòng.",
     "showWhen": [ { "variable": "asked_hanh_early", "op": "==", "value": 1 },
+                  { "variable": "q2_3_done", "op": "==", "value": 1 },
                   { "variable": "item_I05", "op": "==", "value": 0 } ] },
   { "night": 3, "text": "Hạnh muốn chuyển mình sang ca ngày từ tuần sau.",
     "showWhen": [ { "variable": "bribed", "op": "==", "value": 1 } ] }

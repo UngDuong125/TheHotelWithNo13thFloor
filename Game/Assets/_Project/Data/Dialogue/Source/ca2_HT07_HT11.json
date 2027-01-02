@@ -718,6 +718,34 @@
      "choices": [],
      "branches": [
       {
+       "variable": "q2_1_done",
+       "op": "==",
+       "value": 0,
+       "next": "n9"
+      },
+      {
+       "variable": "trust_tuan",
+       "op": "<",
+       "value": 2,
+       "next": "n8"
+      }
+     ],
+     "next": "n1"
+    },
+    {
+     "id": "n9",
+     "lines": [],
+     "effects": [
+      {
+       "variable": "trust_tuan",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [
+      {
        "variable": "trust_tuan",
        "op": "<",
        "value": 2,

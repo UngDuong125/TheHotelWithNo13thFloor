@@ -19,6 +19,8 @@ public class PuzzleFrame : MonoBehaviour
     [SerializeField] Button hintButton;
     [SerializeField] TMP_Text hintButtonLabel;
     [SerializeField] TMP_Text hintText;
+    [Tooltip("Không bắt buộc. Nền tối sau dòng gợi ý, chỉ hiện khi đã có gợi ý.")]
+    [SerializeField] GameObject hintBackground;
     [Tooltip("Số giây phải chờ trước khi xem gợi ý cấp tiếp theo.")]
     [SerializeField] float hintCooldown = 30f;
 
@@ -26,6 +28,10 @@ public class PuzzleFrame : MonoBehaviour
     [SerializeField] Button skipButton;
     [Tooltip("Trao phần thưởng khi bỏ qua, thường là cùng hàm script câu đố gọi khi giải đúng.")]
     [SerializeField] UnityEvent onSkipped;
+
+    [Header("Tiếng (không bắt buộc, câu đố có tiếng riêng thì để trống)")]
+    [SerializeField] AudioClip failSound;
+    [SerializeField] AudioClip solvedSound;
 
     [Header("Đang hiện (chỉ để xem khi Play)")]
     [SerializeField] int fails;
@@ -37,6 +43,8 @@ public class PuzzleFrame : MonoBehaviour
     [SerializeField] int solveMinutes;
 
     public bool IsDone => DialogueVariables.Get(Var("done")) != 0;
+
+    public bool IsLastHintUsed => DialogueVariables.Get(Var("hint3_used")) != 0;
 
     string Var(string suffix) => puzzleId.ToLowerInvariant() + "_" + suffix;
 
@@ -102,6 +110,7 @@ public class PuzzleFrame : MonoBehaviour
     {
         if (IsDone)
             return;
+        SoundPlayer.Play(failSound);
         DialogueVariables.Set(Var("fails"), DialogueVariables.Get(Var("fails")) + 1);
         Refresh();
     }
@@ -110,6 +119,7 @@ public class PuzzleFrame : MonoBehaviour
     {
         if (IsDone)
             return;
+        SoundPlayer.Play(solvedSound);
         DialogueVariables.Set(Var("done"), 1);
         ShiftTime.Advance(solveMinutes, puzzleId);
         Refresh();
@@ -126,6 +136,9 @@ public class PuzzleFrame : MonoBehaviour
 
     void ShowNextHint()
     {
+        // P09 để nút Gợi ý ngoài bảng câu đố, nên nút còn bấm được khi bảng đang tắt.
+        if (!isActiveAndEnabled)
+            return;
         int shown = DialogueVariables.Get(Var("hints"));
         if (cooldownLeft > 0 || shown >= hints.Count)
             return;
@@ -150,6 +163,8 @@ public class PuzzleFrame : MonoBehaviour
         hintsShown = DialogueVariables.Get(Var("hints"));
         done = IsDone;
 
+        if (hintBackground != null)
+            hintBackground.SetActive(hintsShown > 0);
         skipButton.gameObject.SetActive(SkipAvailable());
         hintButton.interactable = !done && hintsShown < hints.Count && cooldownLeft <= 0;
         if (hintsShown >= hints.Count)

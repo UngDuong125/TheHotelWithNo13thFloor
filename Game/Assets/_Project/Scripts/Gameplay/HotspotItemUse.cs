@@ -20,6 +20,8 @@ public class HotspotItemUse
     [Tooltip("Dùng xong thì mất vật.")]
     public bool consume;
     [TextArea] public string line;
+    [Tooltip("Không bắt buộc. Ví dụ tiếng tra chìa.")]
+    public AudioClip sound;
     [Tooltip("Ví dụ open_L08 set 1 để mở khóa cửa.")]
     public List<DialogueEffect> effects = new List<DialogueEffect>();
     public UnityEvent onUse = new UnityEvent();
@@ -28,6 +30,7 @@ public class HotspotItemUse
 
     public void Use()
     {
+        SoundPlayer.Play(sound);
         if (consume)
             Inventory.Remove(itemId);
         foreach (DialogueEffect effect in effects)

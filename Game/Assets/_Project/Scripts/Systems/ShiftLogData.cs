@@ -26,12 +26,13 @@ public class ShiftLogData
         return data;
     }
 
-    public string TitleOf(int night)
+    public ShiftNight NightOf(int night)
     {
-        foreach (ShiftNight entry in nights)
-            if (entry.night == night)
-                return entry.title;
-        return "Ca " + night;
+        ShiftNight entry = nights.Find(n => n.night == night);
+        if (entry != null)
+            return entry;
+        Debug.LogWarning("Dữ liệu Sổ ca thiếu tên của ca " + night + ".");
+        return new ShiftNight { night = night, name = "", date = "" };
     }
 
     public List<ShiftQuest> QuestsOf(int night) => quests.FindAll(q => q.night == night);
@@ -56,7 +57,8 @@ public class ShiftLogData
 public class ShiftNight
 {
     public int night;
-    public string title;
+    public string name;         // Con số bị xóa
+    public string date;         // Đêm 10/09/2024
 }
 
 [Serializable]

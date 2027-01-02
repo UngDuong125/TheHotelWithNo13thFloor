@@ -2,7 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Chuyển ca. Xong mọi nhiệm vụ có dấu sao thì người chơi ký sổ chấm công ở quầy để hết ca sớm (On Click gọi EndShift).
+// Chuyển ca. Xong mọi nhiệm vụ có dấu sao thì bấm chuông báo Hạnh (ReportToHanh), rồi ký sổ chấm công ở quầy
+// để hết ca sớm (EndShift). Ca 1 phải nói xong HT06 mới ký được, điều kiện đó nằm ở hotspot Timesheet_Ca1.
 // Đồng hồ chạm 06:00 thì ca tự hết. Còn việc có dấu sao thì Hạnh trừ thiện cảm một lần (late_<ca>),
 // việc đó dồn sang ca sau, không chặn ký sổ và không bị trừ thêm lần nữa.
 // Khi hết ca: tăng night, đưa đồng hồ về 22:00, hiện màn tên ca mới rồi tải scene đầu ca.
@@ -17,9 +18,18 @@ public class ShiftManager : MonoBehaviour
     [SerializeField] TextAsset shiftLogFile;
     [SerializeField] int lateHanhPenalty = 1;
 
+    [TextArea] [SerializeField] string notReportedLine = "Làm xong việc thì báo chị Hạnh trước khi ký sổ.";
+
+    [Header("Ký sổ khi còn dịp lên tầng 13: hỏi lại trước khi hết ca")]
+    [SerializeField] ShiftEndConfirm endConfirm;
+    [TextArea] [SerializeField] string tooEarlyLine = "Châu vẫn nghĩ tới nút 13 trong thang máy.\nVề bây giờ là bỏ lỡ đêm nay.";
+    [TextArea] [SerializeField] string liftRunningLine = "Nút 13 trong thang máy đang sáng.\nVề bây giờ là bỏ lỡ đêm nay.";
+
     [Header("Màn chuyển ca")]
     [SerializeField] GameObject card;
+    [SerializeField] TMP_Text cardNight;
     [SerializeField] TMP_Text cardTitle;
+    [SerializeField] TMP_Text cardDate;
     [SerializeField] Button continueButton;
 
     [Header("Đang hiện (chỉ để xem khi Play)")]
@@ -101,6 +111,15 @@ public class ShiftManager : MonoBehaviour
         return left;
     }
 
+    static string ReportedVariable(int night) => "reported_" + night;
+
+    // Hotspot chuông gọi trước khi Hạnh nói, để câu thoại của Hạnh đọc được biến này.
+    public void ReportToHanh()
+    {
+        if (RequiredLeft() == 0)
+            DialogueVariables.Set(ReportedVariable(DialogueVariables.Get("night")), 1);
+    }
+
     // Hotspot sổ chấm công.
     public void EndShift()
     {
@@ -118,6 +137,17 @@ public class ShiftManager : MonoBehaviour
             Debug.LogWarning("Ca 5 kết thúc bằng việc xét kết thúc, không ký sổ hết ca.", this);
             return;
         }
+        if (current > 1 && DialogueVariables.Get(ReportedVariable(current)) == 0)
+        {
+            NoticeUI.Show(notReportedLine);
+            return;
+        }
+        if (Floor13.IsStillAhead)
+        {
+            endConfirm.Ask(Floor13.State == Floor13.ButtonState.Ready ? liftRunningLine : tooEarlyLine,
+                           () => StartNight(current + 1));
+            return;
+        }
 
         StartNight(current + 1);
     }
@@ -132,7 +162,10 @@ public class ShiftManager : MonoBehaviour
         DialogueVariables.Set("f13_entered_tonight", 0);
         // Biến đã là của đầu ca mới, nên một lần lưu này tính cho cả kết ca lẫn đầu ca sau.
         SaveSystem.Save(RoomTravel.Lobby);
-        cardTitle.text = shiftLog.TitleOf(next);
+        ShiftNight entry = shiftLog.NightOf(next);
+        cardNight.text = "Ca " + next;
+        cardTitle.text = entry.name;
+        cardDate.text = entry.date;
         card.SetActive(true);
     }
 

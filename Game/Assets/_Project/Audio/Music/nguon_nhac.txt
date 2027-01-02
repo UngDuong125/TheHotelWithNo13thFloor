@@ -1,1 +1,5 @@
 Nhạc được tổng hợp riêng cho Khách sạn không có tầng 13, bằng dao động âm, tiếng gõ tổng hợp và nhiễu lọc. Không dùng bản thu, sample hay nhạc tải từ bên thứ ba. Năm biến thể MU07 dùng thứ tự nốt 3–1–4–2–5 theo audio_notes.json của v01. Ogg Vorbis stereo 44,1 kHz. Bật Loop trong AudioSource nếu muốn phát liên tục.
+
+Bộ v05 (tiếng nền am_*, tiếng ngắn sfx_* thêm mới, MU05, MU06, MU08): Tổng hợp riêng cho game. am_corridor_hum và mu_MU05_floor13_memory tạo bằng OpenAI Sound. sfx_crate_push, sfx_whisper và am_f13_memory làm từ âm thanh có sẵn của game. Không có bản thu hay sample của bên thứ ba.
+
+Tiếng bước chân sfx_step_tile_a đến d: Lấy từ "50 RPG sound effects" của Kenney (www.kenney.nl), giấy phép CC0, tải ở https://opengameart.org/content/50-rpg-sound-effects. Đã cắt bớt âm cao và chỉnh âm lượng.

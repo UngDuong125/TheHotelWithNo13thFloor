@@ -56,4 +56,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Corridor.unity
     guid: 5a96408ee3ba4e64ea6eef00ceb27d1f
+  - enabled: 1
+    path: Assets/_Project/Scenes/L06.unity
+    guid: 497299a5bdaa0e84c99337bab5536f19
+  - enabled: 1
+    path: Assets/_Project/Scenes/L15_OldCorridor.unity
+    guid: c7963983f2f96f544a9dc21df18bf08b
+  - enabled: 1
+    path: Assets/_Project/Scenes/L15_SealedStairs.unity
+    guid: 2d7e084935af17949b8d40d29e8d14e4
+  - enabled: 1
+    path: Assets/_Project/Scenes/F13_A.unity
+    guid: 5ccfcf864b5be91428653840192dd56b
   m_configObjects: {}

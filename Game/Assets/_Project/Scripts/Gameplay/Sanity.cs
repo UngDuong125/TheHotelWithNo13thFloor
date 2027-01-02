@@ -40,6 +40,9 @@ public class Sanity : MonoBehaviour
     public float current => currentSanity;
     public float Ratio => currentSanity / maxSanity;
 
+    // Mức giảm cộng thêm mỗi giây khi đang bị thứ gì đó bào mòn, ví dụ nhìn thẳng người áo mưa. Đèn pin không giúp được.
+    public float ExtraDrain { get; set; }
+
     SpriteRenderer spriteRenderer;
     AudioSource audioSource;
     bool isInvincible;
@@ -76,6 +79,13 @@ public class Sanity : MonoBehaviour
                 isInvincible = false;
         }
 
+        // Hành lang F13-A nhìn bằng mắt Châu, không có hình Châu để nhấp nháy.
+        if (spriteRenderer != null)
+            Blink();
+    }
+
+    void Blink()
+    {
         Color color = spriteRenderer.color;
         if (!isInvincible)
             color.a = 1f;
@@ -95,7 +105,7 @@ public class Sanity : MonoBehaviour
             rate *= upgradedFlashlightFactor;
         else if (isDark && Inventory.Has("I03"))
             rate *= flashlightFactor;
-        return rate;
+        return rate + ExtraDrain;
     }
 
     static bool IsTalking() => DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
@@ -112,6 +122,14 @@ public class Sanity : MonoBehaviour
             audioSource.PlayOneShot(lossSound);
         }
         SetSanity(currentSanity + amount);
+    }
+
+    // Chọn sai trong câu đố: có tiếng nhưng không được vài giây miễn mất như khi bị đánh trúng,
+    // để không ai bấm sai liền tay mà chỉ mất một lần.
+    public void Penalize(float amount)
+    {
+        audioSource.PlayOneShot(lossSound);
+        SetSanity(currentSanity - amount);
     }
 
     // Mặt dây chuyền I02 cũng nằm trong hộp di vật nhưng là đồ của Châu, không phải di vật nạn nhân.

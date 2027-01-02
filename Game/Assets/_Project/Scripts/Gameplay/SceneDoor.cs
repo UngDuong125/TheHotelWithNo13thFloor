@@ -10,5 +10,12 @@ public class SceneDoor : MonoBehaviour
     [Tooltip("Tắt với cửa vào thang máy: thang máy tự tính phút khi tới tầng.")]
     [SerializeField] bool takesTime = true;
 
-    public void Go() => RoomTravel.Go(scene, RoomTravel.Floor, takesTime ? ShiftTime.RoomChange : 0);
+    [Tooltip("Không bắt buộc. Tiếng mở cửa. Lối đi không có cửa thì để trống.")]
+    [SerializeField] AudioClip sound;
+
+    public void Go()
+    {
+        if (RoomTravel.Go(scene, RoomTravel.Floor, takesTime ? ShiftTime.RoomChange : 0))
+            SoundPlayer.Play(sound);
+    }
 }

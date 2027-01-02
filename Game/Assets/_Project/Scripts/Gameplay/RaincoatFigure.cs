@@ -17,6 +17,7 @@ public class RaincoatFigure : MonoBehaviour
     [SerializeField] float flickerTime = 0.12f;
     [Tooltip("Hành lang tối bao lâu trước khi sáng lại.")]
     [SerializeField] float darkTime = 0.6f;
+    [SerializeField] AudioClip flickerSound;
 
     [Header("Đang có (chỉ để xem khi Play)")]
     [SerializeField] bool isShown;
@@ -89,6 +90,7 @@ public class RaincoatFigure : MonoBehaviour
     IEnumerator Appear()
     {
         // Bật giảm nhấp nháy thì chỉ tối một lần rồi sáng, không chớp liên tiếp.
+        SoundPlayer.Play(flickerSound);
         int times = GameSettings.ReduceFlicker ? 1 : flickers;
         for (int i = 0; i < times; i++)
         {

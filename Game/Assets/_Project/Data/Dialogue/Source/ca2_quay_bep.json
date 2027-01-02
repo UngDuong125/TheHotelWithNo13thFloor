@@ -1,0 +1,90 @@
+{
+ "scenes": [
+  {
+   "sceneId": "L02_chuong_ca_2",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "",
+       "text": "Châu bấm chuông. Không ai ra."
+      },
+      {
+       "speaker": "",
+       "text": "Tập hồ sơ cần giao cho Hạnh nằm ngay trên quầy."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "L05_tuan_nho_kiem_hang",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Tuấn",
+       "text": "Chị rảnh thì kiểm hàng giúp em với. Kệ bát, nồi dưới bàn, với bếp ga."
+      },
+      {
+       "speaker": "Châu",
+       "text": "Ừ. Xem xong chị báo em."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "q2_2_help",
+       "op": "set",
+       "value": 1
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
+   "sceneId": "L05_tuan_kiem_xong",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Chị xem đủ ba chỗ rồi, không thiếu gì."
+      },
+      {
+       "speaker": "Tuấn",
+       "text": "Dạ, em cảm ơn chị. Đỡ cho em một vòng."
+      }
+     ],
+     "effects": [
+      {
+       "variable": "q2_2_help",
+       "op": "set",
+       "value": 2
+      },
+      {
+       "variable": "trust_tuan",
+       "op": "set",
+       "value": 2
+      }
+     ],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  }
+ ]
+}

@@ -47,25 +47,37 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | Tiến trình | `night` | Ca 1 đến 5 |
 | | `shift_minutes` | 0 là 22:00, 480 là 06:00 |
 | | `floor` | Tầng đang đứng, 1 đến 13. Tầng hầm là -1 |
-| | `f13_enter_count` | Số lần đã vào tầng 13 |
+| | `basement_by_hatch` | 1 khi xuống hầm bằng cửa sập kho lạnh, 0 khi đi thang máy |
+| | `f13_enter_count` | Số lần đã vào tầng 13. Vào lại F13-A vì chưa lấy máy ảnh M04 thì không cộng |
 | | `f13_entered_tonight` | 1 nếu ca này đã vào |
 | | `f13_exit_minute` | Phút của ca khi rời tầng 13, tính lúc vừa vào |
 | | `f13_called` | Số của ca gần nhất đã báo "00:13, có tiếng thang máy" |
+| | `f13_refused_night` | Ca gần nhất mà Châu chọn không ấn nút 13, nút tắt tới hết ca đó |
 | Tin tưởng | `trust_hanh`, `trust_bao`, `trust_tuan`, `trust_ngo` | 0 đến 10 |
 | Vật phẩm, di vật | `item_I01` đến `item_I18`, `item_M01` đến `item_M12` | 1 khi có |
 | Manh mối | `clue_C01` đến `clue_C22` | 1 khi có |
 | Sự thật | `truth_T1` đến `truth_T5` | 1 khi đã xác nhận |
 | Nhiệm vụ | `q<ca>_<số>_done`, ví dụ `q2_1_done` | 1 khi xong |
 | | `carry_q<ca>_<số>`, ví dụ `carry_q1_2` | Ca gần nhất mà việc chưa xong này được dồn sang |
+| | `log_shown_night` | Ca gần nhất mà Sổ ca đã tự mở lúc đầu ca |
+| | `log_seen_q<ca>_<số>`, `log_seen_note_<thứ tự>` | Trạng thái của dòng đó lúc mở Sổ ca lần gần nhất: 0 chưa xem, 1 đã xem, 2 đã xem lúc xong, 3 đã xem lúc bị khóa |
+| | `reported_<ca>`, ví dụ `reported_2` | 1 khi đã xong việc và bấm chuông báo Hạnh, từ ca 2 phải có mới ký sổ được |
 | | `late_<ca>` | 1 nếu ca đó hết giờ mà còn việc có dấu sao |
+| | `q2_1_tray`, `q2_3_file` | 1 khi đã cầm khay cháo, tập hồ sơ |
+| | `q2_2_help` | 1 khi Tuấn đã nhờ kiểm hàng, 2 khi kiểm xong |
 | Câu đố | `p01_done` đến `p13_done` | 1 khi xong |
+| | `p04_layout` | Bố cục thùng của P04, 1 đến 3, 0 là chưa mở câu đố |
 | Lựa chọn | `ch01` đến `ch08` | Số thứ tự lựa chọn, 0 là chưa chọn |
 | Cờ | `asked_hanh_early`, `bribed`, `give_evidence`, `ngo_helped`, `sanity_zero_d` | 1 khi đúng |
 | | `thrown_out_<ca>` | 1 khi bị đẩy khỏi tầng 13 ở ca đó |
 | | `flashlight_upgraded` | 1 khi ông Bảo đã đưa đèn pin tốt hơn |
 | | `ev01_done` | 1 khi thang máy đã tự chạy ở sảnh trong ca 1 |
+| | `ev03_night` | Ca gần nhất đã nghe trọn tiếng nhạc hộp văng vẳng |
+| | `tut_<id>`, ví dụ `tut_observe` | 1 khi người chơi đã làm theo bước hướng dẫn đó |
+| | `ht31_night` | Ca gần nhất đã nói đoạn tỉnh dậy ở sảnh |
+| | `gave_M08_bao`, `gave_C06_bao` | 1 khi đã kể với ông Bảo về chiếc còi, cuốn nhật ký |
 | | `altar_score` | Số di vật đặt đúng ở P13 |
 | Hotspot | `hs_<id>`, ví dụ `hs_L02_drawer` | 0 chưa thấy, 1 đã thấy, 2 đã dùng |
-| Cửa | `open_<phòng>`, ví dụ `open_L08` | 1 khi đã kéo chìa vào mở khóa |
+| Cửa | `open_<phòng>`, ví dụ `open_L08` | 1 khi đã kéo chìa vào mở khóa. `open_L06_hatch`: Cửa sập trong kho lạnh |
 
 Thêm biến mới thì thêm vào bảng này trong cùng PR.

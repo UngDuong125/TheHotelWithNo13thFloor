@@ -20,8 +20,9 @@ public class SaveData
     public float sanity;
 }
 
-// Một bản lưu duy nhất, ghi ở Application.persistentDataPath. Nội dung là JSON mã hóa Base64:
+// Người chơi chỉ có một bản lưu, ghi ở Application.persistentDataPath. Nội dung là JSON mã hóa Base64:
 // chỉ để không đọc hay sửa được bằng mắt, không phải bảo mật.
+// SaveTo và LoadFrom dành cho các ô lưu thử của Bảng gỡ lỗi.
 public static class SaveSystem
 {
     const int Version = 1;
@@ -31,13 +32,15 @@ public static class SaveSystem
 
     public static string FilePath => Path.Combine(Application.persistentDataPath, "save.dat");
 
-    public static bool HasSave => TryRead(out _);
+    public static bool HasSave => TryRead(FilePath, out _);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay() => loadedSanity = 0;
 
     // scene là phòng sẽ mở khi tải lại. Để trống là phòng đang đứng.
-    public static bool Save(string scene = null)
+    public static bool Save(string scene = null) => SaveTo(FilePath, scene);
+
+    public static bool SaveTo(string path, string scene)
     {
         var data = new SaveData
         {
@@ -53,15 +56,15 @@ public static class SaveSystem
         data.items.AddRange(Inventory.Items);
 
         string text = Convert.ToBase64String(Encoding.UTF8.GetBytes(JsonUtility.ToJson(data)));
-        string temp = FilePath + ".tmp";
+        string temp = path + ".tmp";
         try
         {
             // Ghi xong file tạm mới thay file chính, để tắt máy giữa chừng không làm hỏng bản lưu cũ.
             File.WriteAllText(temp, text);
-            if (File.Exists(FilePath))
-                File.Replace(temp, FilePath, null);
+            if (File.Exists(path))
+                File.Replace(temp, path, null);
             else
-                File.Move(temp, FilePath);
+                File.Move(temp, path);
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
@@ -74,7 +77,9 @@ public static class SaveSystem
     }
 
     // Tải bản lưu rồi mở phòng đã lưu. Trả về false thì trạng thái đang chơi giữ nguyên.
-    public static bool Load()
+    public static bool Load() => LoadFrom(FilePath);
+
+    public static bool LoadFrom(string path)
     {
         SceneFader fader = SceneFader.instance;
         if (fader == null || fader.IsLeaving)
@@ -82,7 +87,7 @@ public static class SaveSystem
             Debug.LogWarning("Chưa tải được: Scene không có SceneFader hoặc đang chuyển phòng.");
             return false;
         }
-        if (!TryRead(out SaveData data))
+        if (!TryRead(path, out SaveData data))
             return false;
 
         DialogueVariables.LoadAll(data.names, data.values);
@@ -118,14 +123,14 @@ public static class SaveSystem
         return value;
     }
 
-    static bool TryRead(out SaveData data)
+    static bool TryRead(string path, out SaveData data)
     {
         data = null;
-        if (!File.Exists(FilePath))
+        if (!File.Exists(path))
             return false;
         try
         {
-            string json = Encoding.UTF8.GetString(Convert.FromBase64String(File.ReadAllText(FilePath)));
+            string json = Encoding.UTF8.GetString(Convert.FromBase64String(File.ReadAllText(path)));
             data = JsonUtility.FromJson<SaveData>(json);
         }
         // FormatException là Base64 sai, ArgumentException là JSON sai.

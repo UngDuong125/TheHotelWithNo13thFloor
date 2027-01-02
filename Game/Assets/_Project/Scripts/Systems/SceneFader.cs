@@ -15,6 +15,7 @@ public class SceneFader : MonoBehaviour
     bool leaving;
 
     public bool IsLeaving => leaving;
+    public bool IsCovering => cover.raycastTarget;
 
     // The prefab keeps the cover clear so the Game and Scene views are not black while editing;
     // Awake runs before the first frame is drawn, so the scene still opens on black.
