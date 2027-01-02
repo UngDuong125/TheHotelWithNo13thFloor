@@ -852,7 +852,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1096, y: -255}
+  m_AnchoredPosition: {x: 1096, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2402225189932824696
@@ -1593,7 +1593,9 @@ MonoBehaviour:
   - item_I16
   - clue_C14
   - clue_C15
-  pictureToShow: clue_C14
+  picturesToShow:
+  - clue_C14
+  - clue_C15
   openedLine: "Trong k\xE9t c\xF3 m\u1ED9t chi\u1EBFc \u0111\u1ED3ng h\u1ED3 b\u1ECF
     t\xFAi, m\u1ED9t ch\xECa kh\xF3a nh\u1ECF v\xE0 hai t\u1EADp gi\u1EA5y."
   openDelay: 0.8
@@ -1758,7 +1760,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 756, y: -255}
+  m_AnchoredPosition: {x: 756, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7088756418787990436
@@ -1892,7 +1894,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 960, y: -255}
+  m_AnchoredPosition: {x: 960, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4854123355944129074
@@ -2521,7 +2523,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 824, y: -255}
+  m_AnchoredPosition: {x: 824, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7631951180453021872
@@ -2776,7 +2778,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 892, y: -255}
+  m_AnchoredPosition: {x: 892, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8439998384489616126
@@ -3164,7 +3166,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1028, y: -255}
+  m_AnchoredPosition: {x: 1028, y: -284}
   m_SizeDelta: {x: 68, y: 72}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &9109087277620271484

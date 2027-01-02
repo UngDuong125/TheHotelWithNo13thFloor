@@ -34,8 +34,8 @@ public class SafePuzzle : MonoBehaviour
 
     [Header("Khi mở được")]
     [SerializeField] List<string> rewards = new List<string> { "item_M02", "item_I16", "clue_C14", "clue_C15" };
-    [Tooltip("Giấy tờ mở ra đọc ngay.")]
-    [SerializeField] string pictureToShow = "clue_C14";
+    [Tooltip("Giấy tờ mở ra đọc ngay, đóng tờ này thì tới tờ sau.")]
+    [SerializeField] List<string> picturesToShow = new List<string> { "clue_C14", "clue_C15" };
     [TextArea] [SerializeField] string openedLine;
     [SerializeField] float openDelay = 0.8f;
 
@@ -163,8 +163,24 @@ public class SafePuzzle : MonoBehaviour
         foreach (string reward in rewards)
             DialogueVariables.Set(reward, 1);
         NoticeUI.Show(openedLine);
+        ShowPictures();
+    }
+
+    // Hotspot két đã mở cũng gọi, để đọc lại.
+    public void ShowPictures()
+    {
         if (ClueBoardUI.instance != null)
-            ClueBoardUI.instance.ShowPictureOf(pictureToShow);
+            StartCoroutine(ShowOneByOne());
+    }
+
+    IEnumerator ShowOneByOne()
+    {
+        foreach (string picture in picturesToShow)
+        {
+            ClueBoardUI.instance.ShowPictureOf(picture);
+            while (ClueImageUI.IsShowing)
+                yield return null;
+        }
     }
 
     void OnGameEvent(string gameEvent)
