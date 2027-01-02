@@ -806,15 +806,15 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Cửa thang mở ở tầng hai. Châu lùi vào trong, nhường chỗ cho Tuấn đang bưng hai cốc nước."
+       "text": "Cửa thang sắp khép thì Tuấn bước tới, tay bưng hai cốc nước. Châu lùi vào trong, nhường chỗ."
       },
       {
        "speaker": "Châu",
-       "text": "Em lên mấy để chị bấm luôn?"
+       "text": "Em lên tầng mấy để chị bấm luôn?"
       },
       {
        "speaker": "Tuấn",
-       "text": "Em lên ba. Cảm ơn chị."
+       "text": "Em lên tầng ba ạ. Cảm ơn chị."
       },
       {
        "speaker": "",
@@ -822,7 +822,7 @@
       },
       {
        "speaker": "Tuấn",
-       "text": "Nó lại sáng rồi. (thì thầm)"
+       "text": "Nó lại sáng rồi. Sao hôm nay sớm thế... (thì thầm)"
       },
       {
        "speaker": "",
@@ -893,11 +893,15 @@
       },
       {
        "speaker": "Châu",
-       "text": "Chị còn lên tận tầng năm."
+       "text": "Chị còn lên tận tầng năm, chị đi thang máy."
       },
       {
        "speaker": "Tuấn",
        "text": "Em biết."
+      },
+      {
+       "speaker": "",
+       "text": "Cửa cầu thang bộ khép lại sau lưng Tuấn. Châu đứng lại một mình trong thang máy."
       }
      ],
      "effects": [

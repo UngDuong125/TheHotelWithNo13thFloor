@@ -61,10 +61,14 @@ public class ClueBoardUI : MonoBehaviour
     void OnDestroy()
     {
         DialogueVariables.Changed -= OnVariableChanged;
+        UIWindow.Closed(this);
     }
 
     void Update()
     {
+        // Hộp thoại nằm đè lên nút, nên đang nói thì ẩn nút.
+        openButton.gameObject.SetActive(DialogueRunner.instance == null || !DialogueRunner.instance.isRunning);
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
@@ -86,6 +90,7 @@ public class ClueBoardUI : MonoBehaviour
     {
         if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
+        UIWindow.Opened(this, Close);
         window.SetActive(true);
         if (newBadge != null)
             newBadge.SetActive(false);
@@ -96,6 +101,7 @@ public class ClueBoardUI : MonoBehaviour
     public void Close()
     {
         window.SetActive(false);
+        UIWindow.Closed(this);
     }
 
     void OnVariableChanged(string variable, int from, int to)
@@ -147,6 +153,8 @@ public class ClueBoardUI : MonoBehaviour
         }
         if (found.Count == 0)
             detailText.text = "Chưa có manh mối nào.";
+        else if (selectedClues.Count == 0)
+            detailText.text = "Chọn một manh mối để xem chi tiết.";
 
         for (int i = 0; i < truthTexts.Count && i < data.truths.Count; i++)
         {
@@ -163,7 +171,7 @@ public class ClueBoardUI : MonoBehaviour
         if (!selectedClues.Remove(clue.id))
             selectedClues.Add(clue.id);
         Paint(clue.id);
-        detailText.text = clue.title + "\n<size=80%>Tìm thấy ở: " + clue.source + "</size>";
+        detailText.text = clue.title + "\n<size=35%> \n</size><size=80%>Tìm thấy ở: " + clue.source + "</size>";
         linkResultText.text = "";
     }
 

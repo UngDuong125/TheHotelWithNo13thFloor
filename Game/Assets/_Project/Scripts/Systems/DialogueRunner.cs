@@ -9,6 +9,7 @@ public class DialogueRunner : MonoBehaviour
     public static DialogueRunner instance { get; private set; }
 
     public bool isRunning => scene != null;
+    public DialogueScene current => scene;
 
     // Frame numbers of the last start and end. The key that opens or closes a dialogue must not
     // also advance it or open it again in the same frame (scripts run in no fixed order).
@@ -37,8 +38,10 @@ public class DialogueRunner : MonoBehaviour
     {
         if (isRunning || dialogueScene == null || dialogueScene.nodes.Count == 0)
             return;
+        UIWindow.CloseCurrent();
         scene = dialogueScene;
-        partner = partnerName;
+        // Người không nói câu nào trong đoạn này thì không hiện ảnh và thanh Thiện cảm.
+        partner = HasLineBy(dialogueScene, partnerName) ? partnerName : null;
         startedFrame = Time.frameCount;
         Started?.Invoke();
         EnterNode(scene.nodes[0]);
@@ -87,6 +90,15 @@ public class DialogueRunner : MonoBehaviour
         shownChoices = null;
         GoTo(next);
         Advance();
+    }
+
+    static bool HasLineBy(DialogueScene dialogueScene, string speaker)
+    {
+        foreach (DialogueNode each in dialogueScene.nodes)
+            foreach (DialogueLine line in each.lines)
+                if (line.speaker == speaker)
+                    return true;
+        return false;
     }
 
     static List<DialogueChoice> VisibleChoices(DialogueNode current)

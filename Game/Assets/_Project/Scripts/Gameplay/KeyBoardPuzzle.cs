@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +10,8 @@ using UnityEngine.UI;
 //   HT03_vN_sai "Thử lại P01"    -> after Hanh's glance, open the board again
 //   HT03_vN_dung "Hoàn thành P01" -> done; the dialogue itself gives I04 and I08
 // The board can also be opened from its hotspot while P01 has started and is not done (Open()).
-// Variables written: p01_started, p01_done, p01_fails, p01_hints (0-3), p01_hint3_used; a wrong key costs shift minutes.
+// Hints, the skip button, p01_done, p01_fails and the solve minutes belong to the PuzzleFrame on the panel.
+// Variables written here: p01_started, p01_variant; a wrong key costs shift minutes.
 public class KeyBoardPuzzle : MonoBehaviour
 {
     [Serializable]
@@ -22,21 +22,13 @@ public class KeyBoardPuzzle : MonoBehaviour
     }
 
     [SerializeField] GameObject panel;
+    [SerializeField] PuzzleFrame frame;
     [SerializeField] List<KeyButton> keys = new List<KeyButton>();
     [SerializeField] string solution = "502";
     [Tooltip("HT03_v1_dung, HT03_v1_sai, HT03_v2_dung, HT03_v2_sai...")]
     [SerializeField] List<DialogueScene> outcomes = new List<DialogueScene>();
-    [SerializeField] Button hintButton;
-    [SerializeField] TMP_Text hintLabel;
-    [SerializeField] TMP_Text hintText;
     [SerializeField] Button leaveButton;
     [SerializeField] int wrongPenaltyMinutes = 2;
-    [SerializeField] List<string> hints = new List<string>
-    {
-        "Đọc kỹ ghi chú của khách.",
-        "Hình đầu chìa quan trọng.",
-        "Móc thứ 5 từ trái.",
-    };
 
     public const string Started = "p01_started";
     public const string Done = "p01_done";
@@ -57,7 +49,6 @@ public class KeyBoardPuzzle : MonoBehaviour
             string number = key.number;
             key.button.onClick.AddListener(() => Pick(number));
         }
-        hintButton.onClick.AddListener(ShowNextHint);
         leaveButton.onClick.AddListener(Close);
         panel.SetActive(false);
     }
@@ -93,7 +84,7 @@ public class KeyBoardPuzzle : MonoBehaviour
         }
         else if (gameEvent.StartsWith("Hoàn thành P01"))
         {
-            DialogueVariables.Set(Done, 1);
+            frame.MarkSolved();
         }
     }
 
@@ -111,8 +102,6 @@ public class KeyBoardPuzzle : MonoBehaviour
             return;
         if (runner != null && runner.isRunning)
             return;
-        hintText.text = "";
-        RefreshHintLabel();
         panel.SetActive(true);
     }
 
@@ -134,21 +123,30 @@ public class KeyBoardPuzzle : MonoBehaviour
         bool right = number == solution;
         if (!right)
         {
-            DialogueVariables.Apply(new DialogueEffect { variable = "p01_fails", op = "add", value = 1 });
+            frame.RegisterFail();
             ShiftTime.Advance(wrongPenaltyMinutes, "chọn sai chìa ở P01");
         }
 
+        PlayOutcome(right);
+    }
+
+    // On Skipped của PuzzleFrame gọi: bỏ qua cũng nghe đoạn đưa đúng chìa, vì đoạn đó trao I04, I08 và xong Q1-3.
+    public void GiveReward() => PlayOutcome(true);
+
+    void PlayOutcome(bool right)
+    {
         Close();
         int variant = Mathf.Max(1, DialogueVariables.Get(VariantVariable));
         DialogueScene outcome = FindOutcome(variant, right ? "dung" : "sai");
         if (outcome == null)
         {
-            Debug.LogWarning("P01 has no dialogue HT03_v" + variant + "_" + (right ? "dung" : "sai"));
+            Debug.LogWarning("P01 has no dialogue HT03_v" + variant + "_" + (right ? "dung" : "sai"), this);
             if (right)
-                DialogueVariables.Set(Done, 1);
+                frame.MarkSolved();
             return;
         }
-        runner.StartDialogue(outcome, "Hạnh");
+        // Không báo trước người đối thoại: đoạn này khách nói trước, tới lượt Hạnh nói thì ảnh Hạnh mới hiện.
+        runner.StartDialogue(outcome);
     }
 
     DialogueScene FindOutcome(int variant, string result)
@@ -158,24 +156,5 @@ public class KeyBoardPuzzle : MonoBehaviour
             if (scene != null && string.Equals(scene.sceneId, id, StringComparison.OrdinalIgnoreCase))
                 return scene;
         return null;
-    }
-
-    // Three levels: where to look, what kind of clue, how to do it. Level 3 is flagged for the statistics.
-    void ShowNextHint()
-    {
-        int shown = DialogueVariables.Get("p01_hints");
-        if (shown < hints.Count)
-            DialogueVariables.Set("p01_hints", ++shown);
-
-        if (shown >= hints.Count)
-            DialogueVariables.Set("p01_hint3_used", 1);
-        hintText.text = "Gợi ý " + shown + ": " + hints[shown - 1];
-        RefreshHintLabel();
-    }
-
-    void RefreshHintLabel()
-    {
-        int shown = Mathf.Min(DialogueVariables.Get("p01_hints"), hints.Count);
-        hintLabel.text = shown >= hints.Count ? "Gợi ý (hết)" : "Gợi ý (" + shown + "/" + hints.Count + ")";
     }
 }

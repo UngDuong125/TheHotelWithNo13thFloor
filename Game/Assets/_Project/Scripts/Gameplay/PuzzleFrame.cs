@@ -8,7 +8,7 @@ using UnityEngine.UI;
 // Phần chung của mọi câu đố: gợi ý 3 cấp và nút "Bỏ qua tạm". Đặt trên gốc bảng câu đố.
 // Script riêng của câu đố chỉ cần gọi RegisterFail() khi người chơi làm sai và MarkSolved() khi đúng,
 // rồi nối On Skipped tới hàm trao phần thưởng, để bỏ qua cũng nhận đủ đồ như khi giải được.
-// Gợi ý: G1 nhắc nơi cần xem, G2 nhắc loại manh mối, G3 chỉ cách làm. Dùng G3 không phạt nhưng được ghi lại.
+// Gợi ý: G1 nhắc nơi cần xem, G2 nhắc loại manh mối, G3 chỉ cách làm. Dùng G3 tốn 10 phút và được ghi lại.
 // Không câu đố nào chặn hẳn: sai liên tiếp đủ số lần thì hiện nút Bỏ qua tạm, trừ P09-P11 và P13.
 // Biến (với puzzleId P04): p04_done, p04_fails, p04_hints, p04_hint3_used, p04_skipped.
 public class PuzzleFrame : MonoBehaviour
@@ -132,7 +132,10 @@ public class PuzzleFrame : MonoBehaviour
         shown++;
         DialogueVariables.Set(Var("hints"), shown);
         if (shown == hints.Count)
+        {
             DialogueVariables.Set(Var("hint3_used"), 1);
+            ShiftTime.Advance(ShiftTime.LastHint, "gợi ý cấp 3 của " + puzzleId);
+        }
         hintText.text = "Gợi ý " + shown + ": " + hints[shown - 1];
         if (shown < hints.Count)
             cooldownLeft = hintCooldown;
@@ -154,6 +157,10 @@ public class PuzzleFrame : MonoBehaviour
         else if (cooldownLeft > 0)
             hintButtonLabel.text = "Gợi ý (" + Mathf.CeilToInt(cooldownLeft) + " giây)";
         else
-            hintButtonLabel.text = "Gợi ý " + (hintsShown + 1) + "/" + hints.Count;
+        {
+            int next = hintsShown + 1;
+            string cost = next == hints.Count ? " (tốn " + ShiftTime.LastHint + " phút)" : "";
+            hintButtonLabel.text = "Gợi ý " + next + "/" + hints.Count + cost;
+        }
     }
 }

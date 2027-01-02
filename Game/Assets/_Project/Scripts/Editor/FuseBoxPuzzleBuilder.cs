@@ -42,6 +42,9 @@ public static class FuseBoxPuzzleBuilder
         var boardRect = (RectTransform)board.transform;
         boardRect.anchorMin = boardRect.anchorMax = boardRect.pivot = new Vector2(0.5f, 0.5f);
         boardRect.sizeDelta = new Vector2(1920, 1080);
+        // Chừa mép trên cho đồng hồ và nút Tạm dừng của HUD.
+        boardRect.localScale = Vector3.one * 0.7f;
+        boardRect.anchoredPosition = new Vector2(0, -50);
         board.GetComponent<Image>().sprite = Load(ArtFolder + "puzzle_P02_background.png");
 
         // Sockets first, so a wire dropped on one is drawn over it.
@@ -51,26 +54,40 @@ public static class FuseBoxPuzzleBuilder
             sockets[i] = NewLayer("Socket_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_socket_" + (i + 1) + ".png", SocketPositions[i], SocketSize);
             sockets[i].GetComponent<Image>().raycastTarget = false;
         }
-        var wires = new RectTransform[3];
+        // The wire art has left and right sprite borders, so a sliced image stretches only the middle.
+        // The pivot is the middle of the left edge: the wire turns around its fixed end.
+        var wires = new FuseWire[3];
         for (int i = 0; i < 3; i++)
-            wires[i] = NewLayer("Wire_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_wire_" + (i + 1) + ".png", WirePositions[i], WireSize);
+        {
+            RectTransform wire = NewLayer("Wire_" + (i + 1), board.transform, ArtFolder + "puzzle_P02_wire_" + (i + 1) + ".png", WirePositions[i], WireSize);
+            wire.pivot = new Vector2(0, 0.5f);
+            wire.anchoredPosition += Vector2.down * WireSize.y / 2;
+            wire.GetComponent<Image>().type = Image.Type.Sliced;
+            wires[i] = wire.gameObject.AddComponent<FuseWire>();
+        }
 
         TMP_Text message = NewText("Message", board.transform, 34, TextAlignmentOptions.Center);
         message.color = new Color32(232, 196, 122, 255);
         PlaceTopLeft(message.rectTransform, new Vector2(160, 830), new Vector2(1600, 60));
 
-        Button hintButton = NewButton("HintButton", board.transform, "Gợi ý (0/3)", new Vector2(560, 895), new Vector2(380, 70), out TMP_Text hintLabel);
-        Button leaveButton = NewButton("LeaveButton", board.transform, "Rời đi", new Vector2(980, 895), new Vector2(380, 70), out _);
+        TMP_Text hintText = NewText("HintText", board.transform, 34, TextAlignmentOptions.Center);
+        hintText.color = new Color32(232, 196, 122, 255);
+        PlaceTopLeft(hintText.rectTransform, new Vector2(160, 305), new Vector2(1600, 60));
+
+        // Ba nút dồn về bên trái: góc dưới phải là chỗ của Sổ Ca, Manh mối, Túi đồ, HUD nằm trên bảng nên sẽ che nút.
+        Button hintButton = NewButton("HintButton", board.transform, "Gợi ý 1/3", new Vector2(140, 895), new Vector2(380, 70), out TMP_Text hintLabel);
+        Button leaveButton = NewButton("LeaveButton", board.transform, "Rời đi", new Vector2(560, 895), new Vector2(380, 70), out _);
+        Button skipButton = NewButton("SkipButton", board.transform, "Bỏ qua tạm", new Vector2(980, 895), new Vector2(380, 70), out _);
 
         var puzzle = canvasObject.AddComponent<FuseBoxPuzzle>();
+        PuzzleFrame frame = PuzzleFrameBuilder.Add(panel, "P02", hintButton, hintLabel, hintText, skipButton, puzzle.GiveReward);
         var so = new SerializedObject(puzzle);
         so.FindProperty("panel").objectReferenceValue = panel;
-        so.FindProperty("hintButton").objectReferenceValue = hintButton;
-        so.FindProperty("hintLabel").objectReferenceValue = hintLabel;
+        so.FindProperty("frame").objectReferenceValue = frame;
         so.FindProperty("messageText").objectReferenceValue = message;
         so.FindProperty("leaveButton").objectReferenceValue = leaveButton;
-        SetRects(so.FindProperty("wires"), wires);
-        SetRects(so.FindProperty("sockets"), sockets);
+        SetList(so.FindProperty("wires"), wires);
+        SetList(so.FindProperty("sockets"), sockets);
         SerializedProperty outcomeList = so.FindProperty("outcomes");
         outcomeList.arraySize = OutcomeScenes.Length;
         for (int i = 0; i < OutcomeScenes.Length; i++)
@@ -89,11 +106,11 @@ public static class FuseBoxPuzzleBuilder
         return prefab;
     }
 
-    static void SetRects(SerializedProperty list, RectTransform[] rects)
+    static void SetList(SerializedProperty list, Component[] items)
     {
-        list.arraySize = rects.Length;
-        for (int i = 0; i < rects.Length; i++)
-            list.GetArrayElementAtIndex(i).objectReferenceValue = rects[i];
+        list.arraySize = items.Length;
+        for (int i = 0; i < items.Length; i++)
+            list.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
     }
 
     static RectTransform NewLayer(string name, Transform parent, string spritePath, Vector2 topLeft, Vector2 size)

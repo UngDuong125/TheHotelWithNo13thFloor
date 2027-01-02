@@ -11,6 +11,10 @@ public class ShiftClock : MonoBehaviour
 
     void Update()
     {
+        // Hội thoại cộng phút ngay khi vào đoạn, nên chờ nói xong mới đổi số.
+        bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
+        if (talking && shownMinutes >= 0)
+            return;
         int minutes = ShiftTime.Minutes;
         if (minutes == shownMinutes)
             return;

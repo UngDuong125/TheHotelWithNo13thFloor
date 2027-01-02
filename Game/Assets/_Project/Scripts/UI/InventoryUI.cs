@@ -46,6 +46,7 @@ public class InventoryUI : MonoBehaviour
     InventorySlot selected;
 
     public bool isOpen => window.activeSelf;
+    public ItemData SelectedItem => selected != null ? selected.item : null;
 
     void Awake()
     {
@@ -74,10 +75,14 @@ public class InventoryUI : MonoBehaviour
         Inventory.Added -= OnAdded;
         Inventory.Removed -= OnRemoved;
         Inventory.WasReset -= Refresh;
+        UIWindow.Closed(this);
     }
 
     void Update()
     {
+        // Hộp thoại nằm đè lên nút, nên đang nói thì ẩn nút.
+        bagButton.gameObject.SetActive(DialogueRunner.instance == null || !DialogueRunner.instance.isRunning);
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null)
             return;
@@ -107,6 +112,7 @@ public class InventoryUI : MonoBehaviour
         // Not in the middle of a conversation: the dialogue owns the screen then.
         if (PauseMenu.IsOpen || (DialogueRunner.instance != null && DialogueRunner.instance.isRunning))
             return;
+        UIWindow.Opened(this, Close);
         window.SetActive(true);
         newBadge.SetActive(false);
         Refresh();
@@ -116,7 +122,11 @@ public class InventoryUI : MonoBehaviour
 
     public void Close()
     {
+        // Mở sổ ca hay bảng manh mối lúc đang kéo thì túi bị đóng giữa chừng, ô đang kéo không còn nhận được lúc thả.
+        if (itemDrag.IsDragging)
+            itemDrag.Cancel();
         window.SetActive(false);
+        UIWindow.Closed(this);
     }
 
     // Lays the owned items out in pickup order: bag items in the grid, keepsakes in their box.

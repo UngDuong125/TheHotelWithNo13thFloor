@@ -46,6 +46,9 @@ public static class KeyBoardPuzzleBuilder
         var boardRect = (RectTransform)board.transform;
         boardRect.anchorMin = boardRect.anchorMax = boardRect.pivot = new Vector2(0.5f, 0.5f);
         boardRect.sizeDelta = new Vector2(1920, 1080);
+        // Chừa mép trên cho đồng hồ và nút Tạm dừng của HUD.
+        boardRect.localScale = Vector3.one * 0.7f;
+        boardRect.anchoredPosition = new Vector2(0, -50);
         var boardImage = board.GetComponent<Image>();
         boardImage.sprite = Load(ArtFolder + "puzzle_P01_background.png");
 
@@ -79,15 +82,16 @@ public static class KeyBoardPuzzleBuilder
         hintText.color = new Color32(232, 196, 122, 255);
         PlaceTopLeft(hintText.rectTransform, new Vector2(160, 815), new Vector2(1600, 60));
 
-        Button hintButton = NewButton("HintButton", board.transform, "Gợi ý (0/3)", new Vector2(560, 885), new Vector2(380, 70), out TMP_Text hintLabel);
-        Button leaveButton = NewButton("LeaveButton", board.transform, "Rời đi", new Vector2(980, 885), new Vector2(380, 70), out _);
+        // Ba nút dồn về bên trái: góc dưới phải là chỗ của Sổ Ca, Manh mối, Túi đồ, HUD nằm trên bảng nên sẽ che nút.
+        Button hintButton = NewButton("HintButton", board.transform, "Gợi ý 1/3", new Vector2(140, 885), new Vector2(380, 70), out TMP_Text hintLabel);
+        Button leaveButton = NewButton("LeaveButton", board.transform, "Rời đi", new Vector2(560, 885), new Vector2(380, 70), out _);
+        Button skipButton = NewButton("SkipButton", board.transform, "Bỏ qua tạm", new Vector2(980, 885), new Vector2(380, 70), out _);
 
         var puzzle = canvasObject.AddComponent<KeyBoardPuzzle>();
+        PuzzleFrame frame = PuzzleFrameBuilder.Add(panel, "P01", hintButton, hintLabel, hintText, skipButton, puzzle.GiveReward);
         var so = new SerializedObject(puzzle);
         so.FindProperty("panel").objectReferenceValue = panel;
-        so.FindProperty("hintButton").objectReferenceValue = hintButton;
-        so.FindProperty("hintLabel").objectReferenceValue = hintLabel;
-        so.FindProperty("hintText").objectReferenceValue = hintText;
+        so.FindProperty("frame").objectReferenceValue = frame;
         so.FindProperty("leaveButton").objectReferenceValue = leaveButton;
         SerializedProperty keyList = so.FindProperty("keys");
         keyList.arraySize = keys.Count;

@@ -19,18 +19,19 @@ MonoBehaviour:
     events: []
     lines:
     - speaker: 
-      text: "C\u1EEDa thang m\u1EDF \u1EDF t\u1EA7ng hai. Ch\xE2u l\xF9i v\xE0o trong,
-        nh\u01B0\u1EDDng ch\u1ED7 cho Tu\u1EA5n \u0111ang b\u01B0ng hai c\u1ED1c
-        n\u01B0\u1EDBc."
+      text: "C\u1EEDa thang s\u1EAFp kh\xE9p th\xEC Tu\u1EA5n b\u01B0\u1EDBc t\u1EDBi,
+        tay b\u01B0ng hai c\u1ED1c n\u01B0\u1EDBc. Ch\xE2u l\xF9i v\xE0o trong, nh\u01B0\u1EDDng
+        ch\u1ED7."
     - speaker: "Ch\xE2u"
-      text: "Em l\xEAn m\u1EA5y \u0111\u1EC3 ch\u1ECB b\u1EA5m lu\xF4n?"
+      text: "Em l\xEAn t\u1EA7ng m\u1EA5y \u0111\u1EC3 ch\u1ECB b\u1EA5m lu\xF4n?"
     - speaker: "Tu\u1EA5n"
-      text: "Em l\xEAn ba. C\u1EA3m \u01A1n ch\u1ECB."
+      text: "Em l\xEAn t\u1EA7ng ba \u1EA1. C\u1EA3m \u01A1n ch\u1ECB."
     - speaker: 
       text: "M\u1ED9t ti\u1EBFng r\xE8 ng\u1EAFn. Ph\xEDa tr\xEAn n\xFAt 12, s\u1ED1
         13 l\xF3e \u0111\u1ECF."
     - speaker: "Tu\u1EA5n"
-      text: "N\xF3 l\u1EA1i s\xE1ng r\u1ED3i. (th\xEC th\u1EA7m)"
+      text: "N\xF3 l\u1EA1i s\xE1ng r\u1ED3i. Sao h\xF4m nay s\u1EDBm th\u1EBF...
+        (th\xEC th\u1EA7m)"
     - speaker: 
       text: "Hai mi\u1EC7ng c\u1ED1c ch\u1EA1m nhau l\xE1ch c\xE1ch. Tu\u1EA5n l\xF9i
         ra ngo\xE0i."
@@ -77,9 +78,13 @@ MonoBehaviour:
     - speaker: "Tu\u1EA5n"
       text: "Ch\u1ECB \u0111i b\u1ED9 v\u1EDBi em kh\xF4ng?"
     - speaker: "Ch\xE2u"
-      text: "Ch\u1ECB c\xF2n l\xEAn t\u1EADn t\u1EA7ng n\u0103m."
+      text: "Ch\u1ECB c\xF2n l\xEAn t\u1EADn t\u1EA7ng n\u0103m, ch\u1ECB \u0111i
+        thang m\xE1y."
     - speaker: "Tu\u1EA5n"
       text: "Em bi\u1EBFt."
+    - speaker: 
+      text: "C\u1EEDa c\u1EA7u thang b\u1ED9 kh\xE9p l\u1EA1i sau l\u01B0ng Tu\u1EA5n.
+        Ch\xE2u \u0111\u1EE9ng l\u1EA1i m\u1ED9t m\xECnh trong thang m\xE1y."
     choices: []
     branches: []
     next: 
