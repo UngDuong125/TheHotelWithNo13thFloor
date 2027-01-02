@@ -7780,8 +7780,7 @@ MonoBehaviour:
       value: 1
     doneWindow: 0
   - id: rest
-    text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y
-      \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t."
+    text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n \u1EDF qu\u1EA7y \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t,\nho\u1EB7c k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u0111\u1EC3 tan ca."
     showWhen:
     - variable: night
       op: ==
