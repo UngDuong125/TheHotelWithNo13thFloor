@@ -447,7 +447,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C15 — Báo cáo PCCC giả",
+       "text": "Đưa báo cáo PCCC giả",
        "next": "c15",
        "conditions": [
         {
@@ -458,7 +458,7 @@
        ]
       },
       {
-       "text": "Đưa C16 — Ký ức trước cửa thoát hiểm",
+       "text": "Kể lại ký ức trước cửa thoát hiểm",
        "next": "c16",
        "conditions": [
         {
@@ -1062,7 +1062,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C15 — Báo cáo PCCC giả",
+       "text": "Đưa báo cáo PCCC giả",
        "next": "c15",
        "conditions": [
         {
@@ -1073,7 +1073,7 @@
        ]
       },
       {
-       "text": "Đưa C16 — Ký ức trước cửa thoát hiểm",
+       "text": "Kể lại ký ức trước cửa thoát hiểm",
        "next": "c16",
        "conditions": [
         {
@@ -2661,7 +2661,7 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Châu tháo dây chuyền. Cô đặt I02 vào ô, hai bàn chân vẫn đứng bên ngoài."
+       "text": "Châu tháo dây chuyền. Cô đặt mặt dây vào ô, hai bàn chân vẫn đứng bên ngoài."
       },
       {
        "speaker": "Châu",
@@ -3059,7 +3059,7 @@
      "lines": [
       {
        "speaker": "",
-       "text": "Châu tháo I02. Một tay cô giữ tấm biển, tay kia đặt mặt dây chuyền vào ô."
+       "text": "Châu tháo dây chuyền. Một tay cô giữ tấm biển, tay kia đặt mặt dây chuyền vào ô."
       },
       {
        "speaker": "Châu",

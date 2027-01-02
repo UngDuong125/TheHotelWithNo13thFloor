@@ -81,14 +81,13 @@ MonoBehaviour:
     events: []
     lines: []
     choices:
-    - text: "\u0110\u01B0a C02 \u2014 B\u1EA3n v\u1EBD"
+    - text: "\u0110\u01B0a b\u1EA3n v\u1EBD c\xF3 t\u1EA7ng 13"
       next: hl1_dung0
       conditions:
       - variable: clue_C02
         op: ==
         value: 1
-    - text: "\u0110\u01B0a C21 \u2014 S\u01A1 \u0111\u1ED3 thang m\xE1y n\u0103m
-        2004"
+    - text: "\u0110\u01B0a s\u01A1 \u0111\u1ED3 thang m\xE1y n\u0103m 2004"
       next: hl1_dung1
       conditions:
       - variable: clue_C21
@@ -229,8 +228,7 @@ MonoBehaviour:
     events: []
     lines: []
     choices:
-    - text: "\u0110\u01B0a C03 v\xE0 C05 \u2014 B\xE0i b\xE1o c\xF9ng danh s\xE1ch
-        m\u1EA5t t\xEDch"
+    - text: "\u0110\u01B0a b\xE0i b\xE1o c\xF9ng danh s\xE1ch m\u1EA5t t\xEDch"
       next: hl2_dung0
       conditions:
       - variable: clue_C03
@@ -239,13 +237,13 @@ MonoBehaviour:
       - variable: clue_C05
         op: ==
         value: 1
-    - text: "Ch\u1EC9 \u0111\u01B0a C03 \u2014 B\xE0i b\xE1o"
+    - text: "Ch\u1EC9 \u0111\u01B0a b\xE0i b\xE1o"
       next: hl2_thieu0
       conditions:
       - variable: clue_C03
         op: ==
         value: 1
-    - text: "Ch\u1EC9 \u0111\u01B0a C05 \u2014 Danh s\xE1ch m\u1EA5t t\xEDch"
+    - text: "Ch\u1EC9 \u0111\u01B0a danh s\xE1ch m\u1EA5t t\xEDch"
       next: hl2_thieu1
       conditions:
       - variable: clue_C05

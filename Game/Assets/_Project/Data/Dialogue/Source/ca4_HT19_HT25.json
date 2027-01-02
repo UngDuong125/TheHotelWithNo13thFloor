@@ -2210,7 +2210,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa thư C08 cùng hồ sơ nhân sự C14",
+       "text": "Đưa lá thư cùng hồ sơ nhân sự của Thu Hà",
        "next": "hl3_dung0",
        "conditions": [
         {
@@ -2226,7 +2226,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa thư C08",
+       "text": "Chỉ đưa lá thư",
        "next": "hl3_thieu0",
        "conditions": [
         {
@@ -2237,7 +2237,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa hồ sơ C14",
+       "text": "Chỉ đưa hồ sơ nhân sự",
        "next": "hl3_thieu1",
        "conditions": [
         {
@@ -2433,7 +2433,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Phát đoạn băng C09",
+       "text": "Phát băng ghi âm đoạn 1",
        "next": "hl4_dung0",
        "conditions": [
         {
@@ -2661,7 +2661,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa thư C08 cùng hồ sơ nhân sự C14",
+       "text": "Đưa lá thư cùng hồ sơ nhân sự của Thu Hà",
        "next": "hl3_dung0",
        "conditions": [
         {
@@ -2677,7 +2677,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa thư C08",
+       "text": "Chỉ đưa lá thư",
        "next": "hl3_thieu0",
        "conditions": [
         {
@@ -2688,7 +2688,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa hồ sơ C14",
+       "text": "Chỉ đưa hồ sơ nhân sự",
        "next": "hl3_thieu1",
        "conditions": [
         {
@@ -2892,7 +2892,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Phát đoạn băng C09",
+       "text": "Phát băng ghi âm đoạn 1",
        "next": "hl4_dung0",
        "conditions": [
         {

@@ -118,8 +118,8 @@ MonoBehaviour:
     - check_ending
     lines:
     - speaker: 
-      text: "Ch\xE2u th\xE1o d\xE2y chuy\u1EC1n. C\xF4 \u0111\u1EB7t I02 v\xE0o \xF4,
-        hai b\xE0n ch\xE2n v\u1EABn \u0111\u1EE9ng b\xEAn ngo\xE0i."
+      text: "Ch\xE2u th\xE1o d\xE2y chuy\u1EC1n. C\xF4 \u0111\u1EB7t m\u1EB7t d\xE2y
+        v\xE0o \xF4, hai b\xE0n ch\xE2n v\u1EABn \u0111\u1EE9ng b\xEAn ngo\xE0i."
     - speaker: "Ch\xE2u"
       text: "D\u1EA1."
     - speaker: 

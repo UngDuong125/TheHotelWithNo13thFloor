@@ -2177,7 +2177,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C02 — Bản vẽ",
+       "text": "Đưa bản vẽ có tầng 13",
        "next": "hl1_dung0",
        "conditions": [
         {
@@ -2188,7 +2188,7 @@
        ]
       },
       {
-       "text": "Đưa C21 — Sơ đồ thang máy năm 2004",
+       "text": "Đưa sơ đồ thang máy năm 2004",
        "next": "hl1_dung1",
        "conditions": [
         {
@@ -2416,7 +2416,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C03 và C05 — Bài báo cùng danh sách mất tích",
+       "text": "Đưa bài báo cùng danh sách mất tích",
        "next": "hl2_dung0",
        "conditions": [
         {
@@ -2432,7 +2432,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa C03 — Bài báo",
+       "text": "Chỉ đưa bài báo",
        "next": "hl2_thieu0",
        "conditions": [
         {
@@ -2443,7 +2443,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa C05 — Danh sách mất tích",
+       "text": "Chỉ đưa danh sách mất tích",
        "next": "hl2_thieu1",
        "conditions": [
         {
@@ -2711,7 +2711,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C02 — Bản vẽ",
+       "text": "Đưa bản vẽ có tầng 13",
        "next": "hl1_dung0",
        "conditions": [
         {
@@ -2722,7 +2722,7 @@
        ]
       },
       {
-       "text": "Đưa C21 — Sơ đồ thang máy năm 2004",
+       "text": "Đưa sơ đồ thang máy năm 2004",
        "next": "hl1_dung1",
        "conditions": [
         {
@@ -2942,7 +2942,7 @@
      "events": [],
      "choices": [
       {
-       "text": "Đưa C03 và C05 — Bài báo cùng danh sách mất tích",
+       "text": "Đưa bài báo cùng danh sách mất tích",
        "next": "hl2_dung0",
        "conditions": [
         {
@@ -2958,7 +2958,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa C03 — Bài báo",
+       "text": "Chỉ đưa bài báo",
        "next": "hl2_thieu0",
        "conditions": [
         {
@@ -2969,7 +2969,7 @@
        ]
       },
       {
-       "text": "Chỉ đưa C05 — Danh sách mất tích",
+       "text": "Chỉ đưa danh sách mất tích",
        "next": "hl2_thieu1",
        "conditions": [
         {

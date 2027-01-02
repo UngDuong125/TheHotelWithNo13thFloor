@@ -80,7 +80,8 @@ MonoBehaviour:
     events: []
     lines: []
     choices:
-    - text: "\u0110\u01B0a th\u01B0 C08 c\xF9ng h\u1ED3 s\u01A1 nh\xE2n s\u1EF1 C14"
+    - text: "\u0110\u01B0a l\xE1 th\u01B0 c\xF9ng h\u1ED3 s\u01A1 nh\xE2n s\u1EF1
+        c\u1EE7a Thu H\xE0"
       next: hl3_dung0
       conditions:
       - variable: clue_C08
@@ -89,13 +90,13 @@ MonoBehaviour:
       - variable: clue_C14
         op: ==
         value: 1
-    - text: "Ch\u1EC9 \u0111\u01B0a th\u01B0 C08"
+    - text: "Ch\u1EC9 \u0111\u01B0a l\xE1 th\u01B0"
       next: hl3_thieu0
       conditions:
       - variable: clue_C08
         op: ==
         value: 1
-    - text: "Ch\u1EC9 \u0111\u01B0a h\u1ED3 s\u01A1 C14"
+    - text: "Ch\u1EC9 \u0111\u01B0a h\u1ED3 s\u01A1 nh\xE2n s\u1EF1"
       next: hl3_thieu1
       conditions:
       - variable: clue_C14
@@ -225,7 +226,7 @@ MonoBehaviour:
     events: []
     lines: []
     choices:
-    - text: "Ph\xE1t \u0111o\u1EA1n b\u0103ng C09"
+    - text: "Ph\xE1t b\u0103ng ghi \xE2m \u0111o\u1EA1n 1"
       next: hl4_dung0
       conditions:
       - variable: clue_C09
