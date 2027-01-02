@@ -19,7 +19,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] SettingsPanel settings;
     [SerializeField] ConfirmBox confirm;
 
-    bool bookWasOpen;
+    bool escWasTaken;
 
     public static bool IsOpen => instance != null && instance.window.activeSelf;
 
@@ -40,7 +40,7 @@ public class PauseMenu : MonoBehaviour
             return;
         if (!IsOpen)
         {
-            if (!bookWasOpen)
+            if (!escWasTaken)
                 Open();
         }
         else if (confirm.isOpen)
@@ -50,8 +50,9 @@ public class PauseMenu : MonoBehaviour
     }
 
     // Túi đồ, sổ ca, bảng manh mối cũng đóng bằng Esc và có thể chạy trước script này trong cùng khung hình.
-    // Nhớ trạng thái của khung hình trước để một lần bấm Esc không vừa đóng bảng vừa mở tạm dừng.
-    void LateUpdate() => bookWasOpen = Floor13Pause.IsBookOpen;
+    // Đang kéo một món đồ thì Esc là bỏ kéo.
+    // Nhớ trạng thái của khung hình trước để một lần bấm Esc không vừa làm việc đó vừa mở tạm dừng.
+    void LateUpdate() => escWasTaken = Floor13Pause.IsBookOpen || (ItemDrag.instance != null && ItemDrag.instance.IsDragging);
 
     void Open()
     {
