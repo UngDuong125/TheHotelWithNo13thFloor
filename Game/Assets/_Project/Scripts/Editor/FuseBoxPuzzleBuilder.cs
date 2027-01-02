@@ -43,8 +43,8 @@ public static class FuseBoxPuzzleBuilder
         boardRect.anchorMin = boardRect.anchorMax = boardRect.pivot = new Vector2(0.5f, 0.5f);
         boardRect.sizeDelta = new Vector2(1920, 1080);
         // Chừa mép trên cho đồng hồ và nút Tạm dừng của HUD.
-        boardRect.localScale = Vector3.one * 0.8f;
-        boardRect.anchoredPosition = new Vector2(0, -54);
+        boardRect.localScale = Vector3.one * 0.7f;
+        boardRect.anchoredPosition = new Vector2(0, -50);
         board.GetComponent<Image>().sprite = Load(ArtFolder + "puzzle_P02_background.png");
 
         // Sockets first, so a wire dropped on one is drawn over it.
