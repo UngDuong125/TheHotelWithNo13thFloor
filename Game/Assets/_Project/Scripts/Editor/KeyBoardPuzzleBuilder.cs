@@ -46,6 +46,9 @@ public static class KeyBoardPuzzleBuilder
         var boardRect = (RectTransform)board.transform;
         boardRect.anchorMin = boardRect.anchorMax = boardRect.pivot = new Vector2(0.5f, 0.5f);
         boardRect.sizeDelta = new Vector2(1920, 1080);
+        // Chừa mép trên cho đồng hồ và nút Tạm dừng của HUD.
+        boardRect.localScale = Vector3.one * 0.8f;
+        boardRect.anchoredPosition = new Vector2(0, -54);
         var boardImage = board.GetComponent<Image>();
         boardImage.sprite = Load(ArtFolder + "puzzle_P01_background.png");
 
