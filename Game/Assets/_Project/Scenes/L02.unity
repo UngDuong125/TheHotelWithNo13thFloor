@@ -3580,6 +3580,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcc6e21ad4b86364ca4fbeff9cf9ad3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1693029884 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3759979039812230921, guid: 3ee35a3dc63c3704793bd9cd2080751c, type: 3}
+  m_PrefabInstance: {fileID: 1693029882}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832f2445b4a5cd74bbaefc37be1b7c1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1820305263
 GameObject:
   m_ObjectHideFlags: 0
@@ -3820,8 +3831,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: line
-      value: "Ch\xE2u ng\u1ED3i xu\u1ED1ng sau qu\u1EA7y, ch\u1EE3p m\u1EAFt m\u1ED9t
-        l\xFAc."
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: label
@@ -3829,7 +3839,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: effects.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: showWhen.Array.size
@@ -3859,6 +3869,26 @@ PrefabInstance:
       propertyPath: showWhen.Array.data[0].variable
       value: shift_minutes
       objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: onUse.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: onUse.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1948095486}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: onUse.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: onUse.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Ask
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: onUse.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestSpot, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3830657734492317918, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: m_Name
       value: Rest
@@ -3866,13 +3896,39 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3830657734492317918, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1948095486}
   m_SourcePrefab: {fileID: 100100000, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
 --- !u!224 &1948095484 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 974729220677009613, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
   m_PrefabInstance: {fileID: 1948095483}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1948095485 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3830657734492317918, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+  m_PrefabInstance: {fileID: 1948095483}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1948095486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948095485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30022cda69712474da4d8bdbe47253f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  confirm: {fileID: 1693029884}
+  question: "B\xE2y gi\u1EDD l\xE0 {0}.\nNgh\u1EC9 th\xEC t\u1EDBi {1} m\u1EDBi d\u1EADy."
+  restLabel: "Ngh\u1EC9"
+  stayLabel: "Ch\u01B0a ngh\u1EC9"
+  restedLine: "Ch\xE2u ng\u1ED3i xu\u1ED1ng sau qu\u1EA7y, ch\u1EE3p m\u1EAFt m\u1ED9t
+    l\xFAc."
 --- !u!1001 &1994772012
 PrefabInstance:
   m_ObjectHideFlags: 0
