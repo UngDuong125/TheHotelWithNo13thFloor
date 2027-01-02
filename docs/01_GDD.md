@@ -74,7 +74,7 @@ Nhận ca (22:00) -> Chọn thứ tự làm việc -> Di chuyển & khám phá
 
 ### 4.4 Giải đố
 - 13 câu đố (P01–P13), phân loại: ghép/nối, mật mã, sắp xếp, nhịp/âm thanh, quan sát, thoát hiểm (xem tài liệu 04).
-- Mỗi câu đố có **hệ thống gợi ý 3 cấp**: (1) nhắc nơi cần xem, (2) nhắc loại manh mối, (3) chỉ cách làm. Dùng gợi ý cấp 3 không phạt nhưng đánh dấu để thống kê.
+- Mỗi câu đố có **hệ thống gợi ý 3 cấp**: (1) nhắc nơi cần xem, (2) nhắc loại manh mối, (3) chỉ cách làm. Dùng gợi ý cấp 3 tốn 10 phút trong ca, chỉ tính lần đầu, và được đánh dấu để thống kê.
 - Câu đố dùng dữ liệu người chơi đã thu thập (mật khẩu, ký hiệu, ảnh), không đòi hỏi kiến thức ngoài.
 - Không có câu đố nào chặn hoàn toàn: sau 3 lần thất bại liên tiếp xuất hiện nút "Bỏ qua tạm" (trừ P13 và P09–P11 ở tầng 13).
 

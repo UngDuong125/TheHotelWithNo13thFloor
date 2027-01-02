@@ -157,6 +157,10 @@ public class PuzzleFrame : MonoBehaviour
         else if (cooldownLeft > 0)
             hintButtonLabel.text = "Gợi ý (" + Mathf.CeilToInt(cooldownLeft) + " giây)";
         else
-            hintButtonLabel.text = "Gợi ý " + (hintsShown + 1) + "/" + hints.Count;
+        {
+            int next = hintsShown + 1;
+            string cost = next == hints.Count ? " (tốn " + ShiftTime.LastHint + " phút)" : "";
+            hintButtonLabel.text = "Gợi ý " + next + "/" + hints.Count + cost;
+        }
     }
 }

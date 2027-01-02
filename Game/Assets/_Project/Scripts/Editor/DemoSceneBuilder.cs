@@ -432,6 +432,10 @@ public static class DemoSceneBuilder
     {
         var panel = new GameObject("ShiftClock", typeof(RectTransform), typeof(Image));
         panel.transform.SetParent(canvas, false);
+        var clockCanvas = panel.AddComponent<Canvas>();
+        clockCanvas.overrideSorting = true;
+        clockCanvas.sortingOrder = 35;
+
         panel.GetComponent<Image>().color = PanelColor;
         panel.GetComponent<Image>().raycastTarget = false;
         var rect = (RectTransform)panel.transform;
