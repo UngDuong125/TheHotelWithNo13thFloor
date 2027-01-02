@@ -3,7 +3,8 @@ using UnityEngine;
 // Luật nút 13: từ ca 2, nút hiện từ 00:13 đến 01:13, hoặc bất kỳ giờ nào nếu Châu giữ đồng hồ bỏ túi M02
 // (kim dừng ở 00:13). Mỗi ca chỉ vào một lần. Ca 1 nút chỉ nhấp nháy mờ trong khung giờ, không lên được.
 // Chọn biến thể theo số lần đã vào chứ không theo ca, nên bỏ qua một ca không mất nội dung. Ca 5 luôn là F13_D.
-// Riêng F13_A: chưa lấy được máy ảnh M04 thì lần sau vào lại F13_A, và lần vào lại không tính vào số lần.
+// Bị đẩy ra giữa chừng thì lần sau vào lại đúng biến thể đó, và lần vào lại không tính vào số lần:
+// F13_A khi chưa lấy được máy ảnh M04, F13_B khi chưa giải xong P10 (băng I10 ở đó cần cho P08).
 // Châu có thể đưa máy ảnh cho bà Ngô, nên "từng lấy được" không thể chỉ nhìn vào túi.
 // Ca 5 bắt buộc lên tầng 13: đồng hồ đứng ở 00:13 (ShiftTime), sổ ca nhòe đi và thang máy chỉ còn nút 13.
 public static class Floor13
@@ -22,6 +23,8 @@ public static class Floor13
     const string FirstKeepsake = "M04";
     const string FirstKeepsakeSpot = "hs_F13A_niche";
     const string CameraChoice = "ch04";
+    const string BallroomSolved = "p10_done";
+    const int BallroomEnterCount = 2;
     const int SpotUsed = 2;
     const int TripMinutes = 60;
 
@@ -56,8 +59,13 @@ public static class Floor13
             && DialogueVariables.Get(EnteredTonight) == 0
             && DialogueVariables.Get(RefusedNight) != DialogueVariables.Get("night"));
 
-    // Đã vào F13_A mà bị đẩy ra khi chưa lấy máy ảnh.
-    static bool MustReturn => !IsLastNight && DialogueVariables.Get(EnterCount) > 0 && !TookFirstKeepsake;
+    static bool MustReturnToCorridor => DialogueVariables.Get(EnterCount) > 0 && !TookFirstKeepsake;
+
+    // Cửa thang máy ở F13_B chỉ mở khi đã giải P10 và cầm đủ đồ, nên chỉ cần nhìn P10.
+    static bool MustReturnToBallroom => DialogueVariables.Get(EnterCount) == BallroomEnterCount
+        && DialogueVariables.Get(BallroomSolved) == 0;
+
+    static bool MustReturn => !IsLastNight && (MustReturnToCorridor || MustReturnToBallroom);
 
     static bool TookFirstKeepsake => Inventory.Has(FirstKeepsake)
         || DialogueVariables.Get(FirstKeepsakeSpot) == SpotUsed
@@ -69,7 +77,7 @@ public static class Floor13
         {
             if (IsLastNight)
                 return LastNightVariant;
-            int index = MustReturn ? 0 : DialogueVariables.Get(EnterCount);
+            int index = MustReturnToCorridor ? 0 : MustReturnToBallroom ? 1 : DialogueVariables.Get(EnterCount);
             return Variants[Mathf.Clamp(index, 0, Variants.Length - 1)];
         }
     }

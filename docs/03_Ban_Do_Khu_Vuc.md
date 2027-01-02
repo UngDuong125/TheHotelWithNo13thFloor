@@ -74,7 +74,7 @@ available = (night >= 2 && 00:13 <= clock <= 01:13) || hasItem(M02)
 if night == 1: flicker only
 if enteredThisNight: disabled
 ```
-Chọn biến thể: nếu `night == 5` thì luôn là **D**; ngược lại `variant = [A, B, C][min(enterCount, 2)]`. Biến thể A–C chưa xem vẫn còn đó nếu người chơi giữ M02 và vào lại ở ca 5 trước khi vào D (đường quay lại, tránh mất manh mối).
+Chọn biến thể: nếu `night == 5` thì luôn là **D**; ngược lại `variant = [A, B, C][min(enterCount, 2)]`. Biến thể A–C chưa xem vẫn còn đó nếu người chơi giữ M02 và vào lại ở ca 5 trước khi vào D (đường quay lại, tránh mất manh mối). Bị đẩy ra khi chưa lấy M04 (F13-A) hoặc chưa giải P10 (F13-B) thì lần sau vào lại đúng biến thể đó.
 
 | ID | Tên | Môi trường | Nguy hiểm | Câu đố | Nội dung chính |
 |----|-----|------------|-----------|--------|----------------|

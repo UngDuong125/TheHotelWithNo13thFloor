@@ -45,7 +45,7 @@ public class TestCheckpoint
         new TestCheckpoint("Vừa vào F13-B, không diêm", "F13_B", 13, 142,
             Night3Done + "item_I18=0 f13_enter_count=2 f13_entered_tonight f13_exit_minute=193"),
         new TestCheckpoint("Hỏi chuyện Hạnh cuối ca 3", "L02", 1, 200,
-            Night3Done + "clue_C03 f13_enter_count=2 f13_entered_tonight"),
+            Night3Done + "clue_C03 clue_C08 p10_done item_M01 item_I10 f13_enter_count=2 f13_entered_tonight"),
     };
 
     public readonly string name;
