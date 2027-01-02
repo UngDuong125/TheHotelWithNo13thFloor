@@ -40,6 +40,9 @@ public class Sanity : MonoBehaviour
     // Bóng Cháy chạm vào hoặc tủ cháy bắt được. P10 nghe để bắt đầu lại giai điệu.
     public static event Action WasHit;
 
+    // Về 0 ở tầng 13 thật. TrueFloorEnding nghe để sang kết thúc.
+    public static event Action CollapsedForGood;
+
     public float current => currentSanity;
     public float Ratio => currentSanity / maxSanity;
 
@@ -146,6 +149,7 @@ public class Sanity : MonoBehaviour
         {
             // Phần xét kết thúc đọc biến này để ra E1.
             DialogueVariables.Set("sanity_zero_d", 1);
+            CollapsedForGood?.Invoke();
             return;
         }
 

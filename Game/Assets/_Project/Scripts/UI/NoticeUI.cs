@@ -49,7 +49,11 @@ public class NoticeUI : MonoBehaviour
             Debug.Log("Thông báo (chưa có NoticeUI trong scene): " + message);
             return;
         }
-        instance.queue.Enqueue(message);
+        // Làm sai liền tay thì cùng một câu không xếp hàng chờ nhau, chỉ hiện lâu thêm.
+        if (instance.timer > 0 && instance.current == message)
+            instance.timer = instance.showTime;
+        else if (!instance.queue.Contains(message))
+            instance.queue.Enqueue(message);
     }
 
     void Update()

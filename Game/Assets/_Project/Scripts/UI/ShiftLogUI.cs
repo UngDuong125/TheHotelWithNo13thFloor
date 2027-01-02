@@ -52,6 +52,8 @@ public class ShiftLogUI : MonoBehaviour
 
     [Header("Ca 5, khi chỉ còn đường lên tầng 13")]
     [SerializeField] string onlyWayNote = "Chữ trong sổ nhòe hết, không đọc được nữa. Chỉ còn tiếng thang máy đang chờ.";
+    [Tooltip("Thay câu trên khi Châu đã lên tới tầng 13.")]
+    [SerializeField] string trueFloorNote = "Chữ trong sổ nhòe hết, không đọc được nữa. Chỉ còn mười ba cái ô trước mặt.";
     [Range(0, 1)] [SerializeField] float blurSoftness = 1f;
     [Range(0, 1)] [SerializeField] float blurAlpha = 0.45f;
 
@@ -284,7 +286,7 @@ public class ShiftLogUI : MonoBehaviour
             noteLines.AppendLine(Highlight(SeenKey(note), "- " + note.text, noteText.color));
         noteText.text = notes.Count > 0 ? noteLines.ToString().TrimEnd() : noNotesText;
         if (onlyWay)
-            noteText.text = onlyWayNote;
+            noteText.text = DialogueVariables.Get("floor") == 13 ? trueFloorNote : onlyWayNote;
     }
 
     // Shader chữ chỉ làm mờ được chút ít, vẫn đọc ra. Nên đảo lộn chữ cái trước rồi mới làm mờ.

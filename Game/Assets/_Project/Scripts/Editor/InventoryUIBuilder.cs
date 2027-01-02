@@ -47,7 +47,7 @@ public static class InventoryUIBuilder
         ("M01", "Nhạc hộp", "Di vật của Lê Thu Hà."),
         ("M02", "Đồng hồ bỏ túi", "Di vật của Trần Quốc Hưng. Kim dừng ở 00:13."),
         ("M03", "Sổ sách thu chi", "Di vật của Phạm Văn Đức."),
-        ("M04", "Máy ảnh", "Di vật của Ngô Thanh Tùng. Trong máy còn cuộn phim."),
+        ("M04", "Máy ảnh", "Di vật của Ngô Thanh Tùng."),
         ("M05", "Đĩa than", "Di vật của Lý Mỹ Dung."),
         ("M06", "Bật lửa vàng", "Di vật của Đặng Hữu Tài."),
         ("M07", "Nơ bướm", "Di vật của Hoàng Thị Lan."),

@@ -24,6 +24,9 @@ public static class UIWindow
     {
         if (owner != window)
             CloseCurrent();
+        // Kéo từ khay bàn thờ thì không có bảng nào để đóng, nên phải bỏ kéo ở đây.
+        if (ItemDrag.instance != null && ItemDrag.instance.IsDragging)
+            ItemDrag.instance.Cancel();
         owner = window;
         closeOwner = close;
     }

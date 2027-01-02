@@ -88,13 +88,9 @@ public class InventoryUI : MonoBehaviour
         if (keyboard == null)
             return;
         // Đang kéo một món thì Esc chỉ bỏ kéo, chưa đóng túi.
-        if (itemDrag.IsDragging)
-        {
-            if (keyboard.escapeKey.wasPressedThisFrame)
-                itemDrag.Cancel();
-            return;
-        }
-        if (keyboard.iKey.wasPressedThisFrame)
+        if (itemDrag.IsDragging && keyboard.escapeKey.wasPressedThisFrame)
+            itemDrag.Cancel();
+        else if (keyboard.iKey.wasPressedThisFrame)
             Toggle();
         else if (keyboard.escapeKey.wasPressedThisFrame)
             Close();
@@ -137,6 +133,9 @@ public class InventoryUI : MonoBehaviour
         int bag = 0, box = 0;
         foreach (string id in Inventory.Items)
         {
+            // Đã nằm trên bàn thờ tầng 13 thì không còn trong hộp, dù biến item_ vẫn là 1.
+            if (AltarSlot.IsPlaced(id))
+                continue;
             ItemData item = database.Find(id);
             if (item == null)
             {

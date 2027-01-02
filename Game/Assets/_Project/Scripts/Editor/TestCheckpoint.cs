@@ -17,6 +17,9 @@ public class TestCheckpoint
     const string Night3Refused = Night3Start + "played_HT12_v1 ch05=2 ";
     const string Night3Done = Night3Refused + "played_HT14_v1 q3_1_done q3_2_done q3_3_done q3_4_file q3_4_done "
         + "played_L02_hanh_nho_ho_so played_L02_giao_ho_so item_M09 item_M11 item_I17 ev07_night=3 ";
+    const string AllKeepsakes = "item_M01 item_M02 item_M03 item_M04 item_M05 item_M06 item_M07 item_M08 item_M09 item_M10 item_M11 item_M12 ";
+    const string Night5 = Night3Done + "night=5 log_shown_night=5 item_M04=0 clue_C07 p10_done f13_enter_count=3 ";
+    const string OnTrueFloor13 = Night5 + "f13_enter_count=4 f13_entered_tonight f13_exit_minute=193 f13_called=5 ";
 
     public static readonly TestCheckpoint[] All =
     {
@@ -46,6 +49,14 @@ public class TestCheckpoint
             Night3Done + "item_I18=0 f13_enter_count=2 f13_entered_tonight f13_exit_minute=193"),
         new TestCheckpoint("Hỏi chuyện Hạnh cuối ca 3", "L02", 1, 200,
             Night3Done + "clue_C03 clue_C08 p10_done item_M01 item_I10 f13_enter_count=2 f13_entered_tonight"),
+
+        new TestCheckpoint("Ca 5, thang máy chỉ còn nút 13", "Elevator", 1, 133, Night5 + AllKeepsakes),
+        new TestCheckpoint("Vừa vào F13-D, đủ 12 di vật, biết T5, có ông Bảo", "F13_D", 13, 133,
+            OnTrueFloor13 + AllKeepsakes + "truth_T5 clue_C19 clue_C20 bao_follows"),
+        new TestCheckpoint("Vừa vào F13-D, thiếu di vật, chưa biết T5", "F13_D", 13, 133, OnTrueFloor13),
+        new TestCheckpoint("F13-D, còn một di vật", "F13_D", 13, 133,
+            OnTrueFloor13 + AllKeepsakes + "truth_T5 played_HT30_v1 altar_M01 altar_M02 altar_M03 altar_M04 altar_M05 altar_M06 "
+            + "altar_M07 altar_M08 altar_M09 altar_M10 altar_M11 altar_score=11"),
     };
 
     public readonly string name;

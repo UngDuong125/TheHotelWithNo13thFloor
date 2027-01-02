@@ -74,9 +74,9 @@
     ] },
   { "id": "P13", "solveMinutes": 20, "canSkip": false,
     "hints": [
-      "Xem tên khắc trên di vật.",
-      "Xem thứ tự trong ảnh nhân viên.",
-      "Đặt thử nhạc hộp vào ô Lê Thu Hà, còi bảo vệ vào ô Vũ Minh Khoa."
+      "Bấm vào từng di vật ở khay để xem nó của ai.",
+      "Danh sách 13 người mất tích ghi tên theo đúng số trên các ô.",
+      "Nhạc hộp của Lê Thu Hà ở ô số 1, còi của Vũ Minh Khoa ở ô số 8."
     ] }
  ]
 }
