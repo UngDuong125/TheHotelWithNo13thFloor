@@ -27,6 +27,9 @@ public class SafePuzzle : MonoBehaviour
 
     [Header("Khi sai")]
     [SerializeField] int failsPerAlarm = 3;
+    [TextArea] [SerializeField] string wrongLine = "Sai mã rồi.";
+    [Tooltip("Hiện ở lần sai ngay trước khi chuông reo.")]
+    [TextArea] [SerializeField] string lastChanceLine = "Lại sai. Sai lần nữa chắc chuông sẽ reo.";
     [Tooltip("HT18_v1: Hạnh tới tắt chuông và đưa Châu ra.")]
     [SerializeField] DialogueScene caughtScene;
     [Tooltip("Số giây nghe chuông trước khi Hạnh tới.")]
@@ -128,10 +131,14 @@ public class SafePuzzle : MonoBehaviour
             return;
         }
         frame.RegisterFail();
-        if (DialogueVariables.Get(Fails) % failsPerAlarm == 0)
+        int failsInRow = DialogueVariables.Get(Fails) % failsPerAlarm;
+        if (failsInRow == 0)
+        {
             StartCoroutine(SoundAlarm());
-        else
-            SoundPlayer.Play(wrongSound);
+            return;
+        }
+        SoundPlayer.Play(wrongSound);
+        NoticeUI.Show(failsInRow == failsPerAlarm - 1 ? lastChanceLine : wrongLine);
     }
 
     IEnumerator OpenSafe()

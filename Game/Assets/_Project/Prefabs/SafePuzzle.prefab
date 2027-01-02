@@ -1586,6 +1586,8 @@ MonoBehaviour:
   - {fileID: 3334554738722040256}
   - {fileID: 2819650958159276048}
   failsPerAlarm: 3
+  wrongLine: "Sai m\xE3 r\u1ED3i."
+  lastChanceLine: "L\u1EA1i sai. Sai l\u1EA7n n\u1EEFa ch\u1EAFc chu\xF4ng s\u1EBD reo."
   caughtScene: {fileID: 11400000, guid: 31a61d7c7807a514a9910b5316033d61, type: 2}
   alarmTime: 1.5
   rewards:
