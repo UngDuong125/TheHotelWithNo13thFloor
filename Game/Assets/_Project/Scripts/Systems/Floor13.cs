@@ -4,6 +4,7 @@ using UnityEngine;
 // (kim dừng ở 00:13). Mỗi ca chỉ vào một lần. Ca 1 nút chỉ nhấp nháy mờ trong khung giờ, không lên được.
 // Chọn biến thể theo số lần đã vào chứ không theo ca, nên bỏ qua một ca không mất nội dung. Ca 5 luôn là F13_D.
 // Riêng F13_A: chưa lấy được máy ảnh M04 thì lần sau vào lại F13_A, và lần vào lại không tính vào số lần.
+// Châu có thể đưa máy ảnh cho bà Ngô, nên "từng lấy được" không thể chỉ nhìn vào túi.
 // Ca 5 bắt buộc lên tầng 13: đồng hồ đứng ở 00:13 (ShiftTime), sổ ca nhòe đi và thang máy chỉ còn nút 13.
 public static class Floor13
 {
@@ -19,6 +20,9 @@ public static class Floor13
     const string Choice = "ch03";
     const string RefusedNight = "f13_refused_night";
     const string FirstKeepsake = "M04";
+    const string FirstKeepsakeSpot = "hs_F13A_niche";
+    const string CameraChoice = "ch04";
+    const int SpotUsed = 2;
     const int TripMinutes = 60;
 
     static readonly string[] Variants = { "F13_A", "F13_B", "F13_C" };
@@ -53,7 +57,11 @@ public static class Floor13
             && DialogueVariables.Get(RefusedNight) != DialogueVariables.Get("night"));
 
     // Đã vào F13_A mà bị đẩy ra khi chưa lấy máy ảnh.
-    static bool MustReturn => !IsLastNight && DialogueVariables.Get(EnterCount) > 0 && !Inventory.Has(FirstKeepsake);
+    static bool MustReturn => !IsLastNight && DialogueVariables.Get(EnterCount) > 0 && !TookFirstKeepsake;
+
+    static bool TookFirstKeepsake => Inventory.Has(FirstKeepsake)
+        || DialogueVariables.Get(FirstKeepsakeSpot) == SpotUsed
+        || DialogueVariables.Get(CameraChoice) != 0;
 
     public static string Scene
     {
