@@ -19,7 +19,7 @@ public class TestCheckpoint
         + "played_L02_hanh_nho_ho_so played_L02_giao_ho_so item_M09 item_M11 item_I17 ev07_night=3 ";
     const string AllKeepsakes = "item_M01 item_M02 item_M03 item_M04 item_M05 item_M06 item_M07 item_M08 item_M09 item_M10 item_M11 item_M12 ";
     const string Night5 = Night3Done + "night=5 log_shown_night=5 item_M04=0 clue_C07 p10_done f13_enter_count=3 ";
-    const string OnTrueFloor13 = Night5 + "f13_enter_count=4 f13_entered_tonight f13_exit_minute=193 ";
+    const string OnTrueFloor13 = Night5 + "f13_enter_count=4 f13_entered_tonight f13_exit_minute=193 f13_called=5 ";
 
     public static readonly TestCheckpoint[] All =
     {
