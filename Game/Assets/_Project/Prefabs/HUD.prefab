@@ -10368,6 +10368,7 @@ MonoBehaviour:
       value: 1
     doneWindow: 0
     showSeconds: 10
+    onPuzzleBoard: 1
   - id: rest
     text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n b\xE0n \u1EDF qu\u1EA7y
       \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t."

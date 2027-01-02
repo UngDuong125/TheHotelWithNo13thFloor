@@ -42,6 +42,11 @@ public class PuzzleFrame : MonoBehaviour
     [SerializeField] bool canSkip;
     [SerializeField] int solveMinutes;
 
+    static PuzzleFrame open;
+
+    // Có một bảng câu đố đang bật, không ai được bắt chuyện giữa chừng.
+    public static bool IsOpen => open != null;
+
     public bool IsDone => DialogueVariables.Get(Var("done")) != 0;
 
     public bool IsLastHintUsed => DialogueVariables.Get(Var("hint3_used")) != 0;
@@ -92,9 +97,16 @@ public class PuzzleFrame : MonoBehaviour
     // Bảng câu đố được bật lên: hiện lại gợi ý đã xem lần trước để người chơi khỏi phải nhớ.
     void OnEnable()
     {
+        open = this;
         int shown = Mathf.Min(DialogueVariables.Get(Var("hints")), hints.Count);
         hintText.text = shown > 0 ? "Gợi ý " + shown + ": " + hints[shown - 1] : "";
         Refresh();
+    }
+
+    void OnDisable()
+    {
+        if (open == this)
+            open = null;
     }
 
     void Update()
