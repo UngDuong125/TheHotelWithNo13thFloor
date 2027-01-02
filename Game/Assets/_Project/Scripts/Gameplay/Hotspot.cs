@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -79,6 +80,9 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
 
     public string Label => label;
     public bool CanReveal => shown && needsObserve && state == 0;
+
+    // Nơi nhận nhiều món và tự xét đúng sai, như ô bàn thờ. Có thì không dùng danh sách Item Uses. Trả về false là không dùng được.
+    public Func<string, bool> TakesItem { get; set; }
 
     bool HasState => !string.IsNullOrEmpty(id);
     string Variable => "hs_" + id;
@@ -232,6 +236,8 @@ public class Hotspot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     // Người chơi kéo một món từ túi thả vào đây. Trả về false khi món đó không dùng được ở chỗ này.
     public bool UseItem(string item)
     {
+        if (TakesItem != null)
+            return TakesItem(item);
         foreach (HotspotItemUse use in itemUses)
         {
             if (use.itemId != item)
