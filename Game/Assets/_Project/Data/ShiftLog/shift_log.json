@@ -111,8 +111,10 @@
                   { "variable": "q3_4_done", "op": "==", "value": 1 },
                   { "variable": "open_L13_cabinet", "op": "==", "value": 0 },
                   { "variable": "open_L13", "op": "==", "value": 0 } ] },
-  { "night": 0, "text": "Phòng tiệc cháy trên tầng 13 còn giấu thứ gì đó. Chưa tìm ra thì phải lên lại.",
-    "showWhen": [ { "variable": "night", "op": "<", "value": 5 },
+  { "night": 0, "text": "Phòng tiệc cháy trên tầng 13 còn giấu thứ gì đó. Đêm nay không lên được nữa, đêm mai nút 13 sáng thì lên lại.",
+    "showWhen": [ { "variable": "night", "op": "<", "value": 4 },
+                  { "variable": "f13_entered_tonight", "op": "==", "value": 1 },
+                  { "variable": "floor", "op": "!=", "value": 13 },
                   { "variable": "f13_enter_count", "op": "==", "value": 2 },
                   { "variable": "p10_done", "op": "==", "value": 0 } ] },
   { "night": 0, "text": "Chìa lấy trong két là chìa tủ hồ sơ ở văn phòng.",
@@ -125,6 +127,11 @@
     "showWhen": [ { "variable": "night", "op": ">=", "value": 3 },
                   { "variable": "clue_C03", "op": "==", "value": 1 },
                   { "variable": "clue_C05", "op": "==", "value": 1 },
-                  { "variable": "lie_hl2", "op": "==", "value": 0 } ] }
+                  { "variable": "lie_hl2", "op": "==", "value": 0 } ] },
+  { "night": 0, "text": "Phòng tiệc cháy trên tầng 13 còn giấu thứ gì đó. Đêm nay nút 13 sáng thì lên lại.",
+    "showWhen": [ { "variable": "night", "op": "<", "value": 5 },
+                  { "variable": "f13_entered_tonight", "op": "==", "value": 0 },
+                  { "variable": "f13_enter_count", "op": "==", "value": 2 },
+                  { "variable": "p10_done", "op": "==", "value": 0 } ] }
  ]
 }

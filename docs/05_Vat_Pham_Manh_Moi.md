@@ -65,7 +65,7 @@ Quy tắc túi đồ: tối đa 12 ô; M## và vật phẩm cốt truyện khôn
 | C12 | Ảnh nhân viên 2004 (ghép) | P05 | T5 |
 | C13 | Mặt dây chuyền khớp ảnh | Khi hoàn thành P05 với I02 | T5 |
 | C14 | Hồ sơ nhân sự Lê Thu Hà (con: Minh Châu) | Két L13 | T4 |
-| C15 | Báo cáo PCCC giả | Két L13 | T3 |
+| C15 | Báo cáo cháy (bản làm giả, trong game không nói ra) | Két L13 | T3 |
 | C16 | Cảnh khóa cửa thoát hiểm | F13-C | T3 |
 | C17 | Lời kể của bà Ngô về con trai | NPC04 (CH04 = đưa M04) | T2 |
 | C18 | Ghi chú của Tuấn: thang máy chạy 00:13 | NPC03 | (gợi ý cơ chế) |
