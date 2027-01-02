@@ -57,9 +57,13 @@ public class TrueFloorEnding : MonoBehaviour
 
     IEnumerator Collapse()
     {
-        UIWindow.CloseCurrent();
         SoundPlayer.Play(collapseSound);
-        yield return new WaitForSecondsRealtime(collapseTime);
+        // Đóng lại ở mọi khung hình, để không mở được túi hay sổ ca trong lúc chờ màn hình tối.
+        for (float t = 0; t < collapseTime; t += Time.unscaledDeltaTime)
+        {
+            UIWindow.CloseCurrent();
+            yield return null;
+        }
         Leave();
     }
 

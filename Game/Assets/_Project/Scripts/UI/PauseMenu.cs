@@ -58,7 +58,9 @@ public class PauseMenu : MonoBehaviour
     {
         EventSystem.current.SetSelectedGameObject(null);
         bool leaving = SceneFader.instance != null && SceneFader.instance.IsLeaving;
-        if (!leaving && !ShiftManager.IsCardShown)
+        // Vừa gục ở tầng 13 thì màn hình sắp tối, mở ra là đè lên phần kết thúc.
+        bool collapsed = Sanity.instance != null && Sanity.instance.current <= 0;
+        if (!leaving && !collapsed && !ShiftManager.IsCardShown)
             window.SetActive(true);
     }
 
