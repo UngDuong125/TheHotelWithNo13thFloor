@@ -420,47 +420,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entries:
+  - itemId: M01
+    when:
+    - variable: p10_done
+      op: '>='
+      value: 1
+    scenes:
+    - {fileID: 11400000, guid: 882be8feed3784841a5ca441e826f082, type: 2}
+    - {fileID: 11400000, guid: 39110802212705c459c4fb90fcc3edaa, type: 2}
   - itemId: M02
+    when: []
     scenes:
     - {fileID: 11400000, guid: 1a0c98258abc99c48a9861dd74bab7dd, type: 2}
     - {fileID: 11400000, guid: 35b4ff1fab0371b4d969cf58d6532e0e, type: 2}
   - itemId: M03
+    when: []
     scenes:
     - {fileID: 11400000, guid: b8fa6455082170f4c8a25942e5b255a4, type: 2}
     - {fileID: 11400000, guid: 028217af6b4940e4fb33c3ba3cfb5550, type: 2}
   - itemId: M04
+    when: []
     scenes:
     - {fileID: 11400000, guid: e16e50ce44aa6d744a462afe15700866, type: 2}
     - {fileID: 11400000, guid: cef3b35fd13df254babed83316c0a521, type: 2}
   - itemId: M05
+    when: []
     scenes:
     - {fileID: 11400000, guid: 3cf468e04c4d9df42a545094b906bbe1, type: 2}
     - {fileID: 11400000, guid: 530d1ce7566e03941bb8c10fb82f94f1, type: 2}
   - itemId: M06
+    when: []
     scenes:
     - {fileID: 11400000, guid: f205d2b73502db045b62a683d74e4582, type: 2}
     - {fileID: 11400000, guid: 2045d5a18d4261047b8fe54cbb62211a, type: 2}
   - itemId: M07
+    when: []
     scenes:
     - {fileID: 11400000, guid: 9eb00206501cb874593c8bfafe8221be, type: 2}
     - {fileID: 11400000, guid: fb233d6fc5967714f9498db9eac2e953, type: 2}
   - itemId: M08
+    when: []
     scenes:
     - {fileID: 11400000, guid: 4858841c38dd5f84baa53576cf811a9b, type: 2}
     - {fileID: 11400000, guid: fca20efbfc58b2c4b9e467ca15f20805, type: 2}
   - itemId: M09
+    when: []
     scenes:
     - {fileID: 11400000, guid: 42666847df5f134439fdb8f402b502ce, type: 2}
     - {fileID: 11400000, guid: 896f09ec18b49d64a84080a828fc053e, type: 2}
   - itemId: M10
+    when: []
     scenes:
     - {fileID: 11400000, guid: 0016b5605de92fb48b05bef8f585f5b0, type: 2}
     - {fileID: 11400000, guid: a233be01fb91fb845a4a162e05b9251a, type: 2}
   - itemId: M11
+    when: []
     scenes:
     - {fileID: 11400000, guid: f78319d8c959429428a213e897266344, type: 2}
     - {fileID: 11400000, guid: 2e1e5591214dd2a42b3abb4bff988ec3, type: 2}
   - itemId: M12
+    when: []
     scenes:
     - {fileID: 11400000, guid: 573f315c371f74b4a90da4799d7bb57b, type: 2}
     - {fileID: 11400000, guid: 88aa3a8464ea55344a33f195040a788b, type: 2}

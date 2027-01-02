@@ -7,7 +7,7 @@ using UnityEngine;
 // Conditions read the same variables as the dialogue (trust_hanh, item_I03, played_HT01_v1...).
 // A conversation marked "once" sets played_<sceneId> when it starts and is skipped afterwards,
 // so the list reads like a timeline: HT01 first, HT06 once Chau has the flashlight, then a fallback line.
-// Talk() is called by PlayerInteract (key press next to the NPC) or by a hotspot Button's On Click.
+// Talk() is called by a hotspot On Use.
 public class NonPlayerCharacter : MonoBehaviour
 {
     [Serializable]

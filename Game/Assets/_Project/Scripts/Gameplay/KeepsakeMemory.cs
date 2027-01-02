@@ -12,10 +12,11 @@ public class KeepsakeMemory : MonoBehaviour
     {
         [Tooltip("Mã di vật, ví dụ M04.")]
         public string itemId;
+        [Tooltip("Không bắt buộc. Nhạc hộp M01 chỉ phát khi lấy ở tầng 13 (p10_done), vì lời ông Bảo lúc trả nó đã có đoạn hồi ức.")]
+        public List<DialogueCondition> when = new List<DialogueCondition>();
         public List<DialogueScene> scenes = new List<DialogueScene>();
     }
 
-    [Tooltip("Không có M01: nhạc hộp do ông Bảo trả đã kèm đoạn hồi ức trong lời thoại.")]
     [SerializeField] List<Entry> entries = new List<Entry>();
     [Tooltip("Số giây chờ thông báo nhận đồ.")]
     [SerializeField] float delay = 2;
@@ -26,7 +27,7 @@ public class KeepsakeMemory : MonoBehaviour
 
     void OnItemAdded(string id)
     {
-        Entry entry = entries.Find(e => e.itemId == id);
+        Entry entry = entries.Find(e => e.itemId == id && DialogueVariables.AllTrue(e.when));
         if (entry != null && entry.scenes.Count > 0)
             StartCoroutine(Play(entry.scenes[UnityEngine.Random.Range(0, entry.scenes.Count)]));
     }

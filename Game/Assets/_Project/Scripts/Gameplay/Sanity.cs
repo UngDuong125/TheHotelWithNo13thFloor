@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Tỉnh táo trên tầng 13, từ 0 đến 100, mỗi lần lên bắt đầu lại từ 100, trừ khi tải bản lưu. Giảm dần theo thời gian thật,
@@ -29,7 +30,6 @@ public class Sanity : MonoBehaviour
 
     [Header("Bị đánh trúng")]
     [SerializeField] float timeInvincible = 2f;
-    [SerializeField] float blinkInterval = 0.1f;
     [SerializeField] AudioClip lossSound;
 
     [Header("Đang có (chỉ để xem khi Play)")]
@@ -37,13 +37,15 @@ public class Sanity : MonoBehaviour
     [SerializeField] float drainNow;
     [SerializeField] bool isPaused;
 
+    // Bóng Cháy chạm vào hoặc tủ cháy bắt được. P10 nghe để bắt đầu lại giai điệu.
+    public static event Action WasHit;
+
     public float current => currentSanity;
     public float Ratio => currentSanity / maxSanity;
 
     // Mức giảm cộng thêm mỗi giây khi đang bị thứ gì đó bào mòn, ví dụ nhìn thẳng người áo mưa. Đèn pin không giúp được.
     public float ExtraDrain { get; set; }
 
-    SpriteRenderer spriteRenderer;
     AudioSource audioSource;
     bool isInvincible;
     float invincibleTimer;
@@ -58,7 +60,6 @@ public class Sanity : MonoBehaviour
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -78,22 +79,6 @@ public class Sanity : MonoBehaviour
             if (invincibleTimer < 0)
                 isInvincible = false;
         }
-
-        // Hành lang F13-A nhìn bằng mắt Châu, không có hình Châu để nhấp nháy.
-        if (spriteRenderer != null)
-            Blink();
-    }
-
-    void Blink()
-    {
-        Color color = spriteRenderer.color;
-        if (!isInvincible)
-            color.a = 1f;
-        else if (GameSettings.ReduceFlicker)
-            color.a = 0.6f;
-        else
-            color.a = (int)(invincibleTimer / blinkInterval) % 2 == 0 ? 0.3f : 1f;
-        spriteRenderer.color = color;
     }
 
     float DrainRate()
@@ -110,7 +95,7 @@ public class Sanity : MonoBehaviour
 
     static bool IsTalking() => DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
 
-    // Số âm là bị đánh trúng: có tiếng, nhấp nháy, rồi vài giây không mất thêm.
+    // Số âm là bị đánh trúng: có tiếng, rồi vài giây không mất thêm.
     public void ChangeSanity(float amount)
     {
         if (amount < 0)
@@ -120,6 +105,7 @@ public class Sanity : MonoBehaviour
             isInvincible = true;
             invincibleTimer = timeInvincible;
             audioSource.PlayOneShot(lossSound);
+            WasHit?.Invoke();
         }
         SetSanity(currentSanity + amount);
     }
