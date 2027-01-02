@@ -19,24 +19,23 @@ MonoBehaviour:
     events: []
     lines:
     - speaker: 
-      text: "N\u01B0\u1EDBc d\u01B0\u1EDBi c\u1EEDa 505 th\u1EA5m v\xE0o m\u0169i
-        gi\xE0y Ch\xE2u. C\xF4 g\xF5 c\u1EEDa r\u1ED3i gh\xE9 tai nghe."
+      text: "N\u01B0\u1EDBc tr\xEAn s\xE0n th\u1EA5m v\xE0o m\u0169i gi\xE0y Ch\xE2u.
+        C\xF4 g\u1ECDi v\u1EDBi v\xE0o ph\xF2ng t\u1EAFm."
     - speaker: "Ch\xE2u"
       text: "L\u1EC5 t\xE2n \u0111\xE2y \u1EA1. Em xin ph\xE9p v\xE0o ki\u1EC3m tra
         n\u01B0\u1EDBc."
     - speaker: 
-      text: "Kh\xF4ng ai \u0111\xE1p. C\xF4 m\u1EDF c\u1EEDa. V\xF2i b\u1ED3n r\u1EEDa
-        \u0111ang ch\u1EA3y, kh\u0103n m\u1EB7t b\u1ECBt k\xEDn mi\u1EC7ng tho\xE1t
-        n\u01B0\u1EDBc."
+      text: "Kh\xF4ng ai \u0111\xE1p. V\xF2i b\u1ED3n r\u1EEDa \u0111ang ch\u1EA3y,
+        kh\u0103n m\u1EB7t b\u1ECBt k\xEDn mi\u1EC7ng tho\xE1t n\u01B0\u1EDBc."
     - speaker: "Ch\xE2u"
       text: "Ai l\u1EA1i nh\xE9t kh\u0103n v\xE0o \u0111\xE2y?"
     - speaker: 
       text: "Ch\xE2u kh\xF3a v\xF2i, k\xE9o kh\u0103n l\xEAn. N\u01B0\u1EDBc r\xFAt
         xo\xE1y trong b\u1ED3n."
     - speaker: 
-      text: "M\u1ED9t ti\u1EBFng l\xE1ch c\xE1ch d\u01B0\u1EDBi g\xF3t gi\xE0y. Ch\xE2u
-        nh\u1EA5c ch\xE2n. T\u1EA5m v\xE1n s\xE1t c\u1EEDa ph\xF2ng t\u1EAFm b\u1EADt
-        l\xEAn m\u1ED9t \u0111\u1EA7u."
+      text: "Ch\xE2u quay ra ph\xF2ng ng\u1EE7. M\u1ED9t ti\u1EBFng l\xE1ch c\xE1ch
+        d\u01B0\u1EDBi g\xF3t gi\xE0y. C\u1EA1nh gi\u01B0\u1EDDng, m\u1ED9t t\u1EA5m
+        v\xE1n b\u1EADt l\xEAn m\u1ED9t \u0111\u1EA7u."
     - speaker: "Ch\xE2u"
       text: "C\xF3 g\xEC m\u1EAFc d\u01B0\u1EDBi n\xE0y..."
     - speaker: 

@@ -125,8 +125,8 @@ MonoBehaviour:
     - check_ending
     lines:
     - speaker: 
-      text: "Ch\xE2u th\xE1o I02. M\u1ED9t tay c\xF4 gi\u1EEF t\u1EA5m bi\u1EC3n,
-        tay kia \u0111\u1EB7t m\u1EB7t d\xE2y chuy\u1EC1n v\xE0o \xF4."
+      text: "Ch\xE2u th\xE1o d\xE2y chuy\u1EC1n. M\u1ED9t tay c\xF4 gi\u1EEF t\u1EA5m
+        bi\u1EC3n, tay kia \u0111\u1EB7t m\u1EB7t d\xE2y chuy\u1EC1n v\xE0o \xF4."
     - speaker: "Ch\xE2u"
       text: "Minh Ch\xE2u."
     - speaker: 

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa95fcdfd28c354b82b68dad68a12fe, type: 3}
+  m_Name: F13B_vao
+  m_EditorClassIdentifier: 
+  sceneId: F13B_vao
+  nodes:
+  - id: n0
+    effects: []
+    events:
+    - f13b_shadow_pass
+    lines:
+    - speaker: 
+      text: "Ti\u1EBFng ch\xE2n l\xEA tr\xEAn tro. M\u1ED9t b\xF3ng ng\u01B0\u1EDDi
+        ch\xE1y \u0111en \u0111i ngang cu\u1ED1i ph\xF2ng r\u1ED3i khu\u1EA5t \u0111i."
+    - speaker: "Ch\xE2u"
+      text: "\u0110\u1EEBng \u0111\u1EC3 n\xF3 t\u1EDBi g\u1EA7n m\xECnh."
+    - speaker: 
+      text: "Hai b\xEAn ph\xF2ng c\xF3 t\u1EE7, \u0111\u1EE7 r\u1ED9ng cho m\u1ED9t
+        ng\u01B0\u1EDDi tr\u1ED1n."
+    choices: []
+    branches: []
+    next: 

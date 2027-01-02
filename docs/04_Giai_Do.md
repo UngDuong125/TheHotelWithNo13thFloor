@@ -56,7 +56,7 @@ Quy ước gợi ý: **G1** nhắc nơi cần tìm, **G2** nhắc loại manh m�
 - **Thu thập 3 mảnh:** I13 trong ngăn kéo P807 (cần bà Ngô cho phép hoặc Tin tưởng ≥ 2), I14 ở Kho đồ (L08), I15 trong ngăn kéo quầy lễ tân (xuất hiện sau Q3-1).
 - **Cách chơi:** ghép 3 mảnh thành ảnh nhân viên khách sạn 2004. Mảnh nào để đúng chỗ thì "khóa" vào.
 - **Kết quả:** thấy Thu Hà bế bé gái đeo mặt dây chuyền giống I02. Mở C12 và khiến Châu so sánh với I02 (C13).
-- **Gợi ý:** G1 "Ba mảnh ở ba nơi khác nhau" · G2 "Mép ảnh có hoa văn tường" · G3 tự ghép một mảnh.
+- **Gợi ý:** G1 "Hai mảnh cạnh nhau thì mép rách khớp vào nhau" · G2 "Mép ảnh có hoa văn tường" · G3 tự ghép một mảnh.
 
 ## P06 — Két sắt văn phòng quản lý (Ca 3–5)
 - **Mục tiêu:** Mở két của Hạnh, lấy M02, I16 (chìa tủ hồ sơ), C14, C15. Tủ hồ sơ (mở bằng I16) chứa M03/C07, I12 và C22.
@@ -70,7 +70,7 @@ Quy ước gợi ý: **G1** nhắc nơi cần tìm, **G2** nhắc loại manh m�
 - **Mục tiêu:** Khôi phục nước nóng, mở khoang chứa I17 và M09.
 - **Cách chơi:** 5 van gắn mũi tên chỉ hướng dòng chảy trên sơ đồ ố vàng; phải mở theo thứ tự nước chảy từ bình vào ống chính.
 - **Lời giải:** van 2 → 4 → 1 → 5 → 3.
-- **Gợi ý:** G1 "Theo mũi tên trên sơ đồ" · G2 "Bắt đầu từ bình" · G3 "Bắt đầu bằng van 2".
+- **Gợi ý:** G1 "Theo mũi tên trên sơ đồ" · G2 "Bắt đầu từ bình" · G3 "Mở lần lượt van 2, 4, 1, 5, 3".
 - **Sự kiện:** nếu làm Q3-3 trước Q3-1 → EV08.
 
 ## P08 — Ghép băng cassette (Ca 4)
@@ -91,7 +91,7 @@ Quy ước gợi ý: **G1** nhắc nơi cần tìm, **G2** nhắc loại manh m�
 - **Luật:** 5 nến trên bàn tiệc, mỗi nến tương ứng một nốt; nhạc hộp (từ EV03) phát giai điệu 5 nốt. Người chơi bấm lại đúng thứ tự để mở tủ chứa M01 và để đuổi "Bóng Cháy".
 - **Lời giải:** giai điệu cố định (ví dụ nốt 3-1-4-2-5, đã nghe ở EV03 trước ca 3).
 - **Cần:** I18 (hộp diêm) để thắp nến.
-- **Gợi ý:** G1 "Nghe lại giai điệu" · G2 "Giai điệu đã xuất hiện trước đây" · G3 hiện thứ tự nốt 2 giây.
+- **Gợi ý:** G1 "Tìm hộp diêm trong phòng, thắp đủ năm cây nến rồi nghe giai điệu" · G2 "Giai điệu đã xuất hiện trước đây" · G3 "Đếm nến từ trái sang phải, bấm cây số 3, 1, 4, 2, 5".
 - **Trốn:** khi nghe tiếng gõ, phải ẩn vào tủ (không vào tủ đang có dấu cháy).
 
 ## P11 — Đồng hồ năm 2004 (F13-C, Ca 4)

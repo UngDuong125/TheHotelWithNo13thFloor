@@ -33,8 +33,7 @@ public class HotspotItemUse
         SoundPlayer.Play(sound);
         if (consume)
             Inventory.Remove(itemId);
-        foreach (DialogueEffect effect in effects)
-            DialogueVariables.Apply(effect);
+        Hotspot.Apply(effects);
         if (!string.IsNullOrEmpty(line))
             NoticeUI.Show(line);
         onUse.Invoke();

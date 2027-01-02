@@ -26,7 +26,7 @@
     ] },
   { "id": "P05", "solveMinutes": 15, "canSkip": true,
     "hints": [
-      "Ba mảnh ở ba nơi khác nhau.",
+      "Hai mảnh cạnh nhau thì mép rách khớp vào nhau.",
       "Nhìn hoa văn tường ở mép ảnh.",
       "Mảnh có đầu bếp nằm bên trái, mảnh có bé gái nằm ở giữa."
     ] },
@@ -40,7 +40,7 @@
     "hints": [
       "Theo mũi tên trên sơ đồ.",
       "Bắt đầu từ bình.",
-      "Mở van 2 trước tiên."
+      "Mở lần lượt van 2, 4, 1, 5, 3."
     ] },
   { "id": "P08", "solveMinutes": 20, "canSkip": true,
     "hints": [
@@ -56,9 +56,9 @@
     ] },
   { "id": "P10", "solveMinutes": 20, "canSkip": false,
     "hints": [
-      "Nghe lại giai điệu.",
+      "Tìm hộp diêm trong phòng, thắp đủ năm cây nến rồi nghe giai điệu.",
       "Giai điệu này đã xuất hiện trước đây.",
-      "Thứ tự nốt: 3, 1, 4, 2, 5."
+      "Đếm nến từ trái sang phải, bấm cây số 3, 1, 4, 2, 5."
     ] },
   { "id": "P11", "solveMinutes": 20, "canSkip": false,
     "hints": [

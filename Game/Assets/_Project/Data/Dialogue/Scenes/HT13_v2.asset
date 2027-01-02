@@ -19,8 +19,8 @@ MonoBehaviour:
     events: []
     lines:
     - speaker: 
-      text: "B\xE0 Ng\xF4 h\xE9 c\u1EEDa. Th\u1EA5y chi\u1EBFc m\xE1y trong tay Ch\xE2u,
-        b\xE0 m\u1EDF h\u1EBFt d\xE2y x\xEDch."
+      text: "B\xE0 Ng\xF4 quay l\u1EA1i. Th\u1EA5y chi\u1EBFc m\xE1y trong tay Ch\xE2u,
+        b\xE0 b\u01B0\u1EDBc t\u1EDBi g\u1EA7n."
     - speaker: "B\xE0 Ng\xF4"
       text: "C\xF4 c\u1EA7m m\xE1y th\u1EBF, ng\xF3n tay che m\u1EA5t \u1ED1ng k\xEDnh
         r\u1ED3i."

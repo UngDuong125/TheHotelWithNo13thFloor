@@ -1,106 +1,174 @@
 using UnityEngine;
 
-// Walks a loop of waypoints, pausing at each one. Touching Chau costs sanity.
-// After a knock (KnockEvent) it hunts Chau for a while, then goes back to its loop.
+// Bóng Cháy ở F13-B, đi tuần qua ba góc phòng theo thời gian thật, kể cả khi Châu đang giải đố.
+// Sắp tới góc nào thì nghe bước chân và thấy bóng đổ trước vài giây. Đứng trước mặt nó quá lâu thì bị chạm.
+// Tránh bằng cách bước sang góc khác hoặc trốn vào tủ. Sau tiếng gõ (KnockEvent) nó đuổi theo Châu, chỉ còn cách trốn.
 public class BurnedShadow : MonoBehaviour
 {
-    [SerializeField] Transform[] waypoints;
-    [SerializeField] float speed = 1.6f;
-    [SerializeField] float pauseTime = 1.5f;
-    [Tooltip("Sanity Chau loses each time the Burned Shadow touches her.")]
-    [SerializeField] float sanityDamage = 15f;
-    [Tooltip("Slower than Chau (3) so she can still reach a wardrobe.")]
-    [SerializeField] float huntSpeed = 2.4f;
+    enum State { Away, Coming, Crossing, Hunting, Gone }
 
-    Rigidbody2D body;
-    Animator animator;
-    int next;
-    float pauseTimer;
-    float huntTimer;
-    PlayerInteract prey;
-    float currentSpeed;
-    Vector2 look = Vector2.right;
-    float faceX = 1;
+    [SerializeField] BallroomRoom room;
+    [SerializeField] Hiding hiding;
+    [SerializeField] BurnedShadowFigure figure;
+    [SerializeField] BurnedShadowSteps steps;
+    [Tooltip("Tỉnh táo mất mỗi lần bị chạm.")]
+    [SerializeField] float damage = 15;
 
-    bool isHunting => huntTimer > 0;
+    [Header("Đi tuần")]
+    [Tooltip("Thứ tự các góc, tính từ 0, đi hết thì quay lại từ đầu.")]
+    [SerializeField] int[] route = { 0, 1, 2, 1 };
+    [SerializeField] float firstDelay = 10;
+    [SerializeField] float awayTime = 2.5f;
+    [Tooltip("Số giây có bước chân và bóng đổ báo trước khi nó hiện ra.")]
+    [SerializeField] float comingTime = 2;
+    [SerializeField] float crossTime = 6;
+    [Tooltip("Ở cùng góc với nó lâu hơn số giây này thì bị chạm.")]
+    [SerializeField] float graceTime = 2.5f;
+
+    [Header("Đuổi theo")]
+    [Tooltip("Châu sang góc khác thì sau bấy nhiêu giây nó theo tới.")]
+    [SerializeField] float followTime = 1.2f;
+    [SerializeField] float huntGraceTime = 1.3f;
+    [Tooltip("Phần bề ngang màn hình đi được mỗi giây.")]
+    [SerializeField] float huntSpeed = 0.35f;
+
+    [Header("Đang có (chỉ để xem khi Play)")]
+    [SerializeField] State state;
+    [SerializeField] int corner;
+    [SerializeField] float timer;
+    [SerializeField] float seenFor;
+
+    int routeIndex = -1;
+    int direction = 1;
+    float x;
+    float followTimer;
+
+    bool IsHere => corner == room.Current;
 
     void Start()
     {
-        body = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
-    }
-
-    public void Hunt(PlayerInteract target, float duration)
-    {
-        prey = target;
-        huntTimer = duration;
-        pauseTimer = 0;
+        timer = firstDelay;
+        figure.Hide();
     }
 
     void Update()
     {
-        if (pauseTimer > 0)
-            pauseTimer -= Time.deltaTime;
-        if (huntTimer > 0)
-            huntTimer -= Time.deltaTime;
-
-        animator.SetFloat("LookX", look.x);
-        animator.SetFloat("LookY", look.y);
-        // Idle is drawn from the side only, so it uses the last horizontal facing.
-        animator.SetFloat("FaceX", faceX);
-        animator.SetFloat("Speed", currentSpeed);
-    }
-
-    void FixedUpdate()
-    {
-        if (isHunting)
-        {
-            // Chau in a wardrobe cannot be seen: wait where it is until the hunt runs out.
-            if (prey.isHidden)
-                currentSpeed = 0;
-            else
-                MoveTo(prey.transform.position, huntSpeed);
+        if (state == State.Gone || BallroomRoom.IsFrozen)
             return;
-        }
-
-        if (pauseTimer > 0)
+        timer -= Time.deltaTime;
+        switch (state)
         {
-            currentSpeed = 0;
-            return;
-        }
-
-        Vector2 target = waypoints[next].position;
-        if (MoveTo(target, speed))
-        {
-            next = (next + 1) % waypoints.Length;
-            pauseTimer = pauseTime;
+            case State.Away:
+                if (timer <= 0)
+                    Come();
+                break;
+            case State.Coming:
+                figure.ShowComing(IsHere ? 1 - timer / comingTime : 0, direction);
+                steps.Walk(corner + x - room.Current);
+                if (timer <= 0)
+                    Cross();
+                break;
+            case State.Crossing:
+                float progress = 1 - timer / crossTime;
+                x = direction > 0 ? progress : 1 - progress;
+                Draw();
+                Watch(graceTime);
+                if (state == State.Crossing && timer <= 0)
+                    Withdraw(awayTime);
+                break;
+            case State.Hunting:
+                Chase();
+                break;
         }
     }
 
-    // Moves straight at the target, passing through furniture (the body is kinematic).
-    // Returns true on arrival.
-    bool MoveTo(Vector2 target, float moveSpeed)
+    void Come()
     {
-        Vector2 toTarget = target - body.position;
-        if (Mathf.Abs(toTarget.x) >= Mathf.Abs(toTarget.y))
-            look = new Vector2(Mathf.Sign(toTarget.x), 0);
-        else
-            look = new Vector2(0, Mathf.Sign(toTarget.y));
-        if (look.x != 0)
-            faceX = look.x;
-
-        Vector2 position = Vector2.MoveTowards(body.position, target, moveSpeed * Time.fixedDeltaTime);
-        body.MovePosition(position);
-        currentSpeed = moveSpeed;
-        return position == target;
+        routeIndex = (routeIndex + 1) % route.Length;
+        corner = route[routeIndex];
+        int next = route[(routeIndex + 1) % route.Length];
+        direction = next > corner ? 1 : -1;
+        x = direction > 0 ? 0 : 1;
+        state = State.Coming;
+        timer = comingTime;
+        string side = IsHere ? "ngay gần đây" : corner < room.Current ? "bên trái" : "bên phải";
+        SoundCaption.Show("[Tiếng bước chân, " + side + "]", comingTime);
     }
 
-    void OnTriggerStay2D(Collider2D other)
+    void Cross()
     {
-        Sanity sanity = other.GetComponent<Sanity>();
-        if (sanity == null)
+        state = State.Crossing;
+        timer = crossTime;
+        seenFor = 0;
+    }
+
+    void Draw()
+    {
+        figure.Show(IsHere, x, direction);
+        steps.Walk(corner + x - room.Current);
+    }
+
+    void Watch(float limit)
+    {
+        bool isSeen = IsHere && !hiding.IsHidden && !room.IsTurning;
+        seenFor = isSeen ? seenFor + Time.deltaTime : 0;
+        if (seenFor < limit)
             return;
-        sanity.ChangeSanity(-sanityDamage);
-        huntTimer = 0;
+        Sanity.instance.ChangeSanity(-damage);
+        figure.Lunge();
+        Withdraw(awayTime);
+    }
+
+    // Biến đi, ít nhất bấy nhiêu giây sau mới đi tuần tiếp.
+    public void Withdraw(float seconds)
+    {
+        state = State.Away;
+        timer = seconds;
+        seenFor = 0;
+        figure.Hide();
+    }
+
+    public void Hunt(float seconds)
+    {
+        state = State.Hunting;
+        timer = seconds;
+        followTimer = 0;
+        StepInto(room.Current);
+    }
+
+    void StepInto(int newCorner)
+    {
+        direction = newCorner >= corner ? 1 : -1;
+        corner = newCorner;
+        x = direction > 0 ? 0 : 1;
+        seenFor = 0;
+    }
+
+    void Chase()
+    {
+        if (IsHere)
+            followTimer = 0;
+        else if ((followTimer += Time.deltaTime) >= followTime)
+            StepInto(room.Current);
+
+        // Không thấy Châu thì nó đi qua đi lại trước cửa tủ, còn thấy thì đi thẳng tới giữa màn hình.
+        if (hiding.IsHidden && ((direction > 0 && x >= 0.8f) || (direction < 0 && x <= 0.2f)))
+            direction = -direction;
+        float target = hiding.IsHidden ? (direction > 0 ? 0.8f : 0.2f) : 0.5f;
+        if (!hiding.IsHidden && Mathf.Abs(target - x) > 0.01f)
+            direction = target > x ? 1 : -1;
+        x = Mathf.MoveTowards(x, target, huntSpeed * Time.deltaTime);
+
+        Draw();
+        Watch(huntGraceTime);
+        if (state == State.Hunting && timer <= 0)
+            Withdraw(awayTime);
+    }
+
+    // P10 giải xong: tan thành tro, không quay lại nữa.
+    public void Vanish()
+    {
+        state = State.Gone;
+        figure.Dissolve();
     }
 }

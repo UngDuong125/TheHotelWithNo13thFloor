@@ -25,6 +25,8 @@ public class TutorialHints : MonoBehaviour
         public Window doneWindow = Window.None;
         [Tooltip("Hiện đủ bấy nhiêu giây thì thôi, kể cả khi người chơi chưa làm theo. 0 là hiện tới khi xong.")]
         public float showSeconds;
+        [Tooltip("Bước này dạy ngay trên bảng câu đố. Các bước khác ẩn đi khi bảng đang mở, kẻo đè lên nút của bảng.")]
+        public bool onPuzzleBoard;
     }
 
     [SerializeField] GameObject panel;
@@ -67,7 +69,7 @@ public class TutorialHints : MonoBehaviour
         Step step = talking || onFloor13 || GameSettings.HideTutorial ? null : Current();
         currentStep = step != null ? step.id : "";
         // Bảng đang mở chỉ phủ mờ màn hình, dòng nhắc lọt ra dưới bảng trông rối.
-        panel.SetActive(step != null && !UIWindow.IsOpen);
+        panel.SetActive(step != null && !UIWindow.IsOpen && (!PuzzleFrame.IsOpen || step.onPuzzleBoard));
         if (step == null)
             return;
 

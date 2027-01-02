@@ -10285,6 +10285,12 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: d36b1746e25e3d540a3e07527290d1aa, type: 3}
   - clueId: C21
     sprite: {fileID: 21300000, guid: ce9ff3729b04f4f49b3fe1b28f4b862d, type: 3}
+  - clueId: C14
+    sprite: {fileID: 21300000, guid: e4432e94c8b93204e96a5f1498ed74d4, type: 3}
+  - clueId: C15
+    sprite: {fileID: 21300000, guid: 1e47c18be36bbc8478026ee06d281c22, type: 3}
+  - clueId: C22
+    sprite: {fileID: 21300000, guid: 90b37548e2b27674daf8f173968a14db, type: 3}
   window: {fileID: 1039629852728535267}
   image: {fileID: 6819954907805237001}
   title: {fileID: 3279874769965341011}
@@ -10476,6 +10482,7 @@ MonoBehaviour:
       value: 1
     doneWindow: 0
     showSeconds: 10
+    onPuzzleBoard: 1
   - id: rest
     text: "Xong vi\u1EC7c r\u1ED3i. B\u1EA5m \u0111\xE8n \u1EDF qu\u1EA7y \u0111\u1EC3 ngh\u1EC9 m\u1ED9t l\xE1t,\nho\u1EB7c k\xFD s\u1ED5 ch\u1EA5m c\xF4ng \u0111\u1EC3 tan ca."
     showWhen:

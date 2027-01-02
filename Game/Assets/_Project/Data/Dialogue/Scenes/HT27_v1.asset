@@ -97,14 +97,13 @@ MonoBehaviour:
     events: []
     lines: []
     choices:
-    - text: "\u0110\u01B0a C15 \u2014 B\xE1o c\xE1o PCCC gi\u1EA3"
+    - text: "\u0110\u01B0a b\xE1o c\xE1o PCCC gi\u1EA3"
       next: c15
       conditions:
       - variable: clue_C15
         op: ==
         value: 1
-    - text: "\u0110\u01B0a C16 \u2014 K\xFD \u1EE9c tr\u01B0\u1EDBc c\u1EEDa tho\xE1t
-        hi\u1EC3m"
+    - text: "K\u1EC3 l\u1EA1i k\xFD \u1EE9c tr\u01B0\u1EDBc c\u1EEDa tho\xE1t hi\u1EC3m"
       next: c16
       conditions:
       - variable: clue_C16
