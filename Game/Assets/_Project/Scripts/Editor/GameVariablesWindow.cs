@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 
 // Bảng gỡ lỗi khi đang Play: nhảy ca, chỉnh giờ, đưa vật phẩm, đặt biến bất kỳ, lưu, tải, mở kết thúc,
-// nhảy tới các chỗ rẽ của ca 2 và lưu vào ô thử riêng. Mở ở menu Khách sạn > Bảng gỡ lỗi.
+// nhảy tới các chỗ rẽ của ca 2, ca 3 và lưu vào ô thử riêng. Mở ở menu Khách sạn > Bảng gỡ lỗi.
 public class GameVariablesWindow : EditorWindow
 {
     static readonly (string name, int minutes)[] Times =
@@ -19,6 +19,7 @@ public class GameVariablesWindow : EditorWindow
         ("Đồng hồ bỏ túi", "item_M02", 1), ("Đã lên tầng 13 một lần (cần cả máy ảnh)", "f13_enter_count", 1),
         ("Nhạc hộp", "item_M01", 1), ("Đèn pin", "item_I03", 1),
         ("Đèn pin tốt hơn", "flashlight_upgraded", 1), ("Máy ảnh (di vật)", "item_M04", 1),
+        ("Hộp diêm", "item_I18", 1), ("Bà Ngô tin 2", "trust_ngo", 2),
     };
 
     const int TestSlots = 4;
@@ -67,7 +68,7 @@ public class GameVariablesWindow : EditorWindow
     static void DrawCheckpoints()
     {
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Nhảy tới (ca 2, bỏ hết trạng thái đang chơi)");
+        EditorGUILayout.LabelField("Nhảy tới (bỏ hết trạng thái đang chơi)");
         for (int i = 0; i < TestCheckpoint.All.Length; i += 2)
             using (new EditorGUILayout.HorizontalScope())
                 foreach (TestCheckpoint point in TestCheckpoint.All.Skip(i).Take(2))

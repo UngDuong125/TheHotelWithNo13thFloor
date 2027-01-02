@@ -10,6 +10,13 @@ public class TestCheckpoint
         + "night=2 log_shown_night=2 trust_hanh=3 trust_tuan=2 trust_bao=2 ";
     const string Night2Done = Night1Done + "q2_1_tray q2_1_done q2_2_done q2_3_file q2_3_done p04_done ch02 clue_C18 "
         + "item_I05 item_I06 open_L06_hatch tut_observe ";
+    // Đã lấy máy ảnh ở F13-A, báo Hạnh và ký sổ ca 2.
+    const string Night3Start = Night2Done + "played_HT07_v1 played_HT08_v1 played_HT09_v1 played_HT10_v1 reported_2 ch03 "
+        + "f13_enter_count p09_done hs_F13A_niche=2 item_M04 item_I18 open_L08 clue_C01 clue_C02 clue_C05 "
+        + "trust_ngo=2 night=3 log_shown_night=3 ";
+    const string Night3Refused = Night3Start + "played_HT12_v1 ch05=2 ";
+    const string Night3Done = Night3Refused + "played_HT14_v1 q3_1_done q3_2_done q3_3_done q3_4_file q3_4_done "
+        + "played_L02_hanh_nho_ho_so played_L02_giao_ho_so item_M09 item_M11 item_I17 ev07_night=3 ";
 
     public static readonly TestCheckpoint[] All =
     {
@@ -22,6 +29,23 @@ public class TestCheckpoint
         new TestCheckpoint("Nút 13 đang sáng", "Elevator", 1, 140, Night2Done),
         new TestCheckpoint("Vừa vào tầng 13", "F13_A", 13, 142,
             Night2Done + "ch03 f13_enter_count f13_entered_tonight f13_exit_minute=193"),
+
+        new TestCheckpoint("Đầu ca 3, sổ ca tự mở", "L01", 1, 0, Night3Start + "log_shown_night=2"),
+        new TestCheckpoint("Đã nhận lời Hạnh", "L02", 1, 10, Night3Start + "played_HT12_v1 ch05 bribed"),
+        new TestCheckpoint("Đã từ chối Hạnh", "L02", 1, 10, Night3Refused),
+        new TestCheckpoint("Phòng 807, còn máy ảnh", "P807", 8, 40, Night3Refused),
+        new TestCheckpoint("Đủ ba mảnh ảnh", "L02", 1, 60,
+            Night3Refused + "played_HT14_v1 q3_1_done item_I13 item_I14 item_I15"),
+        new TestCheckpoint("Dãy van, có Tuấn", "L15", -1, 60, Night3Refused + "played_HT14_v1 q3_1_done"),
+        new TestCheckpoint("Dãy van, Tuấn vắng", "L15", -1, 60, Night3Refused),
+        new TestCheckpoint("Trước két sắt", "L13", 12, 80, Night3Refused),
+        new TestCheckpoint("Nút 13 đang sáng, ca 3", "Elevator", 1, 140, Night3Done),
+        new TestCheckpoint("Vừa vào F13-B, có diêm", "F13_B", 13, 142,
+            Night3Done + "f13_enter_count=2 f13_entered_tonight f13_exit_minute=193"),
+        new TestCheckpoint("Vừa vào F13-B, không diêm", "F13_B", 13, 142,
+            Night3Done + "item_I18=0 f13_enter_count=2 f13_entered_tonight f13_exit_minute=193"),
+        new TestCheckpoint("Hỏi chuyện Hạnh cuối ca 3", "L02", 1, 200,
+            Night3Done + "clue_C03 f13_enter_count=2 f13_entered_tonight"),
     };
 
     public readonly string name;
