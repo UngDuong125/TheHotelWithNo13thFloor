@@ -12,6 +12,8 @@ public class ThirteenthSlot : MonoBehaviour
     [SerializeField] PuzzleFrame frame;
     [SerializeField] TrueFloorEnding ending;
     [SerializeField] DialogueScene scene;
+    [Tooltip("Mặt dây chuyền của Châu. Kéo nó vào ô này thì giống như bấm vào ô.")]
+    [SerializeField] string pendantId = "I02";
 
     [Header("Hỏi lại khi còn di vật")]
     [SerializeField] ShiftEndConfirm confirm;
@@ -26,6 +28,7 @@ public class ThirteenthSlot : MonoBehaviour
 
     void Start()
     {
+        GetComponent<Hotspot>().TakesItem = TakePendant;
         runner = DialogueRunner.instance;
         runner.GameEvent += OnGameEvent;
         runner.Finished += OnDialogueFinished;
@@ -48,6 +51,14 @@ public class ThirteenthSlot : MonoBehaviour
             Talk();
         else
             confirm.Ask(question, Talk, yes, no);
+    }
+
+    bool TakePendant(string id)
+    {
+        if (id != pendantId)
+            return false;
+        Touch();
+        return true;
     }
 
     void Talk() => runner.StartDialogue(scene);
