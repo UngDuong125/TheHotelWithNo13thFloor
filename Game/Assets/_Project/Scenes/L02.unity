@@ -1295,6 +1295,23 @@ MonoBehaviour:
       value: 0
     once: 1
     npcAbsent: 0
+  - scene: {fileID: 11400000, guid: b439d1e25db8d1542af00897cb6c7fe5, type: 2}
+    line: 
+    conditions:
+    - variable: night
+      op: ==
+      value: 3
+    - variable: reported_3
+      op: '>='
+      value: 1
+    - variable: ch05
+      op: ==
+      value: 2
+    - variable: q3_4_done
+      op: ==
+      value: 0
+    once: 1
+    npcAbsent: 0
   - scene: {fileID: 11400000, guid: 96eaf2005b6a28646b36892440811ba2, type: 2}
     line: 
     conditions:
@@ -1304,6 +1321,9 @@ MonoBehaviour:
     - variable: reported_3
       op: '>='
       value: 1
+    - variable: played_L02_bao_xong_thieu_ho_so
+      op: ==
+      value: 0
     once: 1
     npcAbsent: 0
   - scene: {fileID: 11400000, guid: 4c118224bf13605458d973350c3e55b1, type: 2}

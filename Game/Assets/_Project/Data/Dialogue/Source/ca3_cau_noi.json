@@ -66,6 +66,29 @@
    ]
   },
   {
+   "sceneId": "L02_bao_xong_thieu_ho_so",
+   "nodes": [
+    {
+     "id": "n0",
+     "lines": [
+      {
+       "speaker": "Châu",
+       "text": "Em xong việc rồi chị. Còn tập hồ sơ thì em chưa lấy."
+      },
+      {
+       "speaker": "Hạnh",
+       "text": "Còn giờ thì lấy xuống cho tôi. Không kịp thì thôi, ký sổ chấm công rồi về nghỉ."
+      }
+     ],
+     "effects": [],
+     "events": [],
+     "choices": [],
+     "branches": [],
+     "next": ""
+    }
+   ]
+  },
+  {
    "sceneId": "L02_bao_xong_ca_3",
    "nodes": [
     {
