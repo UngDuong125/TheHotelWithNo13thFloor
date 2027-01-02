@@ -145,7 +145,8 @@ public class KeyBoardPuzzle : MonoBehaviour
                 frame.MarkSolved();
             return;
         }
-        runner.StartDialogue(outcome, "Hạnh");
+        // Không báo trước người đối thoại: đoạn này khách nói trước, tới lượt Hạnh nói thì ảnh Hạnh mới hiện.
+        runner.StartDialogue(outcome);
     }
 
     DialogueScene FindOutcome(int variant, string result)
