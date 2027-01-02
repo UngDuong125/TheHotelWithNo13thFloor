@@ -2777,6 +2777,50 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: lockedLine
+      value: "C\xF2n vi\u1EC7c c\xF3 d\u1EA5u sao ch\u01B0a xong. Xem S\u1ED5 ca (J)."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[0].op
+      value: '>='
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[0].variable
+      value: q1_1_done
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[1].op
+      value: '>='
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[1].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[1].variable
+      value: q1_2_done
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[2].op
+      value: '>='
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[2].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
+      propertyPath: useWhen.Array.data[2].variable
+      value: q1_3_done
+      objectReference: {fileID: 0}
+    - target: {fileID: 3621598452777523939, guid: 4ac40934a4e25f744b61cb66451a13fe, type: 3}
       propertyPath: showWhen.Array.size
       value: 1
       objectReference: {fileID: 0}
