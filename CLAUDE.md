@@ -82,6 +82,8 @@ Mọi trạng thái game nằm trong `DialogueVariables`, nên lưu game tự l�
 | | `ht31_night` | Ca gần nhất đã nói đoạn tỉnh dậy ở sảnh |
 | | `gave_M08_bao`, `gave_C06_bao` | 1 khi đã kể với ông Bảo về chiếc còi, cuốn nhật ký |
 | | `altar_score` | Số di vật đặt đúng ở P13 |
+| | `altar_<mã di vật>`, ví dụ `altar_M01` | 1 khi di vật đó đã nằm đúng ô trên bàn thờ. `item_M01` vẫn giữ là 1 |
+| | `bao_follows` | 1 khi ông Bảo đi cùng Châu lên tầng 13 thật |
 | Hotspot | `hs_<id>`, ví dụ `hs_L02_drawer` | 0 chưa thấy, 1 đã thấy, 2 đã dùng |
 | Cửa | `open_<phòng>`, ví dụ `open_L08` | 1 khi đã kéo chìa vào mở khóa. `open_L06_hatch`: Cửa sập trong kho lạnh. `open_L13_cabinet`: Tủ hồ sơ trong văn phòng |
 

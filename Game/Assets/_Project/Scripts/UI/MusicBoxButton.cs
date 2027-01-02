@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Nút nhạc hộp cùng hàng với Sổ ca, Túi đồ (hoặc phím N): hồi 5 điểm, chờ 20 giây mới dùng lại được.
-// Chỉ hiện khi Châu đã có nhạc hộp M01.
+// Chỉ hiện khi Châu đang cầm nhạc hộp M01. Ở tầng 13 thật, đặt nó lên bàn thờ rồi thì không dùng để hồi được nữa.
 public class MusicBoxButton : MonoBehaviour
 {
     [SerializeField] CanvasGroup group;
@@ -29,7 +29,7 @@ public class MusicBoxButton : MonoBehaviour
         readyFill.fillAmount = 1 - secondsLeft / cooldown;
 
         bool talking = DialogueRunner.instance != null && DialogueRunner.instance.isRunning;
-        bool visible = Inventory.Has("M01") && !talking;
+        bool visible = Inventory.Has("M01") && !AltarSlot.IsPlaced("M01") && !talking;
         group.alpha = visible ? 1 : 0;
         group.blocksRaycasts = visible;
         button.interactable = secondsLeft <= 0;

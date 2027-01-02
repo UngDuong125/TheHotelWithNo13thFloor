@@ -137,6 +137,9 @@ public class InventoryUI : MonoBehaviour
         int bag = 0, box = 0;
         foreach (string id in Inventory.Items)
         {
+            // Đã nằm trên bàn thờ tầng 13 thì không còn trong hộp, dù biến item_ vẫn là 1.
+            if (AltarSlot.IsPlaced(id))
+                continue;
             ItemData item = database.Find(id);
             if (item == null)
             {
